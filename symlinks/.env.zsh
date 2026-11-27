@@ -53,6 +53,7 @@ ZSH_COMPLETIONS=(
   "kubectl completion zsh"
   "kustomize completion zsh"
   "mise completion zsh"
+  "msb completion zsh"
   "plumber completion zsh"
   "sbx completion zsh"
   "sops completion zsh"

@@ -11,11 +11,9 @@ for dir in \
   "$HOME/.agents" \
   "$HOME/.aws" \
   "$HOME/.azure" \
-  "$HOME/.cache" \
   "$HOME/.cargo" \
   "$HOME/.docker" \
   "$HOME/.gradle" \
-  "$HOME/.local" \
   "$HOME/.local/share" \
   "$HOME/.local/share/gopass" \
   "$HOME/.local/share/keyrings" \

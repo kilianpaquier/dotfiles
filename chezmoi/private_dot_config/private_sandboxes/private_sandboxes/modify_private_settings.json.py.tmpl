@@ -1,6 +1,15 @@
 {{- $set := dict
   "env.rememberHostCommands" true
-  "feature.ssh" (dict "enabled" true) }}
+  "feature.ssh" (dict "enabled" true)
+  "kit.shortcuts.shell" (joinPath .chezmoi.homeDir ".sbx/kits/shell") }}
+
 {{- $unset := list }}
+{{- range .agent_runtimes }}
+  {{- if has . $.ai.runtimes }}
+    {{- $_ := set $set (print "kit.shortcuts." .) (joinPath $.chezmoi.homeDir ".sbx/kits" .) }}
+  {{- else }}
+    {{- $unset = append $unset (list (print "kit.shortcuts." .)) }}
+  {{- end }}
+{{- end }}
 
 {{- includeTemplate "scripts/json-merge.py" (dict "indent" 2 "override" list "set" $set "sort" (list (list)) "unset" $unset) }}

@@ -1,5 +1,5 @@
 sandbox:
-  # Paths every sandbox reads (srt allows them, sbx and openshell copy them into the sandbox)
+  # Paths every sandbox reads (srt allows them, the VM sandboxes copy them into the sandbox)
   read:
     # Git configuration (signing, aliases, etc.)
     - ~/.config/git
@@ -11,27 +11,33 @@ sandbox:
     - ~/.config/mise/config.toml
 
     # Claude harness
+    - ~/.claude/CLAUDE.md
     - ~/.claude/RTK.md
     - ~/.claude/agents
     - ~/.claude/hooks
+    - ~/.claude/plugins
     - ~/.claude/rules
+    - ~/.claude/settings.json
     - ~/.claude/skills
 
     # Copilot harness
     - ~/.copilot/agents
+    - ~/.copilot/config.json
     - ~/.copilot/copilot-instructions.md
+    - ~/.copilot/extensions
     - ~/.copilot/hooks
+    - ~/.copilot/installed-plugins
     - ~/.copilot/instructions
     - ~/.copilot/lsp-config.json
     - ~/.copilot/mcp-config.json
+    - ~/.copilot/permissions-config.json
+    - ~/.copilot/plugin-data
+    - ~/.copilot/servers
     - ~/.copilot/settings.json
     - ~/.copilot/skills
 
     # Agent Skills (opencode, pi)
     - ~/.agents/skills
-
-    # MemPalace
-    - ~/.mempalace
 
     # OpenCode harness
     - ~/.config/opencode/agents
@@ -43,10 +49,13 @@ sandbox:
 
     # Pi harness
     - ~/.pi/agent/extensions
+    - ~/.pi/agent/git
     - ~/.pi/agent/keybindings.json
     - ~/.pi/agent/mcp.json
     - ~/.pi/agent/models.json
+    - ~/.pi/agent/npm
     - ~/.pi/agent/prompts
+    - ~/.pi/agent/settings.json
     - ~/.pi/agent/skills
     - ~/.pi/agent/trust.json
 
@@ -59,49 +68,20 @@ sandbox:
     - ~/.local/share/mise
     - ~/.local/share/uv
     - ~/.local/state/nix
-    # - ~/.cache/mise
 
     # MemPalace embedding model
     - ~/.cache/chroma/onnx_models/all-MiniLM-L6-v2
 
-  # Paths only the shared kernel sandboxes read, since sbx seeds these files itself
+  # Paths only the shared kernel sandboxes read
   read_host:
     # Claude harness
     - ~/.claude.json
-    - ~/.claude/CLAUDE.md
-    - ~/.claude/plugins
-    - ~/.claude/settings.json
 
     # Copilot harness
     - ~/.copilot/.cache
-    - ~/.copilot/config.json
-    - ~/.copilot/extensions
-    - ~/.copilot/installed-plugins
-    - ~/.copilot/permissions-config.json
-    - ~/.copilot/plugin-data
-    - ~/.copilot/servers
 
-    # Pi harness
-    - ~/.pi/agent/git
-    - ~/.pi/agent/npm
-    - ~/.pi/agent/settings.json
-
-    # RC files
-    # - ~/.bash_aliases
-    # - ~/.bash_logout
-    # - ~/.bashenv
-    # - ~/.bashrc
-    # - ~/.env.zsh
-    # - ~/.p10k.zsh
-    # - ~/.profile
-    # - ~/.zlogout
-    # - ~/.zprofile
-    # - ~/.zshenv
-    # - ~/.zshrc
-
-    # RC directories
-    # - ~/.cache/zsh
-    # - ~/.cache/zsh4humans
+    # MemPalace
+    - ~/.mempalace
 
   # Paths only the shared kernel sandboxes write, since the other sandboxes make their whole home writable
   write:
@@ -162,29 +142,30 @@ sandbox:
     - ~/.local/share/mise/command-wrappers
   deny_write: []
 
-  # Variables every sandbox masks, keyed by name. The hosts add up to the repository ones,
-  # and an optional extract regex keeps capture group 1 as the secret.
+  # Credentials to provide under sandboxes.
   #
-  # Note that without 'extract' to at least '^(.+)$', a fake key will be provided even on empty environment variables.
-  credentials:
-    ANTHROPIC_API_KEY:
-      extract: ^(.+)$
-      hosts: [api.anthropic.com]
-    ANTHROPIC_AUTH_TOKEN:
-      extract: ^(.+)$
-      hosts: [api.anthropic.com]
-    CLAUDE_CODE_OAUTH_TOKEN:
-      extract: ^(.+)$
-      hosts: [api.anthropic.com]
-    COPILOT_GITHUB_TOKEN:
-      extract: ^(?:gho_|ghu_|github_pat_)(.+)$
-      hosts: ["*.githubcopilot.com", api.github.com, githubcopilot.com]
-    GITHUB_TOKEN:
-      extract: ^(.+)$
-      hosts: [api.github.com, uploads.github.com]
-    GITLAB_TOKEN:
-      extract: ^(.+)$
-      hosts: [gitlab.com]
+  # The 'extract' keys only serves on 'srt' to mask all or part of a given secret,
+  # useful to only had some part of it when tools check prefixes.
+  credentials: {}
+    # Commented until a solution on empty tokens is found in microsandbox and sbx (srt would work but you know)
+    # ANTHROPIC_API_KEY:
+    #   extract: ^(.+)$
+    #   hosts: [api.anthropic.com]
+    # ANTHROPIC_AUTH_TOKEN:
+    #   extract: ^(.+)$
+    #   hosts: [api.anthropic.com]
+    # CLAUDE_CODE_OAUTH_TOKEN:
+    #   extract: ^(.+)$
+    #   hosts: [api.anthropic.com]
+    # COPILOT_GITHUB_TOKEN:
+    #   extract: ^(?:gho_|ghu_|github_pat_)(.+)$
+    #   hosts: ["*.githubcopilot.com", api.github.com, githubcopilot.com]
+    # GITHUB_TOKEN:
+    #   extract: ^(.+)$
+    #   hosts: [api.github.com, uploads.github.com]
+    # GITLAB_TOKEN:
+    #   extract: ^(.+)$
+    #   hosts: [gitlab.com]
 
   # Network constraints
   network:
@@ -205,7 +186,6 @@ sandbox:
       - mcr.microsoft.com
       - mise-java.jdx.dev
       - mise-versions.jdx.dev
-      - mise.jdx.dev
       - mise.run
       - nodejs.org
       - pkgs.alpinelinux.org
@@ -235,6 +215,7 @@ sandbox:
       - api.github.com
       - artifacthub.io
       - aur.archlinux.org
+      - bun.com
       - bun.sh
       - cert-manager.io
       - chezmoi.io
@@ -264,6 +245,7 @@ sandbox:
       - docs.gitlab.com
       - docs.google.com
       - docs.kernel.org
+      - docs.microsandbox.dev
       - docs.mistral.ai
       - docs.podman.io
       - docs.renovatebot.com
@@ -303,6 +285,7 @@ sandbox:
       - man.openbsd.org
       - mempalaceofficial.com
       - microsoft.github.io
+      - mise.jdx.dev
       - nix-community.github.io
       - npmjs.com
       - oauth2-proxy.github.io
@@ -328,11 +311,13 @@ sandbox:
       - trivy.dev
       - university.gitlab.com
       - wiki.archlinux.org
+      - www.agentsview.io
       - www.chezmoi.io
       - www.freedesktop.org
       - www.rtk-ai.app
       - www.schemastore.org
       - www.skills.sh
+      - zed.dev
 
     deny_domain: []
       # - altssh.gitlab.com

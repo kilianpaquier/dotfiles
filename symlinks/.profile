@@ -46,6 +46,9 @@ fi
 # set PATH so it includes bun global dependencies
 [ -d "$HOME/.bun/bin" ] && PATH="$HOME/.bun/bin:$PATH"
 
+# set PATH so it includes microsandbox launchers if it exists
+[ -d "$HOME/.microsandbox/bin" ] && PATH="$HOME/.microsandbox/bin:$PATH"
+
 # set PATH so it includes krew if it exists
 [ -d "${KREW_ROOT:-$HOME/.krew}/bin" ] && PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 

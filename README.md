@@ -138,7 +138,7 @@ Once answered, `chezmoi init --prompt` proposes the current answers for `machine
 | Whether to sign commits with the SSH key                                            | `true`                 |                       | `git.ssh`            |
 | Which AI agent runtimes to install (`claude`, `copilot`, `opencode`, `pi`)          | Depends on the profile |                       | `ai.runtimes`        |
 | Which agent plugins to enable (`cave-talk`, `feature-dev`, `humanizer`, `ponytail`) | Depends on the profile | at least one agent    | `ai.plugins`         |
-| Which sandboxes to run the agents in (`sbx`, `srt`)                                 |                        | at least one agent    | `ai.sandboxes`       |
+| Which sandboxes to configure (`microsandbox`, `sbx`, `srt`)                         |                        | at least one agent    | `ai.sandboxes`       |
 | Which container runtimes to install (`docker` rootless, `podman`)                   | Depends on the profile |                       | `container.runtimes` |
 | Which container engine gitlab-ci-local should use                                   |                        | two runtimes selected | `container.engine`   |
 | Which tool bundles to configure, see [Tooling](#tooling)                            | Depends on the profile | `mise` selected       | `tools.mise`         |
@@ -358,13 +358,15 @@ Which ones are installed depends on the chosen runtime, the tools installed with
 | `terraform-ls`              | Language server    | [claude-code-lsps](https://github.com/piebald-ai/claude-code-lsps) | `terraform` in `tools.mise`, `claude` and `copilot` only |
 | `tofu-ls`                   | Language server    | [claude-code-lsps](https://github.com/piebald-ai/claude-code-lsps) | `opentofu` in `tools.mise`, `claude` and `copilot` only  |
 
-> ![warning]
+> [!warning]
 > For now, components coming from plugins (claude-code-lsps, docker/skills, humanizer, mempalace, one-for-all, ponytail, spf13/go-skills)
 > are not available on **OpenCode** and **Pi**.
 
 ### Agent sandboxes
 
-The `ai.sandboxes` prompt picks how your agents are isolated, on the host with **srt**, or in a microVM with **sbx**.
+The `ai.sandboxes` prompt picks which sandboxes **chezmoi** configures for your agents, **srt** on the host, or **sbx** and **microsandbox** in a microVM.
+Both microVM sandboxes start from an image that `chezmoi apply` rebuilds once a day,
+and your dev tools install inside the sandbox the first time you run them, apart from host-side ones such as **incus** or **mempalace**.
 
 #### Host sandbox
 
@@ -390,19 +392,44 @@ since **srt** masks it from the agent.
 #### Full sandbox (sbx)
 
 For unattended runs, untrusted repositories or long tasks, [**Docker Sandboxes**](https://docs.docker.com/ai/sandboxes/) runs the whole agent in a microVM, provided your user is in the `kvm` group.
-Your **GitLab** and **GitHub** tokens stay on the host, and the agent signs commits with your SSH key but can't log in to either over SSH.
+The tokens you store with `sbx secret set` stay on the host, and the agent signs commits with your SSH key but can't log in to **GitLab** or **GitHub** over SSH.
 
-Set it up once, then start an agent from a project:
+Set it up once:
 
 ```sh
 sbx login
-sbx secret set anthropic                        # Claude Code API key, or /login inside the sandbox for a subscription
-sbx secret set github --command 'gh auth token' # gh, and Copilot sign-in
-sbx secret set gitlab                           # GitLab token with the api scope
+sbx secret set github --command 'gh auth token' # or anthropic, copilot, see sbx secret set --help
 ```
 
-> [!warning]
-> For now, **sbx** doesn't get the local harness mounted, so running agents may not be efficient.
+Then start an agent from a project:
+
+```sh
+sbx run claude # or copilot, opencode, shell
+sbx run shell -- claude # or copilot, opencode, pi
+```
+
+Every `sbx run` picks up your current harness, so a new sandbox gets your latest agent settings without an apply.
+
+#### Full sandbox (microsandbox)
+
+For a fresh microVM on every launch, [**microsandbox**](https://github.com/superradcompany/microsandbox) runs the agent, provided your user is in the `kvm` group.
+Add `microsandbox` to `ai.sandboxes` in your **chezmoi** config, since the prompt doesn't ask again.
+
+Start an agent:
+
+```sh
+msb run --conf ~/.config/sandboxes/microsandbox/sandbox.yaml -- claude # or copilot, opencode, pi
+```
+
+Each launch boots a new VM with your harness copied in, and the tools it installs stay for the next launches.
+The project is mounted read-write at its own path, egress is limited to the sandbox hosts, and everything else is dropped on exit.
+
+To hand the agent a token, declare it under `credentials` in `~/.config/chezmoi/sandbox.local.yaml` and run `chezmoi apply`,
+then set its value in `[wrappers.msb.env]` of `~/.config/mise/config.secrets.toml`.
+Outside the guest, **microsandbox** swaps the value in, however fails the launch when a declared token is unset or empty, hence the usage of you local credentials only.
+
+VM commits aren't signed, since the guest has no ssh-agent.
+AWS credentials don't work inside the VM, since requests get signed in the guest.
 
 ### Local files
 

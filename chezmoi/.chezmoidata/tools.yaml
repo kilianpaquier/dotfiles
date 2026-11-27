@@ -76,7 +76,7 @@ default_agent_runtimes:
   home: [claude, copilot]
   soprasteria: [copilot]
 
-sandboxes: [sbx, srt]
+sandboxes: [microsandbox, sbx, srt]
 default_sandboxes:
   home: [sbx, srt]
   soprasteria: []

@@ -99,19 +99,31 @@ AppData
 .copilot
 {{- end }}
 
+{{- if eq (len $data.ai.sandboxes) 0 }}
+.config/chezmoi/sandbox.local.yaml
+{{- end }}
+
 {{- if not (has "srt" $data.ai.sandboxes) }}
 .srt-settings.json
 {{- end }}
 
-{{- if not (has "sbx" $data.ai.sandboxes) }}
+{{- if not (has "microsandbox" $data.ai.sandboxes) }}
+.config/sandboxes/microsandbox
+{{- end }}
+
+{{- if not (or (has "microsandbox" $data.ai.sandboxes) (has "sbx" $data.ai.sandboxes)) }}
 .config/sandboxes
+{{- end }}
+
+{{- if not (has "sbx" $data.ai.sandboxes) }}
+.config/sandboxes/sandboxes
 .local/bin/sbx
 .sbx
 {{- end }}
 
-{{- range $agent := list "claude" "copilot" "opencode" "pi" }}
-{{- if not (has $agent $data.ai.runtimes) }}
-.sbx/kits/{{ $agent }}
+{{- range .agent_runtimes }}
+{{- if not (has . $data.ai.runtimes) }}
+.sbx/kits/{{ . }}
 {{- end }}
 {{- end }}
 

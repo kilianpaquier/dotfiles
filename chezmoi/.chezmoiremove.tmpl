@@ -43,6 +43,10 @@
 .cache/sandboxes
 {{- end }}
 
+{{- if not (has "microsandbox" .ai.sandboxes) }}
+.microsandbox
+{{- end }}
+
 {{- if not (has "sbx" .ai.sandboxes) }}
 .sbx
 .local/share/sandboxes

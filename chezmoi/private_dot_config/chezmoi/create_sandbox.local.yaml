@@ -28,13 +28,20 @@ dl_domain: []
 fetch_domain: []
   # - docs.corp.example
 
-# Variables every sandbox masks, keyed by name. The hosts add up to the repository ones,
-# and an optional extract regex keeps capture group 1 as the secret.
+# Credentials to provide under sandboxes.
 #
-# Note that without 'extract' to at least '^(.+)$', a fake key will be provided even on empty environment variables.
+# The 'extract' keys only serves on 'srt' to mask all or part of a given secret,
+# useful to only had some part of it when tools check prefixes.
+#
 # When adding a new public URL not company specific, feel free to open a PR to add it for others too.
-credentials: {}
-  # Public URLs ones, not in the default data
+credentials:
+  # Public AI providers configuration
+  # ANTHROPIC_API_KEY:
+  #   extract: ^(.+)$
+  #   hosts: [api.anthropic.com]
+  # ANTHROPIC_AUTH_TOKEN:
+  #   extract: ^(.+)$
+  #   hosts: [api.anthropic.com]
   # ANTHROPIC_AWS_API_KEY:
   #   extract: ^(.+)$
   #   hosts: ["*.api.aws"]
@@ -50,9 +57,21 @@ credentials: {}
   #   hosts: ["*.amazonaws.com"]
   # AWS_SESSION_TOKEN:
   #   hosts: ["*.amazonaws.com"]
+  # CLAUDE_CODE_OAUTH_TOKEN:
+  #   extract: ^(.+)$
+  #   hosts: [api.anthropic.com]
+  # COPILOT_GITHUB_TOKEN:
+  #   extract: ^(?:gho_|ghu_|github_pat_)(.+)$
+  #   hosts: ["*.githubcopilot.com", api.github.com, githubcopilot.com]
   # GEMINI_API_KEY:
   #   extract: ^(.+)$
   #   hosts: [generativelanguage.googleapis.com]
+  # GITHUB_TOKEN:
+  #   extract: ^(.+)$
+  #   hosts: [api.github.com, uploads.github.com]
+  # GITLAB_TOKEN:
+  #   extract: ^(.+)$
+  #   hosts: [gitlab.com]
   # GOOGLE_API_KEY:
   #   extract: ^(.+)$
   #   hosts: [generativelanguage.googleapis.com]
@@ -60,7 +79,7 @@ credentials: {}
   #   extract: ^(.+)$
   #   hosts: [api.openai.com]
 
-  # Corp ones, hosts of a name already in the default data add up to its own
+  # Corp AI providers, hosts of a name already in the default data add up to its own
   # ANTHROPIC_API_KEY:
   #   extract: ^(.+)$
   #   hosts: [llm-gateway.corp.example]

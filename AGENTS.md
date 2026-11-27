@@ -51,7 +51,7 @@ Done when the path sits in exactly one row's file, plus its pair from step 3.
 
 Start from a sibling tool (*e.g.* `docker` or `podman`), and give the new one each item the sibling has.
 
-- A CLI gets its bundle in `private_dot_config/mise/modify_config.toml.py.tmpl` and its name in the `tools.mise` choices of `.chezmoidata/tools.yaml`.
+- A CLI gets its lazy entry in `private_dot_config/mise/conf.d/20-tools.toml`, and its name in the `tools.mise` choices of `.chezmoidata/tools.yaml` when **chezmoi** configures it.
 - A system package or desktop app goes in `home.nix.tmpl`, and a desktop app in `winget-sync.ps1` too.
 - A CLI that prints its own **zsh** completion gets a line in `ZSH_COMPLETIONS` of `symlinks/.env.zsh`.
 - Ask which config keys **chezmoi** owns (a plain file) and which stay the tool's (a `modify_` script), since the user decides per tool.

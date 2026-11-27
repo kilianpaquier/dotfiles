@@ -141,7 +141,7 @@ Once answered, `chezmoi init --prompt` proposes the current answers for `machine
 | Which sandboxes to run the agents in (`sbx`, `srt`)                                 |                        | at least one agent    | `ai.sandboxes`       |
 | Which container runtimes to install (`docker` rootless, `podman`)                   | Depends on the profile |                       | `container.runtimes` |
 | Which container engine gitlab-ci-local should use                                   |                        | two runtimes selected | `container.engine`   |
-| Which tool bundles to install, see [Tooling](#tooling)                              | Depends on the profile | `mise` selected       | `tools.mise`         |
+| Which tool bundles to configure, see [Tooling](#tooling)                            | Depends on the profile | `mise` selected       | `tools.mise`         |
 
 ### Server only
 
@@ -232,9 +232,12 @@ you would most likely want some applications to be installed, the repository ext
 
 ### Tooling
 
-Dev tools are grouped into bundles that [**mise**](https://mise.jdx.dev) installs.
-The next apply reconciles them with your **chezmoi** configuration, so a tool you select or add gets installed while one you unselect or remove gets uninstalled.
-Anything you installed by hand with **mise** stays, unless **chezmoi** manages it.
+Every Linux machine gets the tools of every bundle below, selected or not,
+and [**mise**](https://mise.jdx.dev) installs each one the first time you run one of its commands rather than at apply.
+
+Once installed, a global tool upgrades itself once a day when you use it, and **mise** removes the replaced version a day later.
+A bundle you select in `tools.mise` adds what **chezmoi** configures for its tools, such as their settings or agent plugins.
+Your own `mise use -g` goes to `~/.config/mise/config.toml`, which **chezmoi** leaves to you, and a version you set there wins over this repository's.
 
 Secrets such as `GITLAB_TOKEN` go in the `[env]` table of `~/.config/mise/config.secrets.toml` (not reachable by sandboxed agents),
 which **chezmoi** creates empty and never overwrites.
@@ -248,9 +251,9 @@ GITHUB_TOKEN = "{{ exec(command='gopass show -o dev/github/token') }}"
 
 Avoid `cache_duration` and `cache_key` on `exec`, since **mise** then keeps the value in plaintext in its cache directory.
 
-The following tools are always installed without capability to skip them: age, cosign, node 24, sops, usage.
+Outside the bundles, you also get **age**, **apm**, **cosign**, **herdr**, **node** 24, **sops**, **usage**, the agent runtimes and the sandboxes.
 
-| Bundle                      | Installs                                          | Home profile defaults | Sopra Steria profile defaults |
+| Bundle                      | Tools                                             | Home profile defaults | Sopra Steria profile defaults |
 | --------------------------- | ------------------------------------------------- | --------------------- | ----------------------------- |
 | `agentsview`                | agentsview                                        | x                     | x                             |
 | `bun`                       | bun                                               | x                     |                               |
@@ -263,10 +266,10 @@ The following tools are always installed without capability to skip them: age, c
 | `go`                        | go, golangci-lint                                 | x                     | x                             |
 | `hugo`                      | dart-sass, hugo-extended                          | x                     | x                             |
 | `incus`                     | incus                                             | x                     |                               |
-| `java`                      | java (LTS), maven                                 |                       | x                             |
+| `java`                      | java (LTS), jdtls, maven                          |                       | x                             |
 | `just`                      | just                                              | x                     |                               |
 | `k8s`                       | helm, helm-ct, helmfile, krew, kubectl, kustomize | x                     | x                             |
-| `kotlin`                    | kotlin                                            |                       |                               |
+| `kotlin`                    | kotlin, kotlin-lsp                                |                       |                               |
 | `mempalace`                 | mempalace                                         | x                     | x                             |
 | `opentofu`                  | opentofu, tflint, tofu-ls                         | x                     |                               |
 | `pre-commit`                | pre-commit                                        | x                     | x                             |

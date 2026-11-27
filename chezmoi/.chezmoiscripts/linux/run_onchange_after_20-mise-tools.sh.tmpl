@@ -4,17 +4,11 @@ set -e
 
 # date: {{ now | date "2006-01-02" }}
 # mise config: {{ list
-  (includeTemplate "private_dot_config/mise/modify_config.toml.py.tmpl" .)
-  (includeTemplate "private_dot_config/mise/modify_private_config.secrets.toml.py.tmpl" .) | join "" | sha256sum }}
+  (include (joinPath .chezmoi.homeDir ".config/mise/conf.d/20-tools.toml"))
+  (include (joinPath .chezmoi.homeDir ".config/mise/config.secrets.toml")) | join "" | sha256sum }}
 
 # shellcheck disable=SC1091
 [ ! -f "$HOME/.profile" ] || . "$HOME/.profile"
 
-# run every step regardless so a single broken tool doesn't also skip pruning and reshimming.
-status=0
-mise install -y || status=$?
-mise upgrade -y || status=$?
-mise prune -y || status=$?
-mise reshim --force -y || status=$?
-
-exit "$status"
+# tools install on first use and upgrade daily on use, so only the bootstrap shims of a hand-edited config need rebuilding.
+mise reshim --force -y

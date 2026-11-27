@@ -117,7 +117,6 @@
 {{- end }}
 
 {{- if not (or (has "opentofu" .tools.mise) (has "terraform" .tools.mise)) }}
-.cache/terraform
 .cache/tflint
 .terraform.d
 {{- end }}

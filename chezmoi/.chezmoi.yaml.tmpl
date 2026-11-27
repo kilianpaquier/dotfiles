@@ -68,7 +68,7 @@
 
   {{- $_ := warnf "\navailable tools per manager:\n  %s" ($bundle_summary | join "\n  ") }}
 
-  {{- $_ := set $tools "mise" (promptMultichoiceOnce . "tools.mise" "Which tools would you like to install via mise" (index $data.tools "mise") (index $data.default_tools $profile)) }}
+  {{- $_ := set $tools "mise" (promptMultichoiceOnce . "tools.mise" "Which tools would you like chezmoi to configure" (index $data.tools "mise") (index $data.default_tools $profile)) }}
 {{- end -}}
 
 umask: 0o22

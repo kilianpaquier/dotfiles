@@ -1,0 +1,73 @@
+# Every tool installs the first time one of its commands runs, so all machines declare them all.
+# Tools with an explicit backend name their commands in lazy_bins, so mise shims them before their first install.
+[tools]
+age = { version = "latest", lazy = true }
+agentsview = { version = "latest", lazy = true, lazy_bins = ["agentsview"] }
+apm = { version = "latest", lazy = true }
+bash-language-server = { version = "latest", lazy = true, lazy_bins = ["bash-language-server"] }
+bun = { version = "latest", lazy = true }
+claude = { version = "latest", lazy = true, depends = ["node"] }
+codegraph = { version = "latest", lazy = true }
+context7 = { version = "latest", lazy = true, lazy_bins = ["ctx7"] }
+context7-mcp = { version = "latest", lazy = true, lazy_bins = ["context7-mcp"] }
+copilot = { version = "latest", lazy = true, depends = ["node"] }
+cosign = { version = "latest", lazy = true }
+dart-sass = { version = "latest", lazy = true, lazy_bins = ["sass"] }
+destructive-command-guard = { version = "latest", lazy = true, lazy_bins = ["dcg"] }
+gh = { version = "latest", lazy = true }
+gitlab-ci-local = { version = "latest", lazy = true, lazy_bins = ["gitlab-ci-local"] }
+glab = { version = "latest", lazy = true }
+go = { version = "latest", lazy = true }
+golangci-lint = { version = "latest", lazy = true }
+helm = { version = "latest", lazy = true }
+helm-ct = { version = "latest", lazy = true }
+helmfile = { version = "latest", lazy = true }
+herdr = { version = "latest", lazy = true }
+hugo-extended = { version = "latest", lazy = true }
+incus = { version = "latest", lazy = true, lazy_bins = ["incus"] }
+java = { version = "lts", lazy = true }
+just = { version = "latest", lazy = true }
+kotlin = { version = "latest", lazy = true }
+krew = { version = "latest", lazy = true, lazy_bins = ["kubectl-krew"] }
+kubectl = { version = "latest", lazy = true }
+kustomize = { version = "latest", lazy = true }
+maven = { version = "latest", lazy = true }
+mempalace = { version = "latest", lazy = true, lazy_bins = ["mempalace", "mempalace-light-mcp", "mempalace-mcp"] }
+microsandbox = { version = "0.7.15", lazy = true }
+node = { version = "24", lazy = true }
+opencode = { version = "latest", lazy = true, lazy_bins = ["opencode"], depends = ["node"] }
+opentofu = { version = "latest", lazy = true }
+pi = { version = "latest", lazy = true, depends = ["node"] }
+pre-commit = { version = "latest", lazy = true }
+pulumi = { version = "latest", lazy = true }
+rtk = { version = "latest", lazy = true }
+sbx = { version = "latest", lazy = true, lazy_bins = ["sbx"] }
+shellcheck = { version = "latest", lazy = true }
+sops = { version = "latest", lazy = true }
+srt = { version = "latest", lazy = true, lazy_bins = ["srt"] }
+terraform = { version = "latest", lazy = true }
+terraform-ls = { version = "latest", lazy = true }
+tflint = { version = "latest", lazy = true }
+tofu-ls = { version = "latest", lazy = true, lazy_bins = ["tofu-ls"] }
+usage = { version = "latest", lazy = true }
+uv = { version = "latest", lazy = true }
+
+"http:jdtls" = {
+    lazy = true,
+    lazy_bins = ["jdtls"],
+    url = "https://download.eclipse.org/jdtls/snapshots/jdt-language-server-latest.tar.gz",
+    version = "latest",
+    version_json_path = ".tags[].name",
+    version_list_url = "https://mise-versions.jdx.dev/api/github/repos/eclipse-jdtls/eclipse.jdt.ls/tags",
+    version_order = "semver"
+}
+"http:kotlin-lsp" = {
+    lazy = true,
+    lazy_bins = ["kotlin-lsp"],
+    rename_exe = { intellij-server = "kotlin-lsp" },
+    url = 'https://download.jetbrains.com/language-server/kotlin-server/{{ version }}/kotlin-server-{{ version }}{{ arch(x64="", arm64="-aarch64") }}.tar.gz',
+    version = "latest",
+    version_expr = 'map(fromJSON(body).releases, { trimPrefix(#.tag_name, "kotlin-lsp/v") })',
+    version_list_url = "https://mise-versions.jdx.dev/api/github/repos/Kotlin/kotlin-lsp/releases",
+    version_order = "semver"
+}

@@ -3,9 +3,13 @@
 set -e
 
 # date: {{ now | date "2006-01-02T15" }}
-# plugins config: {{ list
-  (includeTemplate "plugins.json.tmpl" (merge (dict "lsps" true) .))
-  (include "dot_apm/apm.yml.tmpl") | join "" | sha256sum }}
+# apm config: {{ include "dot_apm/apm.yml.tmpl" | sha256sum }}
+{{- if has "claude" .ai.runtimes }}
+# claude settings: {{ include (joinPath .chezmoi.homeDir ".claude/settings.json") | sha256sum }}
+{{- end }}
+{{- if has "copilot" .ai.runtimes }}
+# copilot settings: {{ include (joinPath .chezmoi.homeDir ".copilot/settings.json") | sha256sum }}
+{{- end }}
 
 # shellcheck disable=SC1091
 [ ! -f "$HOME/.profile" ] || . "$HOME/.profile"

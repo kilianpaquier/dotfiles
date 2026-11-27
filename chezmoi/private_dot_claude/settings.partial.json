@@ -176,7 +176,10 @@
             "mcp__plugin_mempalace_mempalace__mempalace_delete_tunnel",
             "mcp__plugin_mempalace_mempalace__mempalace_kg_invalidate"
         ],
-        "deny": []
+        "deny": [
+            "SearchPlugins",
+            "SuggestPluginInstall"
+        ]
     },
     "preferredNotifChannel": "auto",
     "remoteControlAtStartup": false,

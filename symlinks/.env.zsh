@@ -64,11 +64,13 @@ ZSH_COMPLETIONS_HELP=()
 
 # Load plugins asynchronously after z4h initialization
 plugins=(
-  kilianpaquier/zsh-plugins/completions
   kilianpaquier/zsh-plugins/disk-cleanup
   kilianpaquier/zsh-plugins/gpg-edit
   kilianpaquier/zsh-plugins/highlight-styles
   kilianpaquier/zsh-plugins/release-sync
+
+  # must be kept last for shell tools
+  kilianpaquier/zsh-plugins/completions
 )
 for plugin in $plugins; do z4h load "$plugin"; done
 unset plugin plugins

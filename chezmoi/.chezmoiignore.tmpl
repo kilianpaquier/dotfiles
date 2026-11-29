@@ -49,7 +49,11 @@ workspaces
 
 {{- $ignore_file := joinPath .chezmoi.homeDir ".config/chezmoi/chezmoiignore" }}
 {{- if stat $ignore_file }}
-{{- range include $ignore_file | splitList "\n" }}{{- if not (hasPrefix "/" .) }}{{ . }}{{- end }}{{- end }}
+{{- range include $ignore_file | splitList "\n" }}
+{{- if not (hasPrefix "/" .) }}
+{{ . }}
+{{- end }}
+{{- end }}
 {{- end }}
 
 {{ includeTemplate "deselected.tmpl" . }}

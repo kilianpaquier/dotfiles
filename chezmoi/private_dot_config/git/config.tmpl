@@ -5,9 +5,7 @@
 	signingKey = ~/.ssh/id_ed25519
 {{- end }}
 [core]
-{{- if has "vscode" .ide }}
-	editor = code --wait
-{{- end }}
+	editor = vim
 	sshCommand = ssh -o AddKeysToAgent=$SSH_AGENT_TIMEOUT
 [credential]
 	helper = gopass

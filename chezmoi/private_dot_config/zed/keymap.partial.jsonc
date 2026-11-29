@@ -1,0 +1,23 @@
+[
+    // Agent window toggling doesn't show/hide, define a custom behavior
+    {
+        "context": "Workspace",
+        "unbind": {
+            "ctrl-alt-b": "workspace::ToggleRightDock",
+            "ctrl-alt-i": "agent::ToggleFocus",
+            "ctrl-shift-:": "agent::ToggleFocus"
+        },
+        "bindings": {
+            "ctrl-alt-i": "workspace::ToggleRightDock"
+        }
+    },
+
+    // ZSH up and down directory navigation (unbind default actions)
+    {
+        "context": "Terminal",
+        "unbind": {
+            "shift-up": "terminal::ScrollLineUp",
+            "shift-down": "terminal::ScrollLineDown"
+        }
+    }
+]

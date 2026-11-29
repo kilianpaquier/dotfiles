@@ -43,6 +43,7 @@ pulumi = { version = "latest", lazy = true }
 rtk = { version = "latest", lazy = true }
 sbx = { version = "latest", lazy = true, lazy_bins = ["sbx"] }
 shellcheck = { version = "latest", lazy = true }
+shfmt = { version = "latest", lazy = true }
 sops = { version = "latest", lazy = true }
 srt = { version = "latest", lazy = true, lazy_bins = ["srt"] }
 terraform = { version = "latest", lazy = true }

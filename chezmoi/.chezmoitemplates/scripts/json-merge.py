@@ -3,9 +3,16 @@
 import itertools
 import json
 import os
+import re
 import sys
 
 from functools import reduce
+
+# a JSON string (kept as is), a comment or a trailing comma (both dropped)
+JSONC_TOKEN = re.compile(r'"(?:\\.|[^"\\])*"|//[^\n]*|/\*.*?\*/|,(?=\s*(?:(?://[^\n]*|/\*.*?\*/)\s*)*[}\]])', re.S)
+
+def strip_jsonc(text):
+    return JSONC_TOKEN.sub(lambda match: match.group() if match.group().startswith('"') else "", text)
 
 def lookup(table, path):
     for key in path:
@@ -27,12 +34,12 @@ def main():
     # retrieve each input file lines to be able to filter unwanted ones during parsing (i.e. comments)
     lines = sys.stdin.read().splitlines(keepends=True)
 
-    # ignore comment lines from parsing (JSONC)
+    # keep the leading comment lines (JSONC), written back above the merged document
     head = list(itertools.takewhile(lambda line: line.startswith("//"), lines))
 
     text = "".join(lines[len(head):])
     try:
-        doc = json.loads(text) if text.strip() else {}
+        doc = json.loads(strip_jsonc(text)) if text.strip() else {}
     except json.JSONDecodeError as err:
         sys.exit(f"{os.environ.get('CHEZMOI_SOURCE_FILE', 'stdin')}: existing file is not valid JSON: {err}")
     wanted = json.loads(r'''{{ toJson .set }}''')

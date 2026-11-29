@@ -1,21 +1,28 @@
 {{/* chezmoi:template:missing-key=zero */}}
 {{- $set := include "dot_vscode-server/data/Machine/settings.base.partial.json" | fromJson }}
+{{- $unset := list }}
 
 {{- $local := dict }}
 {{- $file := joinPath .chezmoi.homeDir ".config/chezmoi/sandbox.local.yaml" }}
 {{- if stat $file }}{{ $local = include $file | fromYaml }}{{- end }}
 
 {{- if has "copilot" .ai.runtimes }}
-{{- $_ := mergeOverwrite $set (include "dot_vscode-server/data/Machine/settings.copilot.partial.json" | fromJson) }}
-{{- $urls := dict }}
-{{- range concat .sandbox.network.fetch_domain ($local.fetch_domain | default list) }}{{- $_ := set $urls (printf "https://%s" .) true }}{{- end }}
-{{- $_ := set $set "chat.tools.urls.autoApprove" $urls }}
+  {{- $_ := mergeOverwrite $set (include "dot_vscode-server/data/Machine/settings.copilot.partial.json" | fromJson) }}
+  {{- $urls := dict }}
+  {{- range concat .sandbox.network.fetch_domain ($local.fetch_domain | default list) }}{{- $_ := set $urls (printf "https://%s" .) true }}{{- end }}
+    {{- $_ := set $set "chat.tools.urls.autoApprove" $urls }}
 {{- else }}
-{{- $_ := mergeOverwrite $set (include "dot_vscode-server/data/Machine/settings.no-copilot.partial.json" | fromJson) }}
+  {{- range $key, $_ := include "dot_vscode-server/data/Machine/settings.copilot.partial.json" | fromJson }}
+    {{- $unset = append $unset (list $key) }}
+  {{- end }}
+  {{- $unset = append $unset (list "chat.tools.urls.autoApprove") }}
 {{- end }}
+{{- $_ := set $set "chat.disableAIFeatures" (not (has "copilot" .ai.runtimes)) }}
 
 {{- if has "claude" .ai.runtimes }}
-{{- $_ := set $set "claudeCode.claudeProcessWrapper" (printf "%s/.local/share/mise/command-wrappers/bin/claude" .chezmoi.homeDir) }}
+  {{- $_ := set $set "claudeCode.claudeProcessWrapper" (printf "%s/.local/share/mise/command-wrappers/bin/claude" .chezmoi.homeDir) }}
+{{- else }}
+  {{- $unset = append $unset (list "claudeCode.claudeProcessWrapper") }}
 {{- end }}
 
 {{- includeTemplate "scripts/json-merge.py" (dict
@@ -23,4 +30,4 @@
   "override" (list (list "chat.tools.terminal.autoApprove") (list "chat.tools.urls.autoApprove"))
   "set" $set
   "sort" (list (list) (list "chat.tools.terminal.autoApprove") (list "chat.tools.urls.autoApprove"))
-  "unset" list) }}
+  "unset" $unset) }}

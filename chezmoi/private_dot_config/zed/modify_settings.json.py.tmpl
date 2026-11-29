@@ -1,0 +1,26 @@
+{{- $set := dict }}
+{{- $unset := list }}
+
+{{- $agents := dict "claude" "claude-acp" "copilot" "github-copilot-cli" "opencode" "opencode" "pi" "pi-acp" }}
+{{- $servers := dict }}
+{{- range $runtime, $agent := $agents }}
+  {{- if has $runtime $.ai.runtimes }}
+    {{- $_ := set $servers $agent (dict "type" "registry") }}
+  {{- else }}
+    {{- $unset = append $unset (list "agent_servers" $agent) }}
+  {{- end }}
+{{- end }}
+
+{{- if has "claude" .ai.runtimes }}
+{{- $_ := set (index $servers "claude-acp") "env" (dict "CLAUDE_CODE_EXECUTABLE" (printf "%s/.local/share/mise/command-wrappers/bin/claude" .chezmoi.homeDir)) }}
+{{- end }}
+
+{{- $set = dict "agent_servers" $servers "disable_ai" (eq (len .ai.runtimes) 0) }}
+{{- $set = merge $set (pick (include "private_dot_config/zed/global_settings.partial.jsonc" | fromJsonc) "file_types" "git" "languages" "lsp" "session") }}
+
+{{- includeTemplate "scripts/json-merge.py" (dict
+  "indent" 4
+  "override" list
+  "set" $set
+  "sort" list
+  "unset" $unset) }}

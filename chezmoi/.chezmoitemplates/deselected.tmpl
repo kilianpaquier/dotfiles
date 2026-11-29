@@ -24,6 +24,9 @@
 {{- if not .wsl }}
 .wslconfig
 {{- end }}
+{{- if not (has "zed" .ide) }}
+AppData/Roaming/Zed
+{{- end }}
 {{- end }}
 
 {{- if eq .chezmoi.os "linux" }}
@@ -130,6 +133,15 @@ AppData
 {{- if or (eq $data.machine.kind "desktop") (not (has "vscode" $data.ide)) }}
 .local/bin/code
 .vscode-server
+{{- end }}
+
+{{- if not (has "zed" $data.ide) }}
+.config/zed
+{{- end }}
+
+{{- if ne $data.machine.kind "desktop" }}
+.config/zed/global_settings.json
+.config/zed/keymap.json
 {{- end }}
 
 {{- if ne $data.shell "zsh" }}

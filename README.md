@@ -275,7 +275,7 @@ Outside the bundles, you also get **age**, **apm**, **cosign**, **herdr**, **nod
 | `pre-commit`                | pre-commit                                        | x                     | x                             |
 | `pulumi`                    | pulumi                                            |                       |                               |
 | `rtk`                       | rtk                                               | x                     | x                             |
-| `shell`                     | bash-language-server, shellcheck                  | x                     | x                             |
+| `shell`                     | bash-language-server, shellcheck, shfmt           | x                     | x                             |
 | `terraform`                 | terraform, terraform-ls, tflint                   |                       | x                             |
 | `uv`                        | uv                                                | x                     | x                             |
 

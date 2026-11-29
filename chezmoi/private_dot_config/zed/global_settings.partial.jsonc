@@ -1,0 +1,297 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+    "$schema": "zed://schemas/settings",
+
+    // Theme
+    "icon_theme": "Material Icon Theme",
+    "theme": {
+        "mode": "system",
+        "light": "Ayu Light",
+        "dark": "Ayu Dark",
+    },
+    "theme_overrides": {
+        // Pseudo VSCode color mapping
+        "Ayu Dark": {
+            "background": "#191a1bff",
+            // "border": "#2a2b2cff",
+            // "border.focused": "#3994bcb3",
+            // "border.selected": "#3994bcff",
+            // "border.variant": "#2a2b2cff",
+            // "conflict": "#f48771ff",
+            // "created": "#73c991ff",
+            // "deleted": "#f48771ff",
+            // "editor.active_line.background": "#242526ff",
+            // "editor.active_line_number": "#bbbebfff",
+            // "editor.background": "#121314ff",
+            // "editor.code_lens.foreground": "#8c8c8cff",
+            // "editor.document_highlight.read_background": "#27678250",
+            // "editor.document_highlight.write_background": "#27678280",
+            // "editor.foreground": "#bbbebfff",
+            // "editor.gutter.background": "#121314ff",
+            // "editor.indent_guide": "#8384854d",
+            // "editor.indent_guide_active": "#838485ff",
+            // "editor.line_number": "#858889ff",
+            // "element.background": "#191a1bff",
+            // "element.hover": "#ffffff14",
+            // "element.selected": "#ffffff22",
+            // "elevated_surface.background": "#202122ff",
+            // "error": "#f48771ff",
+            // "ghost_element.hover": "#ffffff14",
+            // "ghost_element.selected": "#ffffff22",
+            // "icon": "#8c8c8cff",
+            // "icon.accent": "#3994bcff",
+            // "ignored": "#8c8c8cff",
+            // "info": "#3a94bcff",
+            // "link_text.hover": "#53a5caff",
+            // "modified": "#e5ba7dff",
+            "panel.background": "#191a1bff",
+            // "panel.focused_border": "#3994bcb3",
+            // "scrollbar.thumb.active_background": "#a8a9aa9c",
+            // "scrollbar.thumb.background": "#a8a9aa85",
+            // "scrollbar.thumb.hover_background": "#a8a9aa90",
+            // "search.active_match_background": "#27678290",
+            // "search.match_background": "#27678280",
+            "status_bar.background": "#191a1bff",
+            // "surface.background": "#191a1bff",
+            // "tab.active_background": "#121314ff",
+            // "tab.inactive_background": "#191a1bff",
+            // "tab_bar.background": "#191a1bff",
+            "terminal.background": "#191a1bff",
+            // "terminal.foreground": "#bfbfbfff",
+            "text": "#bfbfbfff",
+            // "text.accent": "#48a0c7ff",
+            // "text.disabled": "#555555ff",
+            "text.muted": "#bfbfbfff",
+            // "text.placeholder": "#555555ff",
+            "title_bar.background": "#191a1bff",
+            // "title_bar.inactive_background": "#121314ff",
+            // "toolbar.background": "#121314ff",
+            // "version_control.added": "#73c991ff",
+            // "version_control.conflict": "#f48771ff",
+            // "version_control.deleted": "#f48771ff",
+            // "version_control.ignored": "#8c8c8cff",
+            // "version_control.modified": "#e5ba7dff",
+            // "warning": "#e5ba7dff"
+        },
+    },
+
+    // General settings
+    "soft_wrap": "none",
+    "base_keymap": "VSCode",
+    "cli_default_open_behavior": "existing_window",
+    "default_open_behavior": "existing_window",
+    "autosave": "off",
+    "session": {
+        "trust_all_worktrees": true,
+    },
+    "telemetry": {
+        "anthropic_retention": false,
+        "diagnostics": false,
+        "metrics": false,
+    },
+
+    // Extensions
+    "auto_install_extensions": {
+        "dockerfile": true,
+        "git-firefly": true,
+        "golangci-lint": true,
+        "html": true,
+        "java": true,
+        "kotlin": true,
+        "material-icon-theme": true,
+        "powershell": true,
+        "sql": true,
+        "terraform": true,
+        "toml": true,
+    },
+    "suggest_extensions": false,
+
+    // Editor
+    "auto_signature_help": true,
+    "code_lens": "on",
+    "colorize_brackets": true,
+    "completion_menu_item_kind": "symbol",
+    "diagnostics": { "inline": { "enabled": true } },
+    "inlay_hints": { "enabled": true },
+    "sticky_scroll": { "enabled": true },
+    "use_smartcase_search": true,
+    "which_key": { "enabled": true },
+
+    // Panels
+    "bottom_dock_layout": "contained",
+    "collaboration_panel": {
+        "default_width": 360,
+        "dock": "left",
+    },
+    "debugger": {
+        "default_width": 360,
+        "dock": "left",
+    },
+    "git_panel": {
+        "commit_title_max_length": 50,
+        "default_width": 360,
+        "dock": "left",
+        // "entry_primary_click_action": "file_diff",
+        "file_icons": true,
+        "folder_indicator": "both",
+        "group_by": "staging",
+        "show_count_badge": true,
+        "tree_view": true,
+    },
+    "outline_panel": {
+        "button": false,
+        "dock": "left",
+    },
+    "project_panel": {
+        "default_width": 360,
+        "diagnostic_badges": true,
+        "dock": "left",
+        "entry_spacing": "comfortable",
+        "folder_indicator": "both",
+        "git_status_indicator": true,
+        "hide_root": true,
+        "starts_open": true,
+    },
+    "tabs": {
+        "file_icons": true,
+        "git_status": true,
+        "show_diagnostics": "all",
+    },
+    "terminal": {
+        "default_height": 380,
+        "dock": "bottom",
+    },
+    "title_bar": {
+        "show_branch_status_icon": true,
+        "show_onboarding_banner": false,
+        "show_sign_in": false,
+    },
+
+    // Git
+    "git": {
+        "auto_fetch": {
+            "enabled": true,
+            "interval_secs": 900,
+        },
+        "inline_blame": {
+            "show_commit_summary": true,
+        },
+    },
+
+    // AI
+    "agent": {
+        "threads_sidebar": {
+            "position": "right",
+        },
+        "dock": "right",
+        "enabled": true,
+        "button": true,
+        "play_sound_when_agent_done": "when_hidden",
+        "show_turn_stats": true,
+    },
+
+    // Languages specifics
+    "file_types": {
+        "Shell Script": ["*.*sh", "*.sh.tmpl", "*.zsh.tmpl"],
+        "JSONC": [
+            "**/renovate/*.json*",
+            "renovate.json*",
+            "**/{zed,Zed}/global_settings.json",
+            "*.json.tmpl",
+        ],
+        "Dockerfile": ["Dockerfile*.tmpl"],
+        "Git Ignore": ["*ignore", "*ignore.tmpl"],
+        "Helm": ["**/chart/templates/*.yaml"],
+        "Markdown": ["*.mdc", "*.md.tmpl"],
+        "TOML": ["*.toml.tmpl"],
+        "Terraform": ["*.hcl", "*.tf"],
+        "YAML": ["*.yaml.tmpl", "*.yml.tmpl", "*.yml.part.tmpl"],
+    },
+    "languages": {
+        "Git Commit": { "show_edit_predictions": false },
+        "Go": { "language_servers": ["gopls", "golangci-lint"] },
+        "JSON": { "tab_size": 4 },
+        "JSONC": { "tab_size": 4 },
+        "Markdown": { "tab_size": 2, "soft_wrap": "none" },
+        "Plain Text": { "show_edit_predictions": false, "soft_wrap": "none" },
+        "Shell Script": {
+            "formatter": {
+                "external": {
+                    "command": "shfmt",
+                    "arguments": [
+                        "--filename",
+                        "{buffer_path}",
+                        "--indent",
+                        "2",
+                    ],
+                },
+            },
+            "tab_size": 2,
+        },
+        "YAML": { "tab_size": 2 },
+    },
+    "lsp": {
+        "golangci-lint": {
+            "initialization_options": {
+                "command": [
+                    "golangci-lint",
+                    "run",
+                    "--output.json.path",
+                    "stdout",
+                    "--show-stats=false",
+                    "--output.text.path=",
+                ],
+            },
+        },
+        "gopls": {
+            "initialization_options": { "vulncheck": "Imports" },
+        },
+        "json-language-server": {
+            "settings": {
+                "json": {
+                    "schemas": [
+                        {
+                            "fileMatch": [
+                                "**/renovate/*.json*",
+                                "renovate.json*",
+                            ],
+                            "url": "https://docs.renovatebot.com/renovate-schema.json",
+                        },
+                    ],
+                },
+            },
+        },
+        "yaml-language-server": {
+            "settings": {
+                "yaml": {
+                    "schemas": {
+                        "https://json.schemastore.org/github-workflow.json": "**/.github/workflows/*.yml",
+                        "https://json.schemastore.org/github-action.json": "**/.github/actions/**/*.yml",
+                        "https://json.schemastore.org/hugo.json": "**/hugo.*",
+                        "https://golangci-lint.run/jsonschema/golangci.jsonschema.json": "**/golangci.yml",
+                        "https://raw.githubusercontent.com/canonical/cloud-init/main/cloudinit/config/schemas/versions.schema.cloud-config.json": [
+                            "**/cloud-init.yml",
+                            "**/cloud-init/**/*.yml",
+                            "**/cloudinit/**/*.yml",
+                        ],
+                        "https://dependabot-gitlab.gitlab.io/dependabot/dependabot-gitlab-schema.json": "**/.gitlab/dependabot.yml",
+                        "https://gitlab.com/gitlab-org/gitlab-foss/-/raw/master/app/assets/javascripts/editor/schema/ci.json": [
+                            ".gitlab-ci.yml",
+                            ".gitlab-ci-diod.yml",
+                            "**/.gitlab/**/*.yml",
+                            "**/tbc-*/templates/**/*.yml",
+                            "**/templates/**/*.yml",
+                        ],
+                    },
+                },
+            },
+        },
+    },
+}

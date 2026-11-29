@@ -130,6 +130,13 @@
 .local/share/uv
 {{- end }}
 
+{{- if not (has "zed" .ide) }}
+.cache/zed
+.local/share/zed
+.local/state/zed
+.zed_server
+{{- end }}
+
 {{- if not (has "docker" .container.runtimes) }}
 .config/docker
 {{- end }}
@@ -143,5 +150,11 @@
 .cache/zsh
 .cache/zsh4humans
 .zshenv
+{{- end }}
+{{- end }}
+
+{{- if eq .chezmoi.os "windows" }}
+{{- if not (has "zed" .ide) }}
+AppData/Local/Zed
 {{- end }}
 {{- end }}

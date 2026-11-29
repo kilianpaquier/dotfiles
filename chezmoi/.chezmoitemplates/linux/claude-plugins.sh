@@ -9,7 +9,7 @@ jq -r '.extraKnownMarketplaces | to_entries[] | .key + " " + (.value.source | [.
 done
 claude plugin marketplace update || true
 
-installed=" $(claude plugin list --json | jq -r '.[].id' | tr '\n' ' ')"
+installed=" $(claude plugin list --json | jq -r '.[] | select(.id | endswith("@builtin") | not) | .id' | tr '\n' ' ')"
 for plugin in $(jq -r '.enabledPlugins | keys[]' "$HOME/.claude/settings.json"); do
   case "$installed" in *" $plugin "*) continue ;; esac
   claude plugin install "$plugin" || true
@@ -20,4 +20,4 @@ done
 for plugin in $disabled; do
   case "$installed" in *" $plugin "*) claude plugin uninstall "$plugin" || true ;; esac
 done
-claude plugin list --json | jq -r '.[].id' | xargs -r -n1 claude plugin update -y
+claude plugin list --json | jq -r '.[] | select(.id | endswith("@builtin") | not) | .id' | xargs -r -n1 claude plugin update -y

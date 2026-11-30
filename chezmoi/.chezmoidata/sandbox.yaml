@@ -214,6 +214,7 @@ sandbox:
       - antigravity.google
       - api.github.com
       - artifacthub.io
+      - aube.sh
       - aur.archlinux.org
       - bun.com
       - bun.sh
@@ -247,6 +248,8 @@ sandbox:
       - docs.kernel.org
       - docs.microsandbox.dev
       - docs.mistral.ai
+      - docs.netbird.io
+      - docs.nextcloud.com
       - docs.podman.io
       - docs.renovatebot.com
       - docs.rs
@@ -263,6 +266,7 @@ sandbox:
       - gvisor.dev
       - helm.sh
       - helmfile.readthedocs.io
+      - help.libreoffice.org
       - herdr.dev
       - hermes-agent.nousresearch.com
       - hindsight.vectorize.io
@@ -289,6 +293,7 @@ sandbox:
       - nix-community.github.io
       - npmjs.com
       - oauth2-proxy.github.io
+      - obsidian.md
       - open-api.netlify.com
       - opencode.ai
       - openjdk.org
@@ -308,15 +313,20 @@ sandbox:
       - shellcheck.net
       - skills.sh
       - stackoverflow.com
+      - support.discord.com
+      - support.mozilla.org
+      - support.spotify.com
       - trivy.dev
       - university.gitlab.com
       - wiki.archlinux.org
       - www.agentsview.io
       - www.chezmoi.io
       - www.freedesktop.org
+      - www.jetbrains.com
       - www.rtk-ai.app
       - www.schemastore.org
       - www.skills.sh
+      - www.veracrypt.fr
       - zed.dev
 
     deny_domain: []

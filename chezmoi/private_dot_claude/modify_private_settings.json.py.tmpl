@@ -7,7 +7,9 @@
 
 {{- $fetch := list }}
 {{- range concat .sandbox.network.fetch_domain ($local.fetch_domain | default list) }}{{- $fetch = append $fetch (printf "WebFetch(domain:%s)" .) }}{{- end }}
-{{- $_ := set $set.permissions "allow" (concat $set.permissions.allow $fetch) }}
+
+{{- $tmp := printf "//tmp/claude-%s/**" .chezmoi.uid }}
+{{- $_ := set $set.permissions "allow" (concat $set.permissions.allow $fetch (list (printf "Read(%s)" $tmp) (printf "Edit(%s)" $tmp))) }}
 
 {{- $enabled_plugins := dict }}
 {{- $unset := list (list "permissions" "defaultMode") (list "permissions" "disableBypassPermissionsMode") (list "sandbox") }}

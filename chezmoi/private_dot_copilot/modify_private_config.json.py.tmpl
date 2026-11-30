@@ -1,5 +1,7 @@
 {{- $set := dict "trustedFolders" (list
+    (joinPath .chezmoi.homeDir ".copilot" "agents")
     (joinPath .chezmoi.homeDir ".copilot" "instructions")
+    (joinPath .chezmoi.homeDir ".copilot" "skills")
     (joinPath .chezmoi.homeDir ".local" "share" "chezmoi")
     (joinPath .chezmoi.homeDir "workspaces")) }}
 

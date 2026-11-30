@@ -7,6 +7,16 @@
     "chat.tools.terminal.autoApprove": {},
     "chat.useClaudeHooks": false,
     "chat.useClaudeMdFile": false,
+    "github.copilot.chat.additionalReadAccessFolders": [
+        "~/.copilot/agents",
+        "~/.copilot/extensions",
+        "~/.copilot/hooks",
+        "~/.copilot/installed-plugins",
+        "~/.copilot/instructions",
+        "~/.copilot/plugin-data",
+        "~/.copilot/servers",
+        "~/.copilot/skills"
+    ],
     "github.copilot.enable": {
         "dotenv": false,
         "http": false,

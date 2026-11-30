@@ -23,10 +23,6 @@ workspaces
 .chezmoiscripts/linux/*-agent-plugins.sh
 {{- end }}
 
-{{- if not (has "microsandbox" .ai.sandboxes) }}
-.chezmoiscripts/linux/*-microsandbox.sh
-{{- end }}
-
 {{- if or (eq (len .ai.runtimes) 0) (not (or (has "microsandbox" .ai.sandboxes) (has "sbx" .ai.sandboxes))) }}
 .chezmoiscripts/linux/*-sandbox-image.sh
 {{- end }}

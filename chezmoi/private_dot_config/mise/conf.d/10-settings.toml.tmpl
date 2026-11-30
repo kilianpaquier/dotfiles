@@ -40,11 +40,14 @@ tofu-ls = "github:opentofu/tofu-ls"
 CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1"
 CLAUDE_CODE_TMPDIR = "/tmp/claude-{{ .chezmoi.uid }}"
 COPILOT_AUTO_UPDATE = "false"
+COPILOT_BROWSER_TELEMETRY_DISABLED = "true"
+COPILOT_TELEMETRY_DISABLED = "true"
 DISABLE_ERROR_REPORTING = "1" # Claude Code
 DISABLE_UPDATES = "1" # Claude Code
 OPENCODE_DISABLE_AUTOUPDATE = "1"
 PI_SELF_UPDATE_COMMAND = "mise upgrade pi"
 PI_SKIP_VERSION_CHECK = "1"
+PI_TELEMETRY = "0"
 
 # Agent plugins
 CAVEMAN_DEFAULT_MODE = "caveman"
@@ -53,5 +56,8 @@ PONYTAIL_DEFAULT_MODE = "ultra"
 
 # Tools
 AGENTSVIEW_TELEMETRY_ENABLED = "0"
+CHECKPOINT_DISABLE = "1" # Terraform
+CTX7_TELEMETRY_DISABLED = "1"
 DO_NOT_TRACK = "1" # General env variable to disable telemetry (standard)
 MISE_IGNORED_CONFIG_PATHS = "**/private_dot_*/**"
+SBX_NO_TELEMETRY = "1"

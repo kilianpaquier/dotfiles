@@ -14,6 +14,7 @@
 .agents
 .apm-local
 .cache/apm
+.local/state/herdr
 {{- end }}
 
 {{- if not (has "claude" .ai.runtimes) }}
@@ -48,7 +49,8 @@
 {{- end }}
 
 {{- if not (has "sbx" .ai.sandboxes) }}
-.sbx
+.config/com.docker.sandboxes
+.config/sbx
 .local/share/sandboxes
 .local/state/sandboxes
 {{- end }}
@@ -61,7 +63,7 @@
 .local/state/context7
 {{- end }}
 
-{{- if not (has "destructive-command-guard" .tools.mise) }}
+{{- if or (eq (len .ai.runtimes) 0) (not (has "destructive-command-guard" .tools.mise)) }}
 .cache/dcg
 .local/state/dcg
 {{- end }}
@@ -107,6 +109,7 @@
 {{- end }}
 
 {{- if not (has "mempalace" .tools.mise) }}
+.cache/chroma
 .config/mempalace
 .mempalace
 {{- end }}
@@ -116,7 +119,11 @@
 .cache/pre-commit-zipapp
 {{- end }}
 
-{{- if not (has "rtk" .tools.mise) }}
+{{- if not (has "pulumi" .tools.mise) }}
+.pulumi
+{{- end }}
+
+{{- if or (eq (len .ai.runtimes) 0) (not (has "rtk" .tools.mise)) }}
 .local/share/rtk
 {{- end }}
 
@@ -135,6 +142,20 @@
 .local/share/zed
 .local/state/zed
 .zed_server
+{{- end }}
+
+{{- if ne .machine.kind "desktop" }}
+.config/libreoffice
+{{- end }}
+
+{{- if not (and (eq .machine.kind "desktop") (eq .profile "home")) }}
+.config/BraveSoftware
+.config/Nextcloud
+{{- end }}
+
+{{- if not (and (eq .machine.kind "desktop") (eq .profile "soprasteria")) }}
+.config/mozilla/firefox
+.mozilla/firefox
 {{- end }}
 
 {{- if not (has "docker" .container.runtimes) }}
@@ -157,4 +178,24 @@
 {{- if not (has "zed" .ide) }}
 AppData/Local/Zed
 {{- end }}
+
+{{- if not (has "intellij" .ide) }}
+AppData/Local/JetBrains/IntelliJIdea*
+AppData/Roaming/JetBrains/IntelliJIdea*
+{{- end }}
+
+{{- if ne .profile "home" }}
+AppData/Local/BraveSoftware
+AppData/Roaming/LibreOffice
+AppData/Roaming/Nextcloud
+{{- end }}
+
+{{- if ne .profile "soprasteria" }}
+AppData/Roaming/obsidian
+{{- end }}
+{{- end }}
+
+{{- if not (has "vscode" .ide) }}
+.vscode
+.vscode-shared
 {{- end }}

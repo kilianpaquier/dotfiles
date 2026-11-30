@@ -1,0 +1,2 @@
+{{- /* chezmoi:modify-template */ -}}
+{{ fromJsonc (.chezmoi.stdin | default "{}") | setValueAtPath "telemetry.disable" true | toPrettyJson "    " }}

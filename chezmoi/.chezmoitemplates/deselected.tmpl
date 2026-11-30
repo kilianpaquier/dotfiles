@@ -24,6 +24,9 @@
 {{- if not .wsl }}
 .wslconfig
 {{- end }}
+{{- if not (has "vscode" .ide) }}
+AppData/Roaming/Code
+{{- end }}
 {{- if not (has "zed" .ide) }}
 AppData/Roaming/Zed
 {{- end }}
@@ -59,6 +62,10 @@ AppData
 
 {{- if not (has "glab" $data.tools.mise) }}
 .config/glab-cli
+{{- end }}
+
+{{- if not (has "go" $data.tools.mise) }}
+.config/go
 {{- end }}
 
 {{- if not (has "k8s" $data.tools.mise) }}
@@ -124,10 +131,16 @@ AppData
 .sbx
 {{- end }}
 
+{{- if has "sbx" $data.ai.sandboxes }}
 {{- range .agent_runtimes }}
 {{- if not (has . $data.ai.runtimes) }}
 .sbx/kits/{{ . }}
 {{- end }}
+{{- end }}
+{{- end }}
+
+{{- if not (has "vscode" $data.ide) }}
+.config/Code
 {{- end }}
 
 {{- if or (eq $data.machine.kind "desktop") (not (has "vscode" $data.ide)) }}

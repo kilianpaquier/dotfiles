@@ -237,7 +237,7 @@ and [**mise**](https://mise.jdx.dev) installs each one the first time you run on
 
 Once installed, a global tool upgrades itself once a day when you use it, and **mise** removes the replaced version a day later.
 A bundle you select in `tools.mise` adds what **chezmoi** configures for its tools, such as their settings or agent plugins.
-Your own `mise use -g` goes to `~/.config/mise/config.toml`, which **chezmoi** leaves to you, and a version you set there wins over this repository's.
+Your own `mise use -g` goes to `~/.config/mise/config.toml`, where **chezmoi** removes the tools of every bundle so their lazy entries apply.
 
 Secrets such as `GITLAB_TOKEN` go in the `[env]` table of `~/.config/mise/config.secrets.toml` (not reachable by sandboxed agents),
 which **chezmoi** creates empty and never overwrites.

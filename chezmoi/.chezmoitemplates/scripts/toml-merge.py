@@ -39,8 +39,9 @@ def main():
         table = lookup(doc, path)
         if table is None:
             continue
-        for key in sorted(table):
-            value = table.pop(key)
+        # Pop every key first, since tomlkit picks a table's blank line against the item before it, which a later pop would move.
+        items = [(key, table.pop(key)) for key in sorted(table)]
+        for key, value in items:
             # A table tomlkit added carries a leading blank line, doubled once sorted after a table that ends with one.
             if isinstance(value, tomlkit.items.Table):
                 value.trivia.indent = value.trivia.indent.lstrip("\n")

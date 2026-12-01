@@ -10,6 +10,7 @@
     "autoConnectIde": true,
     "autoMemoryEnabled": false,
     "autoUploadSessions": false,
+    "awaySummaryEnabled": false,
     "cleanupPeriodDays": 60,
     "defaultView": "chat",
     "effortLevel": "medium",

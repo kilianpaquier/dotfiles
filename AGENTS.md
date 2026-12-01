@@ -13,7 +13,6 @@ The source state lives in `chezmoi/` (`.chezmoiroot`), and paths below are relat
 Each runtime of `agent_runtimes` (`.chezmoidata/tools.yaml`) gets the same setup through its own files, so an entry lands in every file of its **pair** in the same commit.
 
 - A tool permission goes in `private_dot_claude/settings.partial.json` (`permissions`) and `dot_vscode-server/data/Machine/settings.copilot.partial.json` (`chat.tools.terminal.autoApprove`).
-- [**Copilot CLI**](https://docs.github.com/en/copilot/how-tos/copilot-cli) takes tool permissions only as `--allow-tool` flags, so it has no entry.
 - A path or host an agent reaches goes in `.chezmoidata/sandbox.yaml`, which every sandbox renders.
 - A host an agent fetches goes in `sandbox.network.fetch_domain`, one it authenticates on in `auth_domain` and one it downloads from in `dl_domain`.
 - Only `fetch_domain` feeds the URL permissions of the three modify scripts, so no partial lists a host.

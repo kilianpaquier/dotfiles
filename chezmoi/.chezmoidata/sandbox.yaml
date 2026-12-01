@@ -142,30 +142,114 @@ sandbox:
     - ~/.local/share/mise/command-wrappers
   deny_write: []
 
-  # Credentials to provide under sandboxes.
+  # Credentials presets to provide under sandboxes, only when selected under ~/.config/chezmoi/sandbox.local.yaml.
   #
   # The 'extract' keys only serves on 'srt' to mask all or part of a given secret,
   # useful to only had some part of it when tools check prefixes.
-  credentials: {}
-    # Commented until a solution on empty tokens is found in microsandbox and sbx (srt would work but you know)
-    # ANTHROPIC_API_KEY:
-    #   extract: ^(.+)$
-    #   hosts: [api.anthropic.com]
-    # ANTHROPIC_AUTH_TOKEN:
-    #   extract: ^(.+)$
-    #   hosts: [api.anthropic.com]
-    # CLAUDE_CODE_OAUTH_TOKEN:
-    #   extract: ^(.+)$
-    #   hosts: [api.anthropic.com]
-    # COPILOT_GITHUB_TOKEN:
-    #   extract: ^(?:gho_|ghu_|github_pat_)(.+)$
-    #   hosts: ["*.githubcopilot.com", api.github.com, githubcopilot.com]
-    # GITHUB_TOKEN:
-    #   extract: ^(.+)$
-    #   hosts: [api.github.com, uploads.github.com]
-    # GITLAB_TOKEN:
-    #   extract: ^(.+)$
-    #   hosts: [gitlab.com]
+  presets:
+    anthropic-api-key:
+      credentials:
+        ANTHROPIC_API_KEY:
+          extract: ^(.+)$
+          hosts:
+            - api.anthropic.com
+    anthropic-auth-token:
+      credentials:
+        ANTHROPIC_AUTH_TOKEN:
+          extract: ^(.+)$
+          hosts:
+            - api.anthropic.com
+    anthropic-aws:
+      credentials:
+        ANTHROPIC_AWS_API_KEY:
+          extract: ^(.+)$
+          hosts:
+            - "*.api.aws"
+    anthropic-foundry:
+      credentials:
+        ANTHROPIC_FOUNDRY_API_KEY:
+          extract: ^(.+)$
+          hosts:
+            - "*.services.ai.azure.com"
+    aws-bedrock-token:
+      credentials:
+        AWS_BEARER_TOKEN_BEDROCK:
+          extract: ^(.+)$
+          hosts:
+            - "*.amazonaws.com"
+    aws-keys:
+      credentials:
+        AWS_ACCESS_KEY_ID:
+          hosts:
+            - "*.amazonaws.com"
+        AWS_SECRET_ACCESS_KEY:
+          hosts:
+            - "*.amazonaws.com"
+        AWS_SESSION_TOKEN:
+          hosts:
+            - "*.amazonaws.com"
+    azure-login:
+      auth_domain:
+        - "*.services.ai.azure.com"
+        - login.microsoftonline.com
+    claude-login:
+      auth_domain:
+        - claude.ai
+        - platform.claude.com
+    claude-oauth-token:
+      credentials:
+        CLAUDE_CODE_OAUTH_TOKEN:
+          extract: ^(.+)$
+          hosts:
+            - api.anthropic.com
+    copilot-token:
+      credentials:
+        COPILOT_GITHUB_TOKEN:
+          extract: ^(?:gho_|ghu_|github_pat_)(.+)$
+          hosts:
+            - "*.githubcopilot.com"
+            - api.github.com
+            - githubcopilot.com
+    gemini-api-key:
+      credentials:
+        GEMINI_API_KEY:
+          extract: ^(.+)$
+          hosts:
+            - generativelanguage.googleapis.com
+    github-token:
+      credentials:
+        GITHUB_TOKEN:
+          extract: ^(.+)$
+          hosts:
+            - api.github.com
+            - uploads.github.com
+    gitlab-token:
+      credentials:
+        GITLAB_TOKEN:
+          extract: ^(.+)$
+          hosts:
+            - gitlab.com
+    google-api-key:
+      credentials:
+        GOOGLE_API_KEY:
+          extract: ^(.+)$
+          hosts:
+            - generativelanguage.googleapis.com
+    google-login:
+      auth_domain:
+        - aiplatform.googleapis.com
+        - oauth2.googleapis.com
+    openai-api-key:
+      credentials:
+        OPENAI_API_KEY:
+          extract: ^(.+)$
+          hosts:
+            - api.openai.com
+    openai-login:
+      auth_domain:
+        - api.openai.com
+        - auth.openai.com
+        - chatgpt.com
 
   # Network constraints
   network:

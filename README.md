@@ -364,41 +364,42 @@ Which ones are installed depends on the chosen runtime, the tools installed with
 
 ### Agent sandboxes
 
-The `ai.sandboxes` prompt picks which sandboxes **chezmoi** configures for your agents, **srt** on the host, or **sbx** and **microsandbox** in a microVM.
-Both microVM sandboxes start from an image that `chezmoi apply` rebuilds once a day,
-and your dev tools install inside the sandbox the first time you run them, apart from host-side ones such as **incus** or **mempalace**.
+An agent started with a plain `claude`, `copilot`, `opencode` or `pi`, or by your IDE, runs with no sandbox at all.
+The `ai.sandboxes` prompt sets up one or more sandboxes to run it in instead, and `chezmoi init --prompt` changes that choice later.
+
+| Sandbox      | Agent runs in                   | Tokens come from     | Signed commits |
+| ------------ | ------------------------------- | -------------------- | -------------- |
+| srt          | The host, with limited access   | `[wrappers.srt.env]` | Yes            |
+| sbx          | A microVM kept between runs     | `sbx secret set`     | Yes            |
+| microsandbox | A fresh microVM on every launch | `[wrappers.msb.env]` | No             |
+
+Both microVMs boot from an image that `chezmoi apply` rebuilds once a day,
+and your dev tools install inside them the first time you run them, except host-only ones such as **incus** or **mempalace**.
 
 #### Host sandbox
 
-Start the agent from `~/workspaces` or the **chezmoi** source directory, through [**srt**](https://github.com/anthropic-experimental/sandbox-runtime):
+Start the agent through [**srt**](https://github.com/anthropic-experimental/sandbox-runtime):
 
 ```sh
-srt claude
-srt copilot
-srt opencode
-srt pi
+srt claude # or copilot, opencode, pi
 ```
 
-The agent works on your projects without seeing your secrets, while still signing commits and calling **GitLab** and **GitHub** with your credentials.
-It can't change its own settings, hooks or plugins, and it can't install tools, run containers, reach databases or `git push`, so you do those yourself.
+The agent works on your projects, signs commits and calls **GitLab** and **GitHub** with your credentials, without ever seeing them.
+It can't touch its own settings, hooks or plugins, install tools, run containers, reach databases or `git push`, so you do those yourself.
 
-The **opencode** runtime keeps saved logins, **GitHub Copilot**'s device login included, in the same database as its sessions, which the sandbox can read and write.
-Prefer `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, or `CLAUDE_CODE_OAUTH_TOKEN` in `~/.config/mise/config.secrets.toml` over a saved login where the provider takes a key,
-since **srt** masks it from the agent.
-
-> [!warning]
-> A plain `claude`, `copilot`, `opencode` or `pi`, or an agent your IDE starts, runs with no sandbox at all.
+Where a provider takes a key, prefer it over a saved login, since **srt** hides a [declared token](#hosts-and-tokens) from the agent
+(except **opencode** since it keeps its logins within a database than must be readable to correctly start).
 
 #### Full sandbox (sbx)
 
-For unattended runs, untrusted repositories or long tasks, [**Docker Sandboxes**](https://docs.docker.com/ai/sandboxes/) runs the whole agent in a microVM, provided your user is in the `kvm` group.
-The tokens you store with `sbx secret set` stay on the host, and the agent signs commits with your SSH key but can't log in to **GitLab** or **GitHub** over SSH.
-
-Set it up once:
+For unattended runs, untrusted repositories or long tasks, [**Docker Sandboxes**](https://docs.docker.com/ai/sandboxes/) runs the whole agent in a microVM,
+provided your user is in the `kvm` group.
+Log in and store your tokens once, and they stay on the host:
 
 ```sh
 sbx login
 sbx secret set github --command 'gh auth token' # or anthropic, copilot, see sbx secret set --help
+sbx secret set-custom --host gitlab.example.com --env GITLAB_TOKEN --value-stdin # any other service, see sbx secret set-custom --help
 ```
 
 Then start an agent from a project:
@@ -408,36 +409,53 @@ sbx run claude # or copilot, opencode, shell
 sbx run shell -- claude # or copilot, opencode, pi
 ```
 
-Every `sbx run` picks up your current harness, so a new sandbox gets your latest agent settings without an apply.
+Each run picks up your current agent settings without an apply.
+The agent signs commits with your SSH key, but can't log in to **GitLab** or **GitHub** over SSH.
 
 #### Full sandbox (microsandbox)
 
-For a fresh microVM on every launch, [**microsandbox**](https://github.com/superradcompany/microsandbox) runs the agent, provided your user is in the `kvm` group.
-Add `microsandbox` to `ai.sandboxes` in your **chezmoi** config, since the prompt doesn't ask again.
-
-Start an agent:
+The [**microsandbox**](https://github.com/superradcompany/microsandbox) sandbox fits the same uses,
+but boots a fresh microVM with your agent settings on every launch, again provided your user is in the `kvm` group:
 
 ```sh
 msb run --conf ~/.config/sandboxes/microsandbox/sandbox.yaml -- claude # or copilot, opencode, pi
 ```
 
-Each launch boots a new VM with your harness copied in, and the tools it installs stay for the next launches.
-The project is mounted read-write at its own path, egress is limited to the sandbox hosts, and everything else is dropped on exit.
+The project is mounted read-write at its own path and the tools the agent installs stay for the next launches, while everything else is discarded on exit.
+A [declared token](#hosts-and-tokens) left empty makes the launch fail.
 
-To hand the agent a token, declare it under `credentials` in `~/.config/chezmoi/sandbox.local.yaml` and run `chezmoi apply`,
-then set its value in `[wrappers.msb.env]` of `~/.config/mise/config.secrets.toml`.
-Outside the guest, **microsandbox** swaps the value in, however fails the launch when a declared token is unset or empty, hence the usage of you local credentials only.
+Commits made in the VM aren't signed, since it has no ssh-agent.
+AWS credentials don't work there either, because requests get signed inside the guest.
 
-VM commits aren't signed, since the guest has no ssh-agent.
-AWS credentials don't work inside the VM, since requests get signed in the guest.
+#### Hosts and tokens
+
+Every sandbox reaches the hosts listed in [sandbox.yaml](chezmoi/.chezmoidata/sandbox.yaml).
+For anything else, edit `~/.config/chezmoi/sandbox.local.yaml` and run `chezmoi apply`:
+
+```yaml
+presets: # logins and tokens, listed in the file's comments
+  - github-token
+  - openai-login
+dl_domain: # or auth_domain, fetch_domain
+  - registry.example.com
+credentials: # a token no preset covers
+  GITLAB_TOKEN:
+    hosts:
+      - gitlab.example.com
+```
+
+Each preset is one way to sign in, either a login's hosts or a token with the hosts it's sent to,
+and takes precedence over a `credentials` entry for the same token.
+Each apply then adds every declared token to `[wrappers.srt.env]` and `[wrappers.msb.env]` of `~/.config/mise/config.secrets.toml` for you to fill,
+whereas **sbx** keeps the tokens of `sbx secret set` and only opens their hosts.
 
 ### Local files
 
 Your machine-specific changes live in three files of `~/.config/chezmoi/`, each shipped with commented examples.
-The first apply creates them and later ones never overwrite them, so you edit them in place and the next `chezmoi apply` picks up your changes.
+The first apply creates them and later ones keep your changes, so you edit them in place and the next `chezmoi apply` picks them up.
 
 - The `.chezmoiignore` file lists what **chezmoi** must leave alone.
-- The `sandbox.local.yaml` file adds hosts and credentials to the agent sandboxes.
+- The `sandbox.local.yaml` file adds hosts and tokens to the agent sandboxes, see [hosts and tokens](#hosts-and-tokens).
 - The `home.local.nix` file adds your own packages to **home-manager**.
 
 The system scripts are skipped the same way, by listing the path they write in `.chezmoiignore`:

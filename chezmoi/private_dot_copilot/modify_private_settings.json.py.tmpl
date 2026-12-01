@@ -1,9 +1,7 @@
 {{/* chezmoi:template:missing-key=zero */}}
 {{- $set := include "private_dot_copilot/settings.partial.json" | fromJson }}
 
-{{- $local := dict }}
-{{- $file := joinPath .chezmoi.homeDir ".config/chezmoi/sandbox.local.yaml" }}
-{{- if stat $file }}{{ $local = include $file | fromYaml }}{{- end }}
+{{- $local := includeTemplate "sandbox/sandbox.local.yaml.tmpl" . | fromYaml }}
 
 {{- $enabled_plugins := dict }}
 {{- $unset := list (list "sandbox") }}

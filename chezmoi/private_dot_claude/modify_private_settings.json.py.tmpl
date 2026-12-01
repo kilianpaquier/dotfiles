@@ -1,9 +1,7 @@
 {{/* chezmoi:template:missing-key=zero */}}
 {{- $set := include "private_dot_claude/settings.partial.json" | fromJson }}
 
-{{- $local := dict }}
-{{- $file := joinPath .chezmoi.homeDir ".config/chezmoi/sandbox.local.yaml" }}
-{{- if stat $file }}{{ $local = include $file | fromYaml }}{{- end }}
+{{- $local := includeTemplate "sandbox/sandbox.local.yaml.tmpl" . | fromYaml }}
 
 {{- $fetch := list }}
 {{- range concat .sandbox.network.fetch_domain ($local.fetch_domain | default list) }}{{- $fetch = append $fetch (printf "WebFetch(domain:%s)" .) }}{{- end }}

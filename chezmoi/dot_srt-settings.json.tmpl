@@ -8,12 +8,10 @@
 {{- $_ := set $deny_reason (printf "*:%v" .) "Port blocked, related actions must be made on the host by the user" }}
 {{- end }}
 
-{{- $local := dict }}
-{{- $file := joinPath .chezmoi.homeDir ".config/chezmoi/sandbox.local.yaml" }}
-{{- if stat $file }}{{ $local = include $file | fromYaml }}{{- end }}
+{{- $local := includeTemplate "sandbox/sandbox.local.yaml.tmpl" . | fromYaml }}
 
 {{- $local_credentials := $local.credentials | default dict }}
-{{- $names := concat (keys .sandbox.credentials) (keys $local_credentials) | uniq | sortAlpha }}
+{{- $names := keys $local_credentials | sortAlpha }}
 
 {{- $domains := concat .sandbox.network.fetch_domain .sandbox.network.auth_domain .sandbox.network.dl_domain
       ($local.fetch_domain | default list) ($local.auth_domain | default list) ($local.dl_domain | default list) -}}
@@ -22,10 +20,9 @@
     "credentials": {
         "envVars": [
 {{- range $i, $name := $names }}
-  {{- $base := get $.sandbox.credentials $name | default dict }}
-  {{- $extra := get $local_credentials $name | default dict }}
-  {{- $extract := $extra.extract | default $base.extract }}
-  {{- $hosts := concat ($base.hosts | default list) ($extra.hosts | default list) | uniq | sortAlpha }}
+  {{- $credential := get $local_credentials $name }}
+  {{- $extract := $credential.extract }}
+  {{- $hosts := $credential.hosts | default list | uniq | sortAlpha }}
   {{- $domains = concat $domains $hosts }}
   {{- if $i }},{{ end }}
             {

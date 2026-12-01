@@ -1,0 +1,37 @@
+{{/* chezmoi:template:missing-key=zero */}}
+{{- $local := dict }}
+{{- $local_file := joinPath .chezmoi.homeDir ".config/chezmoi/sandbox.local.yaml" }}
+{{- if stat $local_file }}{{ $local = include $local_file | fromYaml | default dict }}{{- end }}
+
+{{- $presets := $local.presets | default list }}
+{{- $auth_domain := $local.auth_domain | default list }}
+{{- $dl_domain := $local.dl_domain | default list }}
+{{- $fetch_domain := $local.fetch_domain | default list }}
+{{- $credentials := $local.credentials | default dict -}}
+
+# Extra hosts and credentials for the sandboxes, merged with .chezmoidata/sandbox.yaml of the dotfiles.
+# Every chezmoi apply rewrites this file, keeping the values below and dropping any other comment.
+
+# Presets to enable, by name, from sandbox.presets of {{ .chezmoi.sourceDir }}/.chezmoidata/sandbox.yaml:
+{{- range $name, $preset := .sandbox.presets }}
+#   {{ $name }}{{ with $preset.credentials }} ({{ keys . | sortAlpha | join ", " }}){{ end }}
+{{- end }}
+presets:{{ if eq (len $presets) 0 }} []{{ else }}{{ $presets | toYaml | trim | nindent 2 }}{{ end }}
+
+# Hosts agents authenticate on (login, API endpoints)
+auth_domain:{{ if eq (len $auth_domain) 0 }} []{{ else }}{{ $auth_domain | toYaml | trim | nindent 2 }}{{ end }}
+
+# Hosts agents download from (registries, mirrors)
+dl_domain:{{ if eq (len $dl_domain) 0 }} []{{ else }}{{ $dl_domain | toYaml | trim | nindent 2 }}{{ end }}
+
+# Hosts agents fetch without asking
+fetch_domain:{{ if eq (len $fetch_domain) 0 }} []{{ else }}{{ $fetch_domain | toYaml | trim | nindent 2 }}{{ end }}
+
+# Credentials to provide under sandboxes, a preset credential with the same name taking precedence, for instance:
+#   GITLAB_TOKEN:
+#     extract: ^(.+)$ # srt only, masks the matched part of the secret
+#     hosts:
+#       - gitlab.corp.example
+#
+# When a credential for a public API would help others too, open a merge request to add it as a preset.
+credentials:{{ if eq (len $credentials) 0 }} {}{{ else }}{{ $credentials | toYaml | trim | nindent 2 }}{{ end }}

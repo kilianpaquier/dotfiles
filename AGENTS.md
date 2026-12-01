@@ -15,6 +15,7 @@ Each runtime of `agent_runtimes` (`.chezmoidata/tools.yaml`) gets the same setup
 - A tool permission goes in `private_dot_claude/settings.partial.json` (`permissions`) and `dot_vscode-server/data/Machine/settings.copilot.partial.json` (`chat.tools.terminal.autoApprove`).
 - A path or host an agent reaches goes in `.chezmoidata/sandbox.yaml`, which every sandbox renders.
 - A host an agent fetches goes in `sandbox.network.fetch_domain`, one it authenticates on in `auth_domain` and one it downloads from in `dl_domain`.
+- A host or token only some users need (*e.g.* an API key) goes in a preset of `sandbox.presets`, one auth method each, since **microsandbox** fails its launch on an unset token.
 - Only `fetch_domain` feeds the URL permissions of the three modify scripts, so no partial lists a host.
 - A host listed in `fetch_domain`, `auth_domain` or `dl_domain` is allowed, one in `deny_domain` or on a `deny_port` is blocked, and any other host asks.
 - A token comes from [**gopass**](https://www.gopass.pw) (**git**'s credential helper here), so a tool or sandbox reaches **gopass** instead of an exported variable.

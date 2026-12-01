@@ -1,0 +1,22 @@
+{{/* chezmoi:template:missing-key=zero */}}
+{{- $local := dict }}
+{{- $local_file := joinPath .chezmoi.homeDir ".config/chezmoi/sandbox.local.yaml" }}
+{{- if stat $local_file }}{{ $local = include $local_file | fromYaml | default dict }}{{- end }}
+
+{{- $merged := dict
+      "auth_domain" ($local.auth_domain | default list)
+      "credentials" ($local.credentials | default dict)
+      "dl_domain" ($local.dl_domain | default list)
+      "fetch_domain" ($local.fetch_domain | default list) }}
+
+{{- range $local.presets }}
+  {{- $preset := index $.sandbox.presets . }}
+  {{- if not $preset }}{{ fail (printf "sandbox.local.yaml: unknown preset %q" .) }}{{- end }}
+
+  {{- $_ := set $merged "auth_domain" (concat $merged.auth_domain ($preset.auth_domain | default list)) }}
+  {{- $_ := set $merged "dl_domain" (concat $merged.dl_domain ($preset.dl_domain | default list)) }}
+  {{- $_ := set $merged "fetch_domain" (concat $merged.fetch_domain ($preset.fetch_domain | default list)) }}
+  {{- $_ := mergeOverwrite $merged.credentials ($preset.credentials | default dict) }}
+{{- end }}
+
+{{- $merged | toYaml }}

@@ -2,9 +2,7 @@
 {{- $set := include "dot_vscode-server/data/Machine/settings.base.partial.json" | fromJson }}
 {{- $unset := list }}
 
-{{- $local := dict }}
-{{- $file := joinPath .chezmoi.homeDir ".config/chezmoi/sandbox.local.yaml" }}
-{{- if stat $file }}{{ $local = include $file | fromYaml }}{{- end }}
+{{- $local := includeTemplate "sandbox/sandbox.local.yaml.tmpl" . | fromYaml }}
 
 {{- if has "copilot" .ai.runtimes }}
   {{- $_ := mergeOverwrite $set (include "dot_vscode-server/data/Machine/settings.copilot.partial.json" | fromJson) }}

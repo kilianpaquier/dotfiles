@@ -97,6 +97,13 @@
         "metrics": false,
     },
 
+    // Font Size
+    "agent_buffer_font_size": 13,
+    // "agent_ui_font_size": 15,
+    "buffer_font_size": 14,
+    "git_commit_buffer_font_size": 13,
+    // "ui_font_size": 15,
+
     // Extensions
     "auto_install_extensions": {
         "dockerfile": true,
@@ -165,7 +172,7 @@
         "show_diagnostics": "all",
     },
     "terminal": {
-        "default_height": 380,
+        "default_height": 370,
         "dock": "bottom",
     },
     "title_bar": {

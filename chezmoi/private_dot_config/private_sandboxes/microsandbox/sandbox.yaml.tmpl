@@ -42,7 +42,7 @@ secrets:{{ if not $local_credentials }} {}{{ end }}
 {{- range $name, $credential := $local_credentials }}
   {{- $hosts := $credential.hosts | default list | uniq | sortAlpha }}
   {{- $domains = concat $domains $hosts }}
-  {{ $name }}: { allow: {{ $hosts | toJson }} }
+  {{ $name }}: { allow: {{ $hosts | toJson }}{{ with $credential.prefix }}, placeholder: {{ printf "%sMSB_%s" . $name | quote }}{{ end }} }
 {{- end }}
 network:
   allow:

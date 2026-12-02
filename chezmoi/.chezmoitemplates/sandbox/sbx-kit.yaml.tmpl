@@ -39,5 +39,5 @@ capabilities:
       runtime:
         allow:
 {{- range $domains | uniq | sortAlpha }}
-          - {{ . | quote }}
+          - {{ hasPrefix "*." . | ternary (print "*" .) . | quote }}
 {{- end }}

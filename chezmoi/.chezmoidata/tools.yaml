@@ -5,7 +5,7 @@ managers: [mise]
 
 container_runtimes: [docker, podman]
 default_container_runtimes:
-  home: [podman]
+  home: [docker]
   soprasteria: [podman]
 
 tools:
@@ -74,11 +74,11 @@ default_tools:
 agent_runtimes: [claude, copilot, opencode, pi]
 default_agent_runtimes:
   home: [claude, copilot]
-  soprasteria: [copilot]
+  soprasteria: []
 
 sandboxes: [microsandbox, sbx, srt]
 default_sandboxes:
-  home: [sbx, srt]
+  home: [microsandbox, sbx, srt]
   soprasteria: []
 
 plugins: [cave-talk, feature-dev, humanizer, ponytail]

@@ -10,7 +10,7 @@ set_hostname() {
     # hostnamectl leaves /etc/hosts alone, replace the whitespace-bounded old name
     hosts=$(sed -E "s#(^|[[:space:]])$old([[:space:]]|$)#\1{{ .machine.name }}\2#g" /etc/hosts)
 
-    # /etc/hosts goes first, a refused hostnamectl leaves the hostname different and the next run retries
+    # /etc/hosts goes first, so a refused hostnamectl leaves the hostname different until the user runs it, since the next apply doesn't rerun this step
     sudo_write /etc/hosts "$hosts" || return 1
   fi
 

@@ -1,5 +1,5 @@
 sandbox:
-  # Paths every sandbox reads (srt allows them, the VM sandboxes copy them into the sandbox)
+  # Paths every sandbox reads, which srt allows in place and the microVM sandboxes copy in.
   read:
     # Git configuration (signing, aliases, etc.)
     - ~/.config/git
@@ -59,9 +59,9 @@ sandbox:
     - ~/.pi/agent/skills
     - ~/.pi/agent/trust.json
 
-  # Paths only srt reads, since it runs host binaries in place and an image would keep a copy of the login files
+  # Paths only srt reads, since it runs host binaries in place and an image would keep a copy of the login files.
   read_local:
-    # Binaries accesses
+    # Binaries
     - ~/.bun
     - ~/.local/bin
     - ~/.local/lib
@@ -72,7 +72,7 @@ sandbox:
     # MemPalace embedding model
     - ~/.cache/chroma/onnx_models/all-MiniLM-L6-v2
 
-  # Paths only the shared kernel sandboxes read
+  # Paths only the shared kernel sandboxes read.
   read_host:
     # Claude harness
     - ~/.claude.json
@@ -83,7 +83,7 @@ sandbox:
     # MemPalace
     - ~/.mempalace
 
-  # Paths only the shared kernel sandboxes write, since the other sandboxes make their whole home writable
+  # Paths only the shared kernel sandboxes write, since the other sandboxes make their whole home writable.
   write:
     - "."
     - ~/workspaces
@@ -125,7 +125,7 @@ sandbox:
     - ~/.pi/agent/sessions
     - ~/.pi/agent/tmp
 
-  # Paths the shared kernel sandboxes deny
+  # Paths the shared kernel sandboxes deny.
   deny_read:
     - /boot
     - /efi
@@ -142,39 +142,34 @@ sandbox:
     - ~/.local/share/mise/command-wrappers
   deny_write: []
 
-  # Credentials presets to provide under sandboxes, only when selected under ~/.config/chezmoi/sandbox.local.yaml.
+  # Hosts and tokens only some users need, one way to sign in each, enabled by name in the presets list of ~/.config/chezmoi/sandbox.local.yaml.
   #
-  # The 'extract' keys only serves on 'srt' to mask all or part of a given secret,
-  # useful to only had some part of it when tools check prefixes.
+  # The optional 'prefix' of a token starts its placeholder in every sandbox, for tools that check it.
+  # The optional 'command' of a token prints its value on the host, so the srt and msb wrappers and sbx read it instead of asking.
   presets:
     anthropic-api-key:
       credentials:
         ANTHROPIC_API_KEY:
-          extract: ^(.+)$
           hosts:
             - api.anthropic.com
     anthropic-auth-token:
       credentials:
         ANTHROPIC_AUTH_TOKEN:
-          extract: ^(.+)$
           hosts:
             - api.anthropic.com
     anthropic-aws:
       credentials:
         ANTHROPIC_AWS_API_KEY:
-          extract: ^(.+)$
           hosts:
             - "*.api.aws"
     anthropic-foundry:
       credentials:
         ANTHROPIC_FOUNDRY_API_KEY:
-          extract: ^(.+)$
           hosts:
             - "*.services.ai.azure.com"
     aws-bedrock-token:
       credentials:
         AWS_BEARER_TOKEN_BEDROCK:
-          extract: ^(.+)$
           hosts:
             - "*.amazonaws.com"
     aws-keys:
@@ -199,40 +194,51 @@ sandbox:
     claude-oauth-token:
       credentials:
         CLAUDE_CODE_OAUTH_TOKEN:
-          extract: ^(.+)$
           hosts:
             - api.anthropic.com
-    copilot-token:
+    copilot-gh:
       credentials:
         COPILOT_GITHUB_TOKEN:
-          extract: ^(?:gho_|ghu_|github_pat_)(.+)$
+          command: gh auth token
           hosts:
             - "*.githubcopilot.com"
             - api.github.com
             - githubcopilot.com
+          prefix: gho_
+    copilot-token:
+      credentials:
+        COPILOT_GITHUB_TOKEN:
+          hosts:
+            - "*.githubcopilot.com"
+            - api.github.com
+            - githubcopilot.com
+          prefix: github_pat_
     gemini-api-key:
       credentials:
         GEMINI_API_KEY:
-          extract: ^(.+)$
           hosts:
             - generativelanguage.googleapis.com
+    github-gh:
+      credentials:
+        GITHUB_TOKEN:
+          command: gh auth token
+          hosts:
+            - api.github.com
+            - uploads.github.com
     github-token:
       credentials:
         GITHUB_TOKEN:
-          extract: ^(.+)$
           hosts:
             - api.github.com
             - uploads.github.com
     gitlab-token:
       credentials:
         GITLAB_TOKEN:
-          extract: ^(.+)$
           hosts:
             - gitlab.com
     google-api-key:
       credentials:
         GOOGLE_API_KEY:
-          extract: ^(.+)$
           hosts:
             - generativelanguage.googleapis.com
     google-login:
@@ -242,7 +248,6 @@ sandbox:
     openai-api-key:
       credentials:
         OPENAI_API_KEY:
-          extract: ^(.+)$
           hosts:
             - api.openai.com
     openai-login:

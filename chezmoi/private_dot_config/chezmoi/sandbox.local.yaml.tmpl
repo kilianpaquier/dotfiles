@@ -9,12 +9,14 @@
 {{- $fetch_domain := $local.fetch_domain | default list }}
 {{- $credentials := $local.credentials | default dict -}}
 
-# Extra hosts and credentials for the sandboxes, merged with .chezmoidata/sandbox.yaml of the dotfiles.
-# Every chezmoi apply rewrites this file, keeping the values below and dropping any other comment.
+# Your own sandbox hosts and tokens, on top of the dotfiles' .chezmoidata/sandbox.yaml.
+# Each apply rewrites this file, so your values stay but your comments don't.
 
-# Presets to enable, by name, from sandbox.presets of {{ .chezmoi.sourceDir }}/.chezmoidata/sandbox.yaml:
+# Presets you can enable, from {{ .chezmoi.sourceDir }}/.chezmoidata/sandbox.yaml:
 {{- range $name, $preset := .sandbox.presets }}
-#   {{ $name }}{{ with $preset.credentials }} ({{ keys . | sortAlpha | join ", " }}){{ end }}
+{{- $labels := list }}
+{{- range $variable, $credential := $preset.credentials }}{{ $labels = append $labels ($credential.command | default $variable) }}{{ end }}
+#   {{ $name }}{{ with $labels }} ({{ join ", " . }}){{ end }}
 {{- end }}
 presets:{{ if eq (len $presets) 0 }} []{{ else }}{{ $presets | toYaml | trim | nindent 2 }}{{ end }}
 
@@ -27,11 +29,13 @@ dl_domain:{{ if eq (len $dl_domain) 0 }} []{{ else }}{{ $dl_domain | toYaml | tr
 # Hosts agents fetch without asking
 fetch_domain:{{ if eq (len $fetch_domain) 0 }} []{{ else }}{{ $fetch_domain | toYaml | trim | nindent 2 }}{{ end }}
 
-# Credentials to provide under sandboxes, a preset credential with the same name taking precedence, for instance:
+# Tokens without a preset, for instance:
 #   GITLAB_TOKEN:
-#     extract: ^(.+)$ # srt only, masks the matched part of the secret
+#     command: gopass show -o corp/gitlab # optional, reads the token instead of asking for it
 #     hosts:
 #       - gitlab.corp.example
+#     prefix: glpat- # optional, start of the placeholder for tools that check it
 #
-# When a credential for a public API would help others too, open a merge request to add it as a preset.
+# A preset with the same token wins.
+# Got one for a public API? Open a merge request to make it a preset.
 credentials:{{ if eq (len $credentials) 0 }} {}{{ else }}{{ $credentials | toYaml | trim | nindent 2 }}{{ end }}

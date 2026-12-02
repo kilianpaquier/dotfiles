@@ -31,6 +31,10 @@ workspaces
 .chezmoiscripts/linux/*-sbx-reset.sh
 {{- end }}
 
+{{- if or (eq (len .ai.runtimes) 0) (not (has "sbx" .ai.sandboxes)) }}
+.chezmoiscripts/linux/*-sbx-secrets.sh
+{{- end }}
+
 {{- if gt (len .ai.runtimes) 0 }}
 .chezmoiscripts/linux/*-herdr-stop.sh
 {{- end }}

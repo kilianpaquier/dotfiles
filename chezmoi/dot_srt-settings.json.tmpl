@@ -21,7 +21,8 @@
         "envVars": [
 {{- range $i, $name := $names }}
   {{- $credential := get $local_credentials $name }}
-  {{- $extract := $credential.extract }}
+  {{- $extract := "^(.+)$" }}
+  {{- with $credential.prefix }}{{ $extract = printf "^%s(.+)$" (regexQuoteMeta .) }}{{ end }}
   {{- $hosts := $credential.hosts | default list | uniq | sortAlpha }}
   {{- $domains = concat $domains $hosts }}
   {{- if $i }},{{ end }}

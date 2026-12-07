@@ -1,20 +1,23 @@
 {{- $data := include ".chezmoidata/tools.yaml" | fromYaml }}
 
-{{- $machine_name := promptStringOnce . "machine.name" "What is this machine's name" (dig "machine" "name" .chezmoi.hostname .) }}
-{{- $username := promptStringOnce . "user.username" "What is your username" (dig "user" "username" (base .chezmoi.homeDir) .) }}
-
 {{- $machine := "desktop" }}
-{{- $shell := "" }}
 {{- if ne .chezmoi.os "windows" }}
   {{- $machines := (contains "microsoft" (.chezmoi.kernel.osrelease | lower)) | ternary (without $data.machines "server") $data.machines }}
   {{- $machine = promptChoiceOnce . "machine.kind" "What kind of machine is this (desktop: apps only, workstation: dev tooling, server: dev tooling + hostname/timezone)" $machines (dig "machine" "kind" "workstation" .) }}
-  {{- $shell = promptChoiceOnce . "shell" "Which shell will you be using" (list "bash" "zsh") (dig "shell" "zsh" .) }}
-{{- else }}
-  {{- $shell = promptChoiceOnce . "shell" "Which shell will you be using" (list "git-bash" "powershell") (dig "shell" "powershell" .) }}
 {{- end }}
 {{- $dev := ne $machine "desktop" }}
 
 {{- $profile := promptChoiceOnce . "profile" "Which profile should apply to this machine" $data.profiles (dig "profile" (first $data.profiles) .) }}
+
+{{- $machine_name := promptStringOnce . "machine.name" "What is this machine's name" (dig "machine" "name" .chezmoi.hostname .) }}
+{{- $username := promptStringOnce . "user.username" "What is your username" (dig "user" "username" (base .chezmoi.homeDir) .) }}
+
+{{- $shell := "" }}
+{{- if ne .chezmoi.os "windows" }}
+  {{- $shell = promptChoiceOnce . "shell" "Which shell will you be using" (list "bash" "zsh") (dig "shell" "zsh" .) }}
+{{- else }}
+  {{- $shell = promptChoiceOnce . "shell" "Which shell will you be using" (list "git-bash" "powershell") (dig "shell" "powershell" .) }}
+{{- end }}
 
 {{- $gaming := false }}
 {{- $wsl := false }}

@@ -2,6 +2,11 @@
 {{- $comment := printf "%s@%s" .user.username .machine.name -}}
 
 {{- if stat $key }}
+{{ if eq .chezmoi.os "windows" -}}
+Write-Host "Changing the comment of {{ $key }} to {{ $comment }}, type the passphrase of this key if asked."
+{{- else -}}
+info "Changing the comment of {{ $key }} to {{ $comment }}, type the passphrase of this key if asked."
+{{- end }}
 ssh-keygen -c -C "{{ $comment }}" -f "{{ $key }}"
 {{- else }}
 ssh-keygen -t ed25519 -C "{{ $comment }}" -f "{{ $key }}"

@@ -40,7 +40,7 @@ and upgrades them on the first apply of each day.
 | **LibreOffice**, **Filen**, **VeraCrypt**                                                     | `home` profile        |
 | **.NET** Desktop Runtime 8 and 10, **YubiKey Manager** CLI, **YubiKey** smart card minidriver | `home` profile        |
 | **CPU-Z**, **OCCT**, **HWiNFO**, **MSI Afterburner**, **RTSS**                                | `gaming` option       |
-| **Steam**, **Ubisoft Connect**, **WeMod**                                                     | `gaming` option       |
+| **Steam**, **Ubisoft Connect**                                                                | `gaming` option       |
 | **Firefox**                                                                                   | `soprasteria` profile |
 | **Microsoft Office**, **Microsoft Teams**, **Obsidian**                                       | `soprasteria` profile |
 | **WSL**                                                                                       | `wsl`                 |

@@ -25,7 +25,7 @@ $wanted = @(
 {{- end }}
 {{- if and (eq .profile "home") .gaming }}
   'CPUID.CPU-Z', 'OCBase.OCCT.Personal', 'REALiX.HWiNFO', 'Guru3D.Afterburner', 'Guru3D.RTSS'
-  'Ubisoft.Connect', 'Valve.Steam', 'WeMod.WeMod'
+  'Ubisoft.Connect', 'Valve.Steam'
 {{- end }}
 {{- if eq .profile "soprasteria" }}
   'Microsoft.Office', 'Microsoft.Teams', 'Mozilla.Firefox', 'Obsidian.Obsidian'
@@ -41,7 +41,7 @@ $managed = @(
   'IDRIX.VeraCrypt',
   'Yubico.Authenticator', 'Yubico.YubiKeyManagerCLI', 'Yubico.YubiKeySmartCardMinidriver'
   'CPUID.CPU-Z', 'OCBase.OCCT.Personal', 'REALiX.HWiNFO', 'Guru3D.Afterburner', 'Guru3D.RTSS'
-  'Ubisoft.Connect', 'Valve.Steam', 'WeMod.WeMod'
+  'Ubisoft.Connect', 'Valve.Steam'
   'Microsoft.Office', 'Microsoft.Teams', 'Mozilla.Firefox', 'Obsidian.Obsidian'
 )
 

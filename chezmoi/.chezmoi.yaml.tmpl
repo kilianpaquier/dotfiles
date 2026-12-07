@@ -111,7 +111,7 @@ data:
 {{- if eq .chezmoi.os "windows" }}
   # Which work profile applies ('home' or 'soprasteria')
   profile: {{ $profile }}
-  # Whether this is a gaming machine (adds EA, Epic, Steam, Ubisoft...)
+  # Whether this is a gaming machine (adds Steam, Ubisoft Connect, WeMod and hardware monitoring tools)
   # This option only works when 'profile' is 'home' (obviously)
   gaming: {{ $gaming }}
   machine:
@@ -162,13 +162,13 @@ data:
   ai:
     # Which agent plugins to enable ({{ $data.plugins | join ", " }})
     #
-    # When selected, the following plugins are installed on all choosen runtimes below
+    # When selected, the following plugins are installed on all chosen runtimes below
     plugins:{{ if eq (len $plugins) 0 }} []{{ else }}{{ $plugins | toYaml | trim | nindent 6 }}{{ end }}
     # Which AI agent runtimes to install ({{ $data.agent_runtimes | join ", " }})
     runtimes:{{ if eq (len $agent_runtimes) 0 }} []{{ else }}{{ $agent_runtimes | toYaml | trim | nindent 6 }}{{ end }}
     # Which sandboxes chezmoi configures ({{ $data.sandboxes | join ", " }})
     #
-    # Even when on, agents do not run by default in sandboxes, please see the README
+    # Even when on, agents do not run by default in sandboxes, please see https://dotfiles.kilianpaquier.dev/usage/sandboxes/
     sandboxes:{{ if eq (len $sandboxes) 0 }} []{{ else }}{{ $sandboxes | toYaml | trim | nindent 6 }}{{ end }}
 
   # Which tool bundles to install

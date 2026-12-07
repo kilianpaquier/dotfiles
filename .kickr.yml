@@ -3,7 +3,6 @@
 version: 1
 exclude:
   - code-of-conduct
-  - contributing
   - security
 gitlab:
   options:
@@ -11,4 +10,8 @@ gitlab:
 license: mit
 maintainers:
   - name: u.kilianpaquier
+modules:
+  - path: docs
+    deployment:
+      target: netlify
 platform: gitlab

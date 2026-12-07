@@ -8,6 +8,17 @@ The source state lives in `chezmoi/` (`.chezmoiroot`), and paths below are relat
 - Keep a list that several templates render (tools, sandbox paths and hosts) in `.chezmoidata/`, so each template reads that one copy.
 - Write JSON and JSON templates with a 4-space indent, YAML lists in block style (`[]` when empty), and home paths as `~/`.
 
+## Documentation
+
+The docs site lives in `docs/content/` at the repository root, and each of its sections holds one kind of content.
+
+- The `getting-started/` pages cover the requirements, the install commands and the options chosen during the install.
+- The `usage/` pages cover day-to-day use once the install is done.
+- The `deep-dive/` pages detail the files, tools and services each option sets up.
+- The install commands of `README.md` and `docs/content/getting-started/install.en.md` form a **pair**.
+- Name what acts and what it changes (*e.g.* "this repository", "the first apply", "your machine"), never "the dotfiles", "these dotfiles" or "the setup", even as an object.
+- Leave the platform and the machine kind ("on **Linux**", "workstations and servers") to the options page, which states them for every option.
+
 ## Agent configuration
 
 Each runtime of `agent_runtimes` (`.chezmoidata/tools.yaml`) gets the same setup through its own files, so an entry lands in every file of its **pair** in the same commit.
@@ -18,7 +29,7 @@ Each runtime of `agent_runtimes` (`.chezmoidata/tools.yaml`) gets the same setup
 - A host or token only some users need (*e.g.* an API key) goes in a preset of `sandbox.presets`, one auth method each, since **microsandbox** fails its launch on an unset token.
 - Only `fetch_domain` feeds the URL permissions of the three modify scripts, so no partial lists a host.
 - A host listed in `fetch_domain`, `auth_domain` or `dl_domain` is allowed, one in `deny_domain` or on a `deny_port` is blocked, and any other host asks.
-- A token comes from [**gopass**](https://www.gopass.pw) (**git**'s credential helper here), so a tool or sandbox reaches **gopass** instead of an exported variable.
+- A token comes from [**gopass**](https://www.gopass.pw) (**Git**'s credential helper here), so a tool or sandbox reaches **gopass** instead of an exported variable.
 
 Done when every file of the pair carries the entry.
 
@@ -56,7 +67,7 @@ Start from a sibling tool (*e.g.* `docker` or `podman`), and give the new one ea
 - A CLI that prints its own **zsh** completion gets a line in `ZSH_COMPLETIONS` of `symlinks/.env.zsh`.
 - Ask which config keys **chezmoi** owns (a plain file) and which stay the tool's (a `modify_` script), since the user decides per tool.
 - Its paths go through "Paths across OSes", plus a stop or prune script when the tool leaves a process behind.
-- A new prompt in `.chezmoi.yaml.tmpl` gets its row in the README prompts table, a new bundle its row in the "Tooling" table, and a tool with its own setup its README section.
+- A new prompt in `.chezmoi.yaml.tmpl` or a new bundle gets its row in `docs/content/getting-started/options.<lang>.md`, and a tool the user works with day to day gets its section in `docs/content/usage/`.
 - Every consumer of an option it adds follows (*e.g.* `container.engine` feeds `dot_gitlab-ci-local`).
 
 Done when the sibling has no item the new tool lacks.

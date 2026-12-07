@@ -1,0 +1,80 @@
+---
+description: Agent components, process limits and sandboxes.
+title: Agents
+weight: 50
+---
+
+Every agent chosen during the install, among [**Claude Code**](https://github.com/anthropics/claude-code),
+[**Copilot**](https://github.com/github/copilot-cli), [**OpenCode**](https://github.com/anomalyco/opencode)
+and [**Pi**](https://github.com/earendil-works/pi), comes with the components below and runs under process limits on your machine,
+though starting it through a sandbox also shields your files and the network from it.
+
+## Components
+
+| Component              | Kind               | Source                                                                                                     | When                                         |
+| ---------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `agent-rules`          | Instructions       | [agent-rules](https://github.com/kilianpaquier/agent-rules/tree/HEAD/.apm/instructions)                    | Always                                       |
+| `code-simplifier`      | Agents, skills     | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/code-simplifier)           | Always                                       |
+| `devkit`               | Agents, skills     | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/devkit)                    | Always                                       |
+| `exam-drill`           | Skills             | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/exam-drill)                | Always                                       |
+| `schema-converter`     | Skills             | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/schema-converter)          | Always                                       |
+| `diagnosing-bugs`      | Skills             | [mattpocock/skills](https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/diagnosing-bugs)     | Always                                       |
+| `grill-me`             | Skills             | [mattpocock/skills](https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/grill-me)           | Always                                       |
+| `grilling`             | Skills             | [mattpocock/skills](https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/grilling)           | Always                                       |
+| `writing-for-agents`   | Skills             | [mattpocock/skills](https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/writing-for-agents) | Always                                       |
+| `find-skills`          | Skills             | [vercel-labs/skills](https://github.com/vercel-labs/skills/tree/HEAD/skills/find-skills)                   | Always                                       |
+| `herdr`                | Hooks              | [herdr](https://github.com/herdrdev/herdr)                                                                 | Always                                       |
+| `cave-talk`            | Hooks, skills      | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/cave-talk)                 | `cave-talk` in `ai.plugins`                  |
+| `feature-dev`          | Agents, skills     | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/feature-dev)               | `feature-dev` in `ai.plugins`                |
+| `humanizer`            | Skills             | [humanizer](https://github.com/blader/humanizer)                                                           | `humanizer` in `ai.plugins`                  |
+| `ponytail`             | Hooks, skills      | [ponytail](https://github.com/DietrichGebert/ponytail)                                                     | `ponytail` in `ai.plugins`                   |
+| `codegraph`            | Hooks, MCP, skills | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/codegraph)                 | `codegraph` in `tools.mise`                  |
+| `context7`             | Hooks, MCP, skills | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/context7)                  | `context7` in `tools.mise`                   |
+| `dcg`                  | Hooks              | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/dcg)                       | `destructive-command-guard` in `tools.mise`  |
+| `mempalace`            | Hooks, MCP, skills | [mempalace](https://github.com/mempalace/mempalace/tree/HEAD/.claude-plugin)                               | `mempalace` in `tools.mise`                  |
+| `go`                   | Skills             | [go-skills](https://github.com/spf13/go-skills/tree/HEAD/go)                                               | `go` in `tools.mise`                         |
+| `rtk`                  | Hooks              | [rtk](https://github.com/rtk-ai/rtk)                                                                       | `rtk` in `tools.mise`                        |
+| `docker-skills`        | Skills             | [docker/skills](https://github.com/docker/skills)                                                          | At least one runtime in `container.runtimes` |
+| `bash-language-server` | LSP                | [bash-language-server](https://github.com/bash-lsp/bash-language-server)                                   | `shell` in `tools.mise`                      |
+| `gopls`                | LSP                | [golang/tools](https://github.com/golang/tools/tree/HEAD/gopls)                                            | `go` in `tools.mise`                         |
+| `jdtls`                | LSP                | [eclipse.jdt.ls](https://github.com/eclipse-jdtls/eclipse.jdt.ls)                                          | `java` in `tools.mise`                       |
+| `kotlin-lsp`           | LSP                | [kotlin-lsp](https://github.com/Kotlin/kotlin-lsp)                                                         | `kotlin` in `tools.mise`                     |
+| `terraform-ls`         | LSP                | [terraform-ls](https://github.com/hashicorp/terraform-ls)                                                  | `terraform` in `tools.mise`                  |
+| `tofu-ls`              | LSP                | [tofu-ls](https://github.com/opentofu/tofu-ls)                                                             | `opentofu` in `tools.mise`                   |
+
+> [!warning]
+> **OpenCode** and **Pi** support only part of these components, because their plugins must be written in **TypeScript** or **JavaScript**,
+> which most of the sources above don't ship.
+
+To keep your own global instructions instead of `agent-rules`, list `.claude/rules` or `.copilot/instructions` in `~/.config/chezmoi/chezmoiignore`.
+
+## Process limits
+
+By default, every agent and [kernel shared sandbox](#kernel-shared-level) starts in a **systemd** scope under the limited `app.slice`,
+which stops a runaway command from taking more than 70% of your memory or 8192 processes.
+
+## Sandboxing
+
+An agent runs in a sandbox only when you [start it through one](/usage/sandboxes),
+in which case it either shares the kernel of your machine or boots its own, depending on the sandbox you pick.
+
+| Sandbox                                                             | Level           |
+| ------------------------------------------------------------------- | --------------- |
+| [**srt**](https://github.com/anthropics/sandbox-runtime)            | Kernel shared   |
+| [**sbx**](https://docs.docker.com/ai/sandboxes/)                    | Kernel isolated |
+| [**microsandbox**](https://github.com/superradcompany/microsandbox) | Kernel isolated |
+
+### Kernel shared level
+
+**Sandbox Runtime** runs the agent on your machine, where it writes only to the current project, `~/workspaces` and its session files.
+It can't change its own configuration, install a tool or reach a host you [haven't allowed](/usage/sandboxes#secure-accesses).
+
+Prefer a provider key over a saved login, because the agent then sees only a placeholder instead of the real key,
+whereas a saved **OpenCode** login stays readable since **OpenCode** can't start without its database.
+
+### Kernel isolated level
+
+The **sbx** and **microsandbox** sandboxes boot the agent's microVM from a base OCI image that a [container runtime](/deep-dive/containers) builds.
+
+Given that agents have more liberty with the filesystem there, the microVM runs without **destructive-command-guard**,
+along with the tools that are very specific to the host, such as **agentsview**, **herdr**, **incus** and **MemPalace**.

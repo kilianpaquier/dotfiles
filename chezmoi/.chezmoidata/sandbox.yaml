@@ -315,6 +315,7 @@ sandbox:
       - cloud.google.com
       - code.claude.com
       - code.visualstudio.com
+      - coder.com
       - context7.com
       - conventionalcomments.org
       - crates.io
@@ -329,6 +330,7 @@ sandbox:
       - docs.aws.amazon.com
       - docs.claude.com
       - docs.cloud.google.com
+      - docs.cursor.com
       - docs.devin.ai
       - docs.docker.com
       - docs.github.com
@@ -339,6 +341,7 @@ sandbox:
       - docs.mistral.ai
       - docs.netbird.io
       - docs.nextcloud.com
+      - docs.openhands.dev
       - docs.podman.io
       - docs.renovatebot.com
       - docs.rs
@@ -402,6 +405,7 @@ sandbox:
       - shellcheck.net
       - skills.sh
       - stackoverflow.com
+      - support.atlassian.com
       - support.discord.com
       - support.mozilla.org
       - support.spotify.com

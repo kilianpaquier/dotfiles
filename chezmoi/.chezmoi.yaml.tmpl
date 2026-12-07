@@ -154,7 +154,7 @@ data:
   shell: {{ $shell }}
 
   container:
-    # Which container engine gitlab-ci-local should use
+    # Which container engine builds the sandbox image and runs gitlab-ci-local
     engine: {{ $container_engine }}
     # Which container runtimes to install ({{ $data.container_runtimes | join ", " }})
     runtimes:{{ if eq (len $container_runtimes) 0 }} []{{ else }}{{ $container_runtimes | toYaml | trim | nindent 6 }}{{ end }}

@@ -8,9 +8,16 @@ set -e
 
 # shellcheck disable=SC1091
 [ ! -f "$HOME/.profile" ] || . "$HOME/.profile"
+# shellcheck disable=SC1091
+. "{{ .chezmoi.sourceDir }}/scripts/log.sh"
 
-engine={{ if and (not (has "sbx" .ai.sandboxes)) (eq .container.engine "podman") }}podman{{ else }}docker{{ end }}
+engine={{ .container.engine | default "docker" }}
 dockerfile="$HOME/.config/sandboxes/Dockerfile"
+
+if ! command -v "$engine" >/dev/null 2>&1; then
+  # error returns 1, which set -e would exit with before the 127.
+  error "$engine isn't installed, select it in container.runtimes" || exit 127
+fi
 
 [ "$engine" = docker ] || set -- --ignorefile "$dockerfile.dockerignore"
 "$engine" build "$@" --file "$dockerfile" --tag localhost/dotfiles-sandbox:local "$HOME"

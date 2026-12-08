@@ -1,4 +1,5 @@
 {
+    "chat.defaultModel": "auto",
     "chat.hookFilesLocations": {
         ".claude/settings.json": false,
         ".claude/settings.local.json": false,

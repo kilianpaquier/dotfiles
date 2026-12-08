@@ -49,7 +49,9 @@
         }
     },
     "effortLevel": "medium",
+    "fusionTier": "standard",
     "logLevel": "info",
+    "model": "auto",
     "remoteExport": false,
     "respectGitignore": true
 }

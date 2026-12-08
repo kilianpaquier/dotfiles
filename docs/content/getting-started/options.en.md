@@ -44,6 +44,6 @@ These options only exist on a workstation or a server.
 - [`ai.runtimes`](/deep-dive/agents): your agent runtimes.
 - [`ai.plugins`](/deep-dive/agents#components): the extra plugins of every runtime (asked once a runtime is selected).
 - [`ai.sandboxes`](/deep-dive/agents#sandboxing): the sandboxes to configure (asked once a runtime is selected).
-- [`container.runtimes`](/deep-dive/containers): your rootless container runtimes.
+- [`container.runtimes`](/deep-dive/containers): your rootless container runtimes, **Docker** being required when you select the **sbx** sandbox.
 - [`container.engine`](/deep-dive/containers): the runtime your tools use, asked only when you pick two.
 - [`tools.mise`](/deep-dive/tooling#mise): the tool bundles.

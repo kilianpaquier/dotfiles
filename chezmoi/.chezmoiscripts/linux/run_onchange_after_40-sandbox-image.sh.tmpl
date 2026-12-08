@@ -38,10 +38,13 @@ if ! sbx diagnose --json | jq -e '.checks[] | select(.id == "authentication") | 
   sbx login
 fi
 
+# sbx builds its kits with docker, which needs the image the main engine built
+[ "$engine" = docker ] || "$engine" save localhost/dotfiles-sandbox:local | docker load
+
 # save the docker image in sbx local store
 "$engine" save localhost/dotfiles-sandbox:local | sbx template load /dev/stdin
 
 # each kit's cache key covers its directory, so the image ID makes sbx rebuild the kits on the new image
-id=$("$engine" image inspect --format '{{ "{{.Id}}" }}' localhost/dotfiles-sandbox:local)
+id=$(docker image inspect --format '{{ "{{.Id}}" }}' localhost/dotfiles-sandbox:local)
 for kit in "$HOME"/.sbx/kits/*/; do printf '%s\n' "$id" > "${kit}image-id"; done
 {{- end }}

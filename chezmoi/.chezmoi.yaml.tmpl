@@ -63,6 +63,10 @@
   {{- end }}
 
   {{- $container_runtimes = promptMultichoiceOnce . "container.runtimes" "Which container runtime(s) would you like to install" $data.container_runtimes (index $data.default_container_runtimes $profile) }}
+  {{- if and (has "sbx" $sandboxes) (not (has "docker" $container_runtimes)) }}
+    {{- fail "sbx needs the docker container runtime, select docker in container.runtimes or deselect sbx in ai.sandboxes" }}
+  {{- end }}
+
   {{- if eq (len $container_runtimes) 1 }}
     {{- $container_engine = first $container_runtimes | default "" }}
   {{- else }}

@@ -1,1 +1,52 @@
-{{ includeTemplate "sandbox/microsandbox.yaml.tmpl" (merge (dict "runtime" "shell") .) -}}
+{{/* chezmoi:template:missing-key=zero */}}
+{{- $home := .chezmoi.homeDir }}
+
+{{- $local := includeTemplate "sandbox/sandbox.local.yaml.tmpl" . | fromYaml }}
+{{- $local_credentials := $local.credentials | default dict }}
+
+{{- $domains := concat .sandbox.network.fetch_domain .sandbox.network.auth_domain .sandbox.network.dl_domain
+      ($local.fetch_domain | default list) ($local.auth_domain | default list) ($local.dl_domain | default list) -}}
+
+image: localhost/dotfiles-sandbox:local
+pull_policy: never
+idle_timeout: 10m
+cpus: 1
+memory: 1G
+security: restricted
+user: root
+workdir: ${PWD}
+# shim mise tools to auto install lazy ones on use
+entrypoint: [bash, -c, mise reshim && exec mise exec -- "$@", bash]
+env:
+  NODE_EXTRA_CA_CERTS: "/etc/ssl/certs/ca-certificates.crt"
+mounts:
+  - "${PWD}:${PWD}:uid={{ .chezmoi.uid }},gid={{ .chezmoi.gid }}"
+  - named: mise-installs
+    target: /home/agent/.local/share/mise/installs
+    create: ensure-exists
+patches:
+{{- range .sandbox.read | uniq | sortAlpha }}
+{{- $path := replace "~" $home . }}
+{{- $guest := replace "~" "/home/agent" . }}
+{{- with stat $path }}
+  {{- if .isDir }}
+  - copy_dir: { src: {{ $path | quote }}, dst: {{ $guest | quote }} }
+  {{- else }}
+  - copy_file: { src: {{ $path | quote }}, dst: {{ $guest | quote }}, mode: "0644" }
+  {{- end }}
+{{- end }}
+{{- end }}
+secrets:{{ if not $local_credentials }} {}{{ end }}
+{{- range $name, $credential := $local_credentials }}
+  {{- $hosts := $credential.hosts | default list | uniq | sortAlpha }}
+  {{- $domains = concat $domains $hosts }}
+  {{ $name }}: { allow: {{ $hosts | toJson }}{{ with $credential.prefix }}, placeholder: {{ printf "%sMSB_%s" . $name | quote }}{{ end }} }
+{{- end }}
+network:
+  allow:
+{{- range $domains | uniq | sortAlpha }}
+    - {{ . | quote }}
+{{- end }}
+  deny: {{ .sandbox.network.deny_domain | sortAlpha | toJson }}
+  tls:
+    enabled: true

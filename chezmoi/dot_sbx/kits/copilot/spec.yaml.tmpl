@@ -1,1 +1,41 @@
-{{ includeTemplate "sandbox/sbx-kit.yaml.tmpl" (merge (dict "entrypoint" "copilot" "name" "Copilot") .) -}}
+{{/* chezmoi:template:missing-key=zero */}}
+
+{{- $local := includeTemplate "sandbox/sandbox.local.yaml.tmpl" . | fromYaml }}
+
+{{- $domains := concat .sandbox.network.fetch_domain .sandbox.network.auth_domain .sandbox.network.dl_domain
+      ($local.fetch_domain | default list) ($local.auth_domain | default list) ($local.dl_domain | default list) }}
+
+{{- range $local.credentials }}{{- $domains = concat $domains (.hosts | default list) }}{{- end -}}
+
+# syntax=docker/sandbox-kit:3
+
+schemaVersion: "3"
+kind: workload
+displayName: Copilot
+build: |
+  FROM localhost/dotfiles-sandbox:local
+  COPY --chown=1000:1000 files/ /home/agent/
+  RUN mise reshim
+  ENTRYPOINT ["mise", "exec", "--", "copilot"]
+  CMD []
+capabilities:
+  - type: com.docker.sandbox/sbx@1
+  - type: com.docker.sandbox/volume@1
+    config:
+      path: /home/agent/.local/share/mise/installs
+      size: 8g
+      tmpfs: false
+{{- if .git.ssh }}
+  - type: com.docker.sandbox/ssh-agent@1
+    config:
+      phase: runtime
+      unrestricted: false
+      sign: [git]
+{{- end }}
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+{{- range $domains | uniq | sortAlpha }}
+          - {{ hasPrefix "*." . | ternary (print "*" .) . | quote }}
+{{- end }}

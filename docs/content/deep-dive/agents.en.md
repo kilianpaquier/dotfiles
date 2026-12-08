@@ -75,6 +75,12 @@ whereas a saved **OpenCode** login stays readable since **OpenCode** can't start
 ### Kernel isolated level
 
 The **sbx** and **microsandbox** sandboxes boot the agent's microVM from a base OCI image that a [container runtime](/deep-dive/containers) builds.
+The apply also loads it into **Docker**, where **sbx** builds its kits, when **Docker** isn't your container engine.
+Each apply that finds a new or changed certificate authority in the directory of your distribution rebuilds the image to trust it:
+
+- Debian and Ubuntu: `/usr/local/share/ca-certificates`
+- Fedora and RHEL: `/etc/pki/ca-trust/source/anchors`
+- Arch: `/etc/ca-certificates/trust-source/anchors`
 
 Given that agents have more liberty with the filesystem there, the microVM runs without **destructive-command-guard**,
 along with the tools that are very specific to the host, such as **agentsview**, **herdr**, **incus** and **MemPalace**.

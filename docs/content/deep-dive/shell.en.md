@@ -6,7 +6,7 @@ weight: 20
 
 ## Linux
 
-Since your shell files link into this repository's `symlinks/`, your edits land in the repository, where `chezmoi update` stashes then reapplies them.
+Your shell files link into this repository's `symlinks/`, where your edits land and `chezmoi update` stashes then reapplies them.
 
 ### Bash
 
@@ -69,7 +69,7 @@ Both **Bash** and **Zsh** load these aliases from `~/.bash_aliases`, each tool a
 
 ## Windows
 
-Since **Windows** isn't available as a development environment, this repository only tunes **Git Bash** and **Windows Terminal**:
+This repository only tunes **Git Bash** and **Windows Terminal**, as **Windows** isn't available as a development environment:
 
 - **Windows Terminal** opens **Git Bash** or **PowerShell** by default, following your shell choice.
 - The `.inputrc` file turns off the bell, which flashes **Windows Terminal**.

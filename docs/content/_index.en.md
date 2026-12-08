@@ -15,8 +15,9 @@ It relies on [**chezmoi**](https://www.chezmoi.io/) for configuration files, [**
 and [**home-manager**](https://nix-community.github.io/home-manager/) for system packages and user services.
 
 > [!important]
-> Since **Windows** machines can't be your development machine, use [**Windows Subsystem for Linux**](https://learn.microsoft.com/windows/wsl/) (**WSL**)
-> or a remote server with a **Linux**-based distribution (Debian, Ubuntu, Fedora, Arch).
+> **Windows** machines can't be your development machine,
+> as such use [**Windows Subsystem for Linux**](https://learn.microsoft.com/windows/wsl/) (**WSL**)
+> or a remote server with a **Linux**-based distribution (Debian, Ubuntu, Fedora, Arch) instead.
 
 ## Explore
 

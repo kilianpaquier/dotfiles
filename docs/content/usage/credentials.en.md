@@ -47,7 +47,7 @@ While it's locked, the tools that can't ask for the passphrase fail.
 
 ### Recreating the store after a bad passphrase
 
-Since the first apply only creates the store when none exists, remove what the failed attempt left behind, which holds no secret yet:
+Remove what the failed attempt left behind, which holds no secret yet, because the first apply only creates the store when none exists:
 
 ```sh
 rm -rf ~/.config/gopass ~/.local/share/gopass ~/.cache/gopass

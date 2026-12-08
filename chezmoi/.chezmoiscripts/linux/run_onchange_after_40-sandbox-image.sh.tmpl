@@ -33,6 +33,11 @@ msb image prune --yes
 
 {{- if has "sbx" .ai.sandboxes }}
 
+if ! sbx diagnose --json | jq -e '.checks[] | select(.id == "authentication") | .status == "pass"' >/dev/null; then
+  info "sbx isn't signed in to Docker, sign in to continue"
+  sbx login
+fi
+
 # save the docker image in sbx local store
 "$engine" save localhost/dotfiles-sandbox:local | sbx template load /dev/stdin
 

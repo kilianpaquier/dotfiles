@@ -3,8 +3,11 @@
 
 set -e
 
+{{- $ca_dirs := list "/usr/local/share/ca-certificates" "/etc/pki/ca-trust/source/anchors" "/etc/ca-certificates/trust-source/anchors" }}
+
 # date: {{ now | date "2006-01-02" }}
 # sandbox image: {{ includeTemplate "private_dot_config/private_sandboxes/Dockerfile.tmpl" . | sha256sum }}
+# ca certificates:{{ range $ca_dirs }}{{ range glob (print . "/**") }}{{ if not (stat .).isDir }} {{ include . | sha256sum }}{{ end }}{{ end }}{{ end }}
 
 # shellcheck disable=SC1091
 [ ! -f "$HOME/.profile" ] || . "$HOME/.profile"
@@ -19,8 +22,17 @@ if ! command -v "$engine" >/dev/null 2>&1; then
   error "$engine isn't installed, select it in container.runtimes" || exit 127
 fi
 
+# the image trusts the host's custom CA certificates, read in place from the directory of its distribution as the named build context "ca"
+for ca_dir in {{ $ca_dirs | join " " }}; do
+  [ ! -d "$ca_dir" ] || break
+done
+if [ ! -d "$ca_dir" ]; then
+  ca_dir=$(mktemp -d)
+  trap 'rmdir "$ca_dir"' EXIT
+fi
+
 [ "$engine" = docker ] || set -- --ignorefile "$dockerfile.dockerignore"
-"$engine" build "$@" --file "$dockerfile" --tag localhost/dotfiles-sandbox:local "$HOME"
+"$engine" build "$@" --build-context ca="$ca_dir" --file "$dockerfile" --tag localhost/dotfiles-sandbox:local "$HOME"
 
 {{- if has "microsandbox" .ai.sandboxes }}
 

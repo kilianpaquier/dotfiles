@@ -5,6 +5,8 @@
 
 {{- $local_credentials := $local.credentials | default dict }}
 
+{{- $read := concat .sandbox.read (index .sandbox.read_runtime .runtime | default list) }}
+
 {{- $domains := concat .sandbox.network.fetch_domain .sandbox.network.auth_domain .sandbox.network.dl_domain
       ($local.fetch_domain | default list) ($local.auth_domain | default list) ($local.dl_domain | default list) -}}
 
@@ -18,6 +20,9 @@ user: root
 workdir: ${PWD}
 # shim mise tools to auto install lazy ones on use
 entrypoint: [bash, -c, mise reshim && exec mise exec -- "$@", bash]
+{{- if ne .runtime "shell" }}
+cmd: [{{ .runtime }}]
+{{- end }}
 env:
   IS_SANDBOX: "1" # Claude Code bypass permissions with 'root' user
   NODE_EXTRA_CA_CERTS: "/etc/ssl/certs/ca-certificates.crt"
@@ -27,7 +32,7 @@ mounts:
     target: /home/agent/.local/share/mise/installs
     create: ensure-exists
 patches:
-{{- range .sandbox.read | sortAlpha }}
+{{- range $read | uniq | sortAlpha }}
 {{- $path := replace "~" $home . }}
 {{- $guest := replace "~" "/home/agent" . }}
 {{- with stat $path }}

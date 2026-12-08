@@ -67,10 +67,11 @@ whereas **srt** and **microsandbox** read it from their wrappers in the [secrets
 
 ### Presets
 
-Presets are predefined credentials linked to specific hosts, which make each authentication method of your development environment easier to set up.
+Presets are predefined credentials or host groups, which make each authentication method or language of your development environment easier to set up.
 
 | Preset                 | Token                                                             | Hosts                                                        |
 | ---------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------ |
+| `ai-docs`              | None, docs                                                        | Docs of agent runtimes and AI tools                          |
 | `anthropic-api-key`    | `ANTHROPIC_API_KEY`                                               | `api.anthropic.com`                                          |
 | `anthropic-auth-token` | `ANTHROPIC_AUTH_TOKEN`                                            | `api.anthropic.com`                                          |
 | `anthropic-aws`        | `ANTHROPIC_AWS_API_KEY`                                           | `*.api.aws`                                                  |
@@ -82,14 +83,24 @@ Presets are predefined credentials linked to specific hosts, which make each aut
 | `claude-oauth-token`   | `CLAUDE_CODE_OAUTH_TOKEN`                                         | `api.anthropic.com`                                          |
 | `copilot-gh`           | `COPILOT_GITHUB_TOKEN`, read from `gh auth token`                 | `githubcopilot.com`, `*.githubcopilot.com`, `api.github.com` |
 | `copilot-token`        | `COPILOT_GITHUB_TOKEN`                                            | `githubcopilot.com`, `*.githubcopilot.com`, `api.github.com` |
+| `dart`                 | None, registries and docs                                         | Dart and Flutter                                             |
+| `dotfiles-docs`        | None, docs                                                        | Docs researched for this repository                          |
+| `dotnet`               | None, registries and docs                                         | .NET                                                         |
 | `gemini-api-key`       | `GEMINI_API_KEY`                                                  | `generativelanguage.googleapis.com`                          |
 | `github-gh`            | `GITHUB_TOKEN`, read from `gh auth token`                         | `api.github.com`, `uploads.github.com`                       |
 | `github-token`         | `GITHUB_TOKEN`                                                    | `api.github.com`, `uploads.github.com`                       |
 | `gitlab-token`         | `GITLAB_TOKEN`                                                    | `gitlab.com`                                                 |
+| `go`                   | None, registries and docs                                         | Go                                                           |
 | `google-api-key`       | `GOOGLE_API_KEY`                                                  | `generativelanguage.googleapis.com`                          |
 | `google-login`         | None, a login                                                     | `aiplatform.googleapis.com`, `oauth2.googleapis.com`         |
+| `java`                 | None, registries and docs                                         | Java, Kotlin and Spring                                      |
+| `javascript`           | None, registries and docs                                         | JavaScript and TypeScript                                    |
 | `openai-api-key`       | `OPENAI_API_KEY`                                                  | `api.openai.com`                                             |
 | `openai-login`         | None, a login                                                     | `api.openai.com`, `auth.openai.com`, `chatgpt.com`           |
+| `php`                  | None, registries and docs                                         | PHP                                                          |
+| `python`               | None, docs                                                        | Python                                                       |
+| `ruby`                 | None, registries and docs                                         | Ruby                                                         |
+| `rust`                 | None, registries and docs                                         | Rust                                                         |
 
 ## Kernel shared sandboxes
 
@@ -127,16 +138,18 @@ sbx run --name my-project
 
 ### Microsandbox
 
-Start your agent from a project with the configuration that `chezmoi apply` writes, or any other command you want to isolate after the `--`:
+Start your agent from a project with the configuration that `chezmoi apply` writes for it, which runs the agent by default,
+or any other command you want to isolate with `shell.yaml`:
 
 ```sh
-msb run --conf ~/.config/sandboxes/microsandbox/sandbox.yaml -- claude # or copilot, opencode, pi
+msb run --conf ~/.config/sandboxes/microsandbox/claude.yaml # or copilot, opencode, pi
+msb run --conf ~/.config/sandboxes/microsandbox/shell.yaml -- npm install
 ```
 
 Each `msb run` starts a new sandbox, which carries over only the tools you installed before.
-To reuse one, boot it with `msb create --name`, then use `msb exec` until it stops after 10 idle minutes:
+To reuse one, boot it with `msb create --name`, named `<agent>-<directory>` as **sbx** does, then use `msb exec` until it stops after 10 idle minutes:
 
 ```sh
-msb create --conf ~/.config/sandboxes/microsandbox/sandbox.yaml --name my-project
-msb exec my-project -- claude
+msb create --conf ~/.config/sandboxes/microsandbox/claude.yaml --name claude-my-project
+msb exec claude-my-project -- claude
 ```

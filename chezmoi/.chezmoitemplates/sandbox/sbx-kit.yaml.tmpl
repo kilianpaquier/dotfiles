@@ -25,7 +25,7 @@ capabilities:
   - type: com.docker.sandbox/volume@1
     config:
       path: /home/agent/.local/share/mise/installs
-      size: 4g
+      size: 8g
       tmpfs: false
 {{- if .git.ssh }}
   - type: com.docker.sandbox/ssh-agent@1

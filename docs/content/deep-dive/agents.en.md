@@ -84,3 +84,4 @@ Each apply that finds a new or changed certificate authority in the directory of
 
 Given that agents have more liberty with the filesystem there, the microVM runs without **destructive-command-guard**,
 along with the tools that are very specific to the host, such as **agentsview**, **herdr**, **incus** and **MemPalace**.
+It also copies only the harness of the agent you start, such as its settings, rules, skills and hooks, whereas a `shell` sandbox copies none.

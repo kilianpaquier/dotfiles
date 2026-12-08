@@ -1,0 +1,3 @@
+{{ range .sandbox.read | sortAlpha -}}
+{{ trimPrefix "~/" . }}
+{{ end -}}

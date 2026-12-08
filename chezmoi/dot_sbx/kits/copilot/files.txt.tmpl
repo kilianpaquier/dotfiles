@@ -1,0 +1,3 @@
+{{ range concat .sandbox.read .sandbox.read_runtime.copilot | sortAlpha -}}
+{{ trimPrefix "~/" . }}
+{{ end -}}

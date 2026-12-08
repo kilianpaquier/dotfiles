@@ -121,6 +121,14 @@ AppData
 .config/sandboxes/microsandbox
 {{- end }}
 
+{{- if has "microsandbox" $data.ai.sandboxes }}
+{{- range .agent_runtimes }}
+{{- if not (has . $data.ai.runtimes) }}
+.config/sandboxes/microsandbox/{{ . }}.yaml
+{{- end }}
+{{- end }}
+{{- end }}
+
 {{- if not (or (has "microsandbox" $data.ai.sandboxes) (has "sbx" $data.ai.sandboxes)) }}
 .config/sandboxes
 {{- end }}

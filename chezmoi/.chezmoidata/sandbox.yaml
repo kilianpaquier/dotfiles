@@ -10,54 +10,52 @@ sandbox:
     - ~/.config/mise/conf.d
     - ~/.config/mise/config.toml
 
-    # Claude harness
-    - ~/.claude/CLAUDE.md
-    - ~/.claude/RTK.md
-    - ~/.claude/agents
-    - ~/.claude/hooks
-    - ~/.claude/plugins
-    - ~/.claude/rules
-    - ~/.claude/settings.json
-    - ~/.claude/skills
-
-    # Copilot harness
-    - ~/.copilot/agents
-    - ~/.copilot/config.json
-    - ~/.copilot/copilot-instructions.md
-    - ~/.copilot/extensions
-    - ~/.copilot/hooks
-    - ~/.copilot/installed-plugins
-    - ~/.copilot/instructions
-    - ~/.copilot/lsp-config.json
-    - ~/.copilot/mcp-config.json
-    - ~/.copilot/permissions-config.json
-    - ~/.copilot/plugin-data
-    - ~/.copilot/servers
-    - ~/.copilot/settings.json
-    - ~/.copilot/skills
-
-    # Agent Skills (opencode, pi)
-    - ~/.agents/skills
-
-    # OpenCode harness
-    - ~/.config/opencode/agents
-    - ~/.config/opencode/cli.json
-    - ~/.config/opencode/commands
-    - ~/.config/opencode/opencode.json
-    - ~/.config/opencode/plugins
-    - ~/.config/opencode/skills
-
-    # Pi harness
-    - ~/.pi/agent/extensions
-    - ~/.pi/agent/git
-    - ~/.pi/agent/keybindings.json
-    - ~/.pi/agent/mcp.json
-    - ~/.pi/agent/models.json
-    - ~/.pi/agent/npm
-    - ~/.pi/agent/prompts
-    - ~/.pi/agent/settings.json
-    - ~/.pi/agent/skills
-    - ~/.pi/agent/trust.json
+  # Paths each agent runtime reads, which srt allows for every runtime, whereas each sbx kit and microsandbox configuration copies only its own.
+  read_runtime:
+    claude:
+      - ~/.claude/CLAUDE.md
+      - ~/.claude/RTK.md
+      - ~/.claude/agents
+      - ~/.claude/hooks
+      - ~/.claude/plugins
+      - ~/.claude/rules
+      - ~/.claude/settings.json
+      - ~/.claude/skills
+    copilot:
+      - ~/.copilot/agents
+      - ~/.copilot/config.json
+      - ~/.copilot/copilot-instructions.md
+      - ~/.copilot/extensions
+      - ~/.copilot/hooks
+      - ~/.copilot/installed-plugins
+      - ~/.copilot/instructions
+      - ~/.copilot/lsp-config.json
+      - ~/.copilot/mcp-config.json
+      - ~/.copilot/permissions-config.json
+      - ~/.copilot/plugin-data
+      - ~/.copilot/servers
+      - ~/.copilot/settings.json
+      - ~/.copilot/skills
+    opencode:
+      - ~/.agents/skills
+      - ~/.config/opencode/agents
+      - ~/.config/opencode/cli.json
+      - ~/.config/opencode/commands
+      - ~/.config/opencode/opencode.json
+      - ~/.config/opencode/plugins
+      - ~/.config/opencode/skills
+    pi:
+      - ~/.agents/skills
+      - ~/.pi/agent/extensions
+      - ~/.pi/agent/git
+      - ~/.pi/agent/keybindings.json
+      - ~/.pi/agent/mcp.json
+      - ~/.pi/agent/models.json
+      - ~/.pi/agent/npm
+      - ~/.pi/agent/prompts
+      - ~/.pi/agent/settings.json
+      - ~/.pi/agent/skills
+      - ~/.pi/agent/trust.json
 
   # Paths only srt reads, since it runs host binaries in place and an image would keep a copy of the login files.
   read_local:
@@ -147,6 +145,36 @@ sandbox:
   # The optional 'prefix' of a token starts its placeholder in every sandbox, for tools that check it.
   # The optional 'command' of a token prints its value on the host, so the srt and msb wrappers and sbx read it instead of asking.
   presets:
+    ai-docs:
+      fetch_domain:
+        - aaif.io
+        - agent-plugins.org
+        - agents.md
+        - agentsview.io
+        - ai.kilianpaquier.dev
+        - antigravity.google
+        - cli.devin.ai
+        - coder.com
+        - cursor.com
+        - developers.openai.com
+        - docs.anthropic.com
+        - docs.claude.com
+        - docs.cursor.com
+        - docs.devin.ai
+        - docs.microsandbox.dev
+        - docs.mistral.ai
+        - docs.openhands.dev
+        - getplumber.io
+        - gvisor.dev
+        - herdr.dev
+        - hermes-agent.nousresearch.com
+        - hindsight.vectorize.io
+        - huggingface.co
+        - kiro.dev
+        - learn.chatgpt.com
+        - mempalaceofficial.com
+        - www.agentsview.io
+        - www.rtk-ai.app
     anthropic-api-key:
       credentials:
         ANTHROPIC_API_KEY:
@@ -213,6 +241,51 @@ sandbox:
             - api.github.com
             - githubcopilot.com
           prefix: github_pat_
+    dart:
+      dl_domain:
+        - pub.dev
+      fetch_domain:
+        - api.dart.dev
+        - dart.dev
+        - docs.flutter.dev
+        - pub.dev
+    dotfiles-docs:
+      fetch_domain:
+        - aube.sh
+        - aur.archlinux.org
+        - chezmoi.io
+        - cli.netlify.com
+        - code.visualstudio.com
+        - developer.atlassian.com
+        - docs.netbird.io
+        - docs.nextcloud.com
+        - help.libreoffice.org
+        - imfing.github.io
+        - nix-community.github.io
+        - oauth2-proxy.github.io
+        - obsidian.md
+        - open-api.netlify.com
+        - sass-lang.com
+        - search.nixos.org
+        - support.atlassian.com
+        - support.discord.com
+        - support.mozilla.org
+        - support.spotify.com
+        - university.gitlab.com
+        - wiki.archlinux.org
+        - www.chezmoi.io
+        - www.freedesktop.org
+        - www.jetbrains.com
+        - www.veracrypt.fr
+        - zed.dev
+    dotnet:
+      dl_domain:
+        - api.nuget.org
+        - builds.dotnet.microsoft.com
+        - dot.net
+        - dotnet.microsoft.com
+      fetch_domain:
+        - www.nuget.org
     gemini-api-key:
       credentials:
         GEMINI_API_KEY:
@@ -236,6 +309,14 @@ sandbox:
         GITLAB_TOKEN:
           hosts:
             - gitlab.com
+    go:
+      dl_domain:
+        - proxy.golang.org
+        - sum.golang.org
+      fetch_domain:
+        - go.dev
+        - golangci-lint.run
+        - pkg.go.dev
     google-api-key:
       credentials:
         GOOGLE_API_KEY:
@@ -245,6 +326,46 @@ sandbox:
       auth_domain:
         - aiplatform.googleapis.com
         - oauth2.googleapis.com
+    java:
+      dl_domain:
+        - "*.gradle.org"
+        - repo.maven.apache.org
+        - repo.spring.io
+        - repo1.maven.org
+        - start.spring.io
+      fetch_domain:
+        - central.sonatype.com
+        - docs.gradle.org
+        - docs.junit.org
+        - docs.oracle.com
+        - docs.spring.io
+        - hibernate.org
+        - jakarta.ee
+        - javadoc.io
+        - kotlinlang.org
+        - maven.apache.org
+        - openjdk.org
+        - projectreactor.io
+        - quarkus.io
+        - spring.io
+    javascript:
+      dl_domain:
+        - registry.yarnpkg.com
+      fetch_domain:
+        - angular.dev
+        - docs.npmjs.com
+        - eslint.org
+        - nextjs.org
+        - nodejs.org
+        - oxc.rs
+        - prettier.io
+        - react.dev
+        - vite.dev
+        - vitest.dev
+        - vuejs.org
+        - www.npmjs.com
+        - www.typescriptlang.org
+        - www.w3.org
     openai-api-key:
       credentials:
         OPENAI_API_KEY:
@@ -255,6 +376,43 @@ sandbox:
         - api.openai.com
         - auth.openai.com
         - chatgpt.com
+    php:
+      dl_domain:
+        - "*.packagist.org"
+      fetch_domain:
+        - getcomposer.org
+        - laravel.com
+        - packagist.org
+        - symfony.com
+        - www.php.net
+    python:
+      fetch_domain:
+        - docs.djangoproject.com
+        - docs.pytest.org
+        - docs.python.org
+        - fastapi.tiangolo.com
+        - packaging.python.org
+        - peps.python.org
+    ruby:
+      dl_domain:
+        - index.rubygems.org
+        - rubygems.org
+      fetch_domain:
+        - api.rubyonrails.org
+        - docs.ruby-lang.org
+        - guides.rubyonrails.org
+        - rubygems.org
+        - www.ruby-lang.org
+    rust:
+      dl_domain:
+        - index.crates.io
+        - sh.rustup.rs
+        - static.crates.io
+        - static.rust-lang.org
+      fetch_domain:
+        - crates.io
+        - doc.rust-lang.org
+        - docs.rs
 
   # Network constraints
   network:
@@ -263,22 +421,35 @@ sandbox:
 
     # Hosts agents download from (registries, mirrors)
     dl_domain:
+      - "*.data.mcr.microsoft.com"
+      - "*.quay.io"
       - archive.apache.org
+      - archive.ubuntu.com
+      - auth.docker.io
       - cdn.dl.k8s.io
+      - codeload.github.com
+      - deb.debian.org
+      - dl-cdn.alpinelinux.org
       - dl.google.com
       - dl.k8s.io
+      - download-cdn.jetbrains.com
       - download.eclipse.org
+      - download.jetbrains.com
       - downloads.claude.ai
       - files.pythonhosted.org
       - get.helm.sh
+      - get.pulumi.com
       - ghcr.io
       - mcr.microsoft.com
       - mise-java.jdx.dev
       - mise-versions.jdx.dev
       - mise.run
       - nodejs.org
-      - pkgs.alpinelinux.org
-      - proxy.golang.org
+      - objects.githubusercontent.com
+      - opencode.ai
+      - pkg-containers.githubusercontent.com
+      - ports.ubuntu.com
+      - production.cloudfront.docker.com
       - quay.io
       - registry-1.docker.io
       - registry.npmjs.org
@@ -286,141 +457,90 @@ sandbox:
       - registry.terraform.io
       - release-assets.githubusercontent.com
       - releases.hashicorp.com
-      - repo.maven.apache.org
+      - security.debian.org
+      - security.ubuntu.com
       - services.google.com
-      - sum.golang.org
       - tuf-repo-cdn.sigstore.dev
 
     # Hosts agents fetch without asking
     fetch_domain:
       - "*.k8s.io"
       - "*.kubernetes.io"
-      - aaif.io
-      - agent-plugins.org
-      - agents.md
-      - agentsview.io
-      - ai.kilianpaquier.dev
-      - antigravity.google
       - api.github.com
       - artifacthub.io
-      - aube.sh
-      - aur.archlinux.org
       - bun.com
       - bun.sh
       - cert-manager.io
-      - chezmoi.io
-      - cli.devin.ai
       - cli.github.com
-      - cli.netlify.com
       - cloud.google.com
       - code.claude.com
-      - code.visualstudio.com
-      - coder.com
       - context7.com
       - conventionalcomments.org
-      - crates.io
-      - cursor.com
-      - developer.atlassian.com
       - developer.hashicorp.com
       - developer.mozilla.org
       - developers.google.com
-      - developers.openai.com
-      - docs.anthropic.com
       - docs.astral.sh
       - docs.aws.amazon.com
-      - docs.claude.com
       - docs.cloud.google.com
-      - docs.cursor.com
-      - docs.devin.ai
       - docs.docker.com
       - docs.github.com
       - docs.gitlab.com
-      - docs.google.com
       - docs.kernel.org
-      - docs.microsandbox.dev
-      - docs.mistral.ai
-      - docs.netbird.io
-      - docs.nextcloud.com
-      - docs.openhands.dev
       - docs.podman.io
       - docs.renovatebot.com
-      - docs.rs
       - docs.sigstore.dev
       - en.wikipedia.org
-      - getplumber.io
       - git-scm.com
       - github.com
       - gitlab.com
-      - go.dev
       - gohugo.io
-      - golangci-lint.run
       - google.github.io
-      - gvisor.dev
       - helm.sh
       - helmfile.readthedocs.io
-      - help.libreoffice.org
-      - herdr.dev
-      - hermes-agent.nousresearch.com
-      - hindsight.vectorize.io
       - hub.docker.com
-      - huggingface.co
       - images.chainguard.dev
-      - imfing.github.io
       - jfrog.com
       - json-schema.org
+      - json.schemastore.org
       - just.systems
       - k8s.io
-      - kiro.dev
-      - kotlinlang.org
       - kubernetes-sigs.github.io
       - kubernetes.io
       - kustomize.io
-      - learn.chatgpt.com
       - learn.microsoft.com
       - linuxcontainers.org
       - man.openbsd.org
-      - mempalaceofficial.com
+      - man7.org
       - microsoft.github.io
       - mise.jdx.dev
-      - nix-community.github.io
-      - npmjs.com
-      - oauth2-proxy.github.io
-      - obsidian.md
-      - open-api.netlify.com
+      - nginx.org
       - opencode.ai
-      - openjdk.org
+      - opentelemetry.io
       - opentofu.org
-      - oxc.rs
       - packages.debian.org
       - pi.dev
-      - pkg.go.dev
+      - pkgs.alpinelinux.org
       - pre-commit.com
-      - pulumi.com
       - pypi.org
       - raw.githubusercontent.com
-      - sass-lang.com
+      - redis.io
       - schemastore.org
-      - search.nixos.org
       - semantic-release.gitbook.io
+      - semver.org
       - shellcheck.net
       - skills.sh
       - stackoverflow.com
-      - support.atlassian.com
-      - support.discord.com
-      - support.mozilla.org
-      - support.spotify.com
+      - toml.io
       - trivy.dev
-      - university.gitlab.com
-      - wiki.archlinux.org
-      - www.agentsview.io
-      - www.chezmoi.io
-      - www.freedesktop.org
-      - www.jetbrains.com
-      - www.rtk-ai.app
+      - www.conventionalcommits.org
+      - www.gnu.org
+      - www.postgresql.org
+      - www.pulumi.com
+      - www.rfc-editor.org
       - www.schemastore.org
       - www.skills.sh
-      - www.veracrypt.fr
-      - zed.dev
+      - www.sqlite.org
+      - yaml.org
 
     deny_domain: []
       # - altssh.gitlab.com

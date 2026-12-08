@@ -79,6 +79,6 @@ params:
     displayToggle: true
 
 outputs:
-  home: [html]
-  page: [html]
-  section: [html]
+  home: [html, llms]
+  page: [html, markdown]
+  section: [html, markdown]

@@ -1,5 +1,7 @@
 {{/* chezmoi:template:missing-key=zero */}}
 {{- $allow_write := concat .sandbox.write (list (print "/tmp/claude-" .chezmoi.uid) (print "/tmp/cc-daemon-" .chezmoi.uid)) }}
+{{- $read := concat .sandbox.read .sandbox.read_host .sandbox.read_local }}
+{{- range .sandbox.read_runtime }}{{ $read = concat $read . }}{{ end }}
 {{- $deny_domain := .sandbox.network.deny_domain }}
 
 {{- $deny_reason := dict }}
@@ -39,7 +41,7 @@
         ]
     },
     "filesystem": {
-        "allowRead": {{ concat .sandbox.read .sandbox.read_host .sandbox.read_local | sortAlpha | toPrettyJson "    " | indent 8 | trim }},
+        "allowRead": {{ $read | uniq | sortAlpha | toPrettyJson "    " | indent 8 | trim }},
         "allowWrite": {{ $allow_write | sortAlpha | toPrettyJson "    " | indent 8 | trim }},
         "denyRead": {{ .sandbox.deny_read | sortAlpha | toPrettyJson "    " | indent 8 | trim }},
         "denyWrite": {{ .sandbox.deny_write | sortAlpha | toPrettyJson "    " | indent 8 | trim }}

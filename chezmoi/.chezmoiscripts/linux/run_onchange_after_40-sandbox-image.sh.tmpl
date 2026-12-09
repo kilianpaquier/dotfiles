@@ -40,6 +40,7 @@ fi
 msb image prune --yes
 
 # save the docker image in msb local store
+info "loading the sandbox image in msb"
 "$engine" save localhost/dotfiles-sandbox:local | msb load
 {{- end }}
 
@@ -51,9 +52,13 @@ if ! sbx diagnose --json | jq -e '.checks[] | select(.id == "authentication") | 
 fi
 
 # sbx builds its kits with docker, which needs the image the main engine built
-[ "$engine" = docker ] || "$engine" save localhost/dotfiles-sandbox:local | docker load
+if [ "$engine" != docker ]; then
+  info "loading the sandbox image in docker"
+  "$engine" save localhost/dotfiles-sandbox:local | docker load
+fi
 
 # save the docker image in sbx local store
+info "loading the sandbox image in sbx"
 "$engine" save localhost/dotfiles-sandbox:local | sbx template load /dev/stdin
 
 # each kit's cache key covers its directory, so the image ID makes sbx rebuild the kits on the new image

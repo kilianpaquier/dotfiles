@@ -131,12 +131,11 @@ sandbox:
     - /media
     - /mnt
     - /root
-    - /run/credentials
-    - /run/secrets
-    - /run/user
+    - /run
+    - /tmp
     - /var/lib/private
     - /var/log
-    - /var/run/credentials
+    - /var/tmp
     - ~/.local/share/mise/command-wrappers
   deny_write: []
 
@@ -154,6 +153,7 @@ sandbox:
         - ai.kilianpaquier.dev
         - antigravity.google
         - cli.devin.ai
+        - code.claude.com
         - coder.com
         - cursor.com
         - developers.openai.com
@@ -173,6 +173,8 @@ sandbox:
         - kiro.dev
         - learn.chatgpt.com
         - mempalaceofficial.com
+        - opencode.ai
+        - pi.dev
         - www.agentsview.io
         - www.rtk-ai.app
     anthropic-api-key:
@@ -353,6 +355,8 @@ sandbox:
         - registry.yarnpkg.com
       fetch_domain:
         - angular.dev
+        - bun.com
+        - bun.sh
         - docs.npmjs.com
         - eslint.org
         - nextjs.org
@@ -387,6 +391,7 @@ sandbox:
         - www.php.net
     python:
       fetch_domain:
+        - docs.astral.sh
         - docs.djangoproject.com
         - docs.pytest.org
         - docs.python.org
@@ -421,126 +426,160 @@ sandbox:
 
     # Hosts agents download from (registries, mirrors)
     dl_domain:
+      # Container registries (Docker Hub, GHCR, MCR, Quay)
       - "*.data.mcr.microsoft.com"
       - "*.quay.io"
-      - archive.apache.org
-      - archive.ubuntu.com
       - auth.docker.io
-      - cdn.dl.k8s.io
-      - codeload.github.com
+      - ghcr.io
+      - mcr.microsoft.com
+      - pkg-containers.githubusercontent.com
+      - production.cloudfront.docker.com
+      - quay.io
+      - registry-1.docker.io
+
+      # Distribution packages (Alpine, Debian, Ubuntu)
+      - archive.ubuntu.com
       - deb.debian.org
       - dl-cdn.alpinelinux.org
+      - ports.ubuntu.com
+      - security.debian.org
+      - security.ubuntu.com
+
+      # GitHub releases and archives
+      - codeload.github.com
+      - objects.githubusercontent.com
+      - release-assets.githubusercontent.com
+
+      # Mise installer and version lists
+      - mise-java.jdx.dev
+      - mise-versions.jdx.dev
+      - mise.run
+
+      # Mise tools published outside GitHub
+      - archive.apache.org
+      - cdn.dl.k8s.io
       - dl.google.com
       - dl.k8s.io
       - download-cdn.jetbrains.com
       - download.eclipse.org
       - download.jetbrains.com
       - downloads.claude.ai
-      - files.pythonhosted.org
       - get.helm.sh
       - get.pulumi.com
-      - ghcr.io
-      - mcr.microsoft.com
-      - mise-java.jdx.dev
-      - mise-versions.jdx.dev
-      - mise.run
       - nodejs.org
-      - objects.githubusercontent.com
       - opencode.ai
-      - pkg-containers.githubusercontent.com
-      - ports.ubuntu.com
-      - production.cloudfront.docker.com
-      - quay.io
-      - registry-1.docker.io
+      - releases.hashicorp.com
+      - services.google.com
+
+      # Package registries (JSR, npm, OpenTofu, PyPI)
+      - files.pythonhosted.org
+      - npm.jsr.io
       - registry.npmjs.org
       - registry.opentofu.org
-      - registry.terraform.io
-      - release-assets.githubusercontent.com
-      - releases.hashicorp.com
-      - security.debian.org
-      - security.ubuntu.com
-      - services.google.com
+
+      # Supply chain checks (aube's npm advisories, cosign's signatures)
+      - api.npmjs.org
+      - api.osv.dev
+      - endevco.github.io
       - tuf-repo-cdn.sigstore.dev
 
     # Hosts agents fetch without asking
     fetch_domain:
-      - "*.k8s.io"
-      - "*.kubernetes.io"
-      - api.github.com
-      - artifacthub.io
-      - bun.com
-      - bun.sh
-      - cert-manager.io
-      - cli.github.com
-      - cloud.google.com
-      - code.claude.com
+      # Agents and skills
       - context7.com
-      - conventionalcomments.org
-      - developer.hashicorp.com
-      - developer.mozilla.org
-      - developers.google.com
-      - docs.astral.sh
-      - docs.aws.amazon.com
-      - docs.cloud.google.com
-      - docs.docker.com
+      - skills.sh
+      - www.skills.sh
+
+      # Git forges
+      - api.github.com
+      - cli.github.com
       - docs.github.com
       - docs.gitlab.com
-      - docs.kernel.org
-      - docs.podman.io
-      - docs.renovatebot.com
-      - docs.sigstore.dev
-      - en.wikipedia.org
-      - git-scm.com
       - github.com
       - gitlab.com
-      - gohugo.io
-      - google.github.io
+      - raw.githubusercontent.com
+
+      # Containers and Kubernetes
+      - "*.k8s.io"
+      - "*.kubernetes.io"
+      - artifacthub.io
+      - cert-manager.io
+      - docs.docker.com
+      - docs.podman.io
+      - docs.quay.io
       - helm.sh
       - helmfile.readthedocs.io
       - hub.docker.com
       - images.chainguard.dev
-      - jfrog.com
-      - json-schema.org
-      - json.schemastore.org
-      - just.systems
       - k8s.io
       - kubernetes-sigs.github.io
       - kubernetes.io
       - kustomize.io
-      - learn.microsoft.com
       - linuxcontainers.org
-      - man.openbsd.org
-      - man7.org
+      - trivy.dev
+
+      # Cloud providers and Infrastructure as Code
+      - cloud.google.com
+      - developer.hashicorp.com
+      - developers.google.com
+      - docs.aws.amazon.com
+      - docs.cloud.google.com
+      - docs.jfrog.com
+      - google.github.io
+      - jfrog.com
+      - learn.microsoft.com
       - microsoft.github.io
+      - registry.terraform.io
+      - search.opentofu.org
+      - www.pulumi.com
+
+      # Development tools
+      - developer.mozilla.org
+      - docs.renovatebot.com
+      - docs.sigstore.dev
+      - git-scm.com
+      - gohugo.io
+      - just.systems
       - mise.jdx.dev
-      - nginx.org
-      - opencode.ai
       - opentelemetry.io
-      - opentofu.org
-      - packages.debian.org
-      - pi.dev
-      - pkgs.alpinelinux.org
       - pre-commit.com
       - pypi.org
-      - raw.githubusercontent.com
-      - redis.io
-      - schemastore.org
       - semantic-release.gitbook.io
-      - semver.org
       - shellcheck.net
-      - skills.sh
-      - stackoverflow.com
-      - toml.io
-      - trivy.dev
-      - www.conventionalcommits.org
-      - www.gnu.org
+
+      # Databases and servers
+      - nginx.org
+      - redis.io
       - www.postgresql.org
-      - www.pulumi.com
+      - www.sqlite.org
+
+      # Operating systems and manuals
+      - docs.fedoraproject.org
+      - docs.kernel.org
+      - docs.redhat.com
+      - man.archlinux.org
+      - man.openbsd.org
+      - man7.org
+      - packages.debian.org
+      - pkgs.alpinelinux.org
+      - src.fedoraproject.org
+      - www.gnu.org
+
+      # Specifications and schemas
+      - conventionalcomments.org
+      - json-schema.org
+      - json.schemastore.org
+      - schemastore.org
+      - semver.org
+      - toml.io
+      - www.conventionalcommits.org
       - www.rfc-editor.org
       - www.schemastore.org
-      - www.skills.sh
-      - www.sqlite.org
       - yaml.org
+
+      # General references
+      - en.wikipedia.org
+      - stackoverflow.com
 
     deny_domain: []
       # - altssh.gitlab.com

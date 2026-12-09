@@ -121,7 +121,7 @@ The command runs in a [microVM](/deep-dive/agents#kernel-isolated-level) with it
 
 ### Docker Sandboxes
 
-The first apply asks you to sign in to **Docker** when **sbx** isn't signed in, then each apply after a [token](#secure-accesses) change stores the new tokens.
+The first apply asks you to sign **sbx** in to **Docker**, and every apply after a [token](#secure-accesses) change replaces the tokens whose settings changed.
 Start your agent from a project, or `shell` for any other command:
 
 ```sh
@@ -134,6 +134,12 @@ then attach to it with `sbx run --name`:
 ```sh
 sbx create --name my-project claude
 sbx run --name my-project
+```
+
+To pull or push private **Docker** images, store the registry login once, before creating the sandbox, which then logs in without seeing the password:
+
+```sh
+sbx secret set --registry registry.example.com --all-sandboxes
 ```
 
 ### Microsandbox
@@ -152,4 +158,10 @@ To reuse one, boot it with `msb create --name`, named `<agent>-<directory>` as *
 ```sh
 msb create --conf ~/.config/sandboxes/microsandbox/claude.yaml --name claude-my-project
 msb exec claude-my-project -- claude
+```
+
+To pull or push private **Docker** images, declare the [tokens](#secure-accesses) and their registries in `hosts`, then give their placeholders from within a sandbox to `docker login`:
+
+```sh
+printf '%s' "$REGISTRY_TOKEN" | docker login registry.example.com --username <user> --password-stdin
 ```

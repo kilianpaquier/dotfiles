@@ -11,7 +11,7 @@
   {{- $_ := set $tokens $name (empty $credential.command | ternary "" (printf "{{ exec(command='PATH=~/.local/share/mise/shims:$PATH; %s') }}" $credential.command)) }}
 {{- end }}
 
-{{- $managed := list "chezmoi" "claude" "copilot" "mise" "msb" "opencode" "pi" "srt" }}
+{{- $managed := list "chezmoi" "claude" "copilot" "ctx7" "mise" "msb" "opencode" "pi" "srt" }}
 {{- $wanted := dict
       "chezmoi" (dict
         "run" (list "{{ env.HOME }}/.local/bin/chezmoi")
@@ -20,6 +20,11 @@
         "run" (list "{{ env.HOME }}/.local/bin/mise")
         "env" (dict "GITHUB_TOKEN" "")) }}
 
+{{- if has "context7" .tools.mise }}
+  {{- $_ := set $wanted "ctx7" (dict
+    "run" (list "{{ env.HOME }}/.local/share/mise/shims/ctx7")
+    "env" (dict "CONTEXT7_API_KEY" "")) }}
+{{- end }}
 {{- if has "claude" .ai.runtimes }}
   {{- $_ := set $wanted "claude" (dict
     "run" (concat $scope (list "/usr/bin/env" $claude))
@@ -44,7 +49,7 @@
   {{- $_ := set $wanted "msb" (dict "run" (list "{{ env.HOME }}/.local/share/mise/shims/msb") "env" $tokens) }}
 {{- end }}
 {{- if has "srt" .ai.sandboxes }}
-  {{- $_ := set $wanted "srt" (dict "run" (concat $scope (list "{{ env.HOME }}/.local/share/mise/shims/srt")) "env" $tokens) }}
+  {{- $_ := set $wanted "srt" (dict "run" (concat $scope (list "{{ env.HOME }}/.local/share/mise/shims/srt")) "env" (merge (dict "MISE_ENV" "sandbox") $tokens)) }}
 {{- end }}
 
 {{- $set := dict }}

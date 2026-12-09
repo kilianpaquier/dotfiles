@@ -36,6 +36,7 @@ EOF
 # Copilot settings the VMs enforce over the user ones.
 COPY <<EOF /etc/github-copilot/managed-settings.json
 {
+    "defaultPermissionMode": "allow-all",
     "enabledPlugins": { "dcg@one-for-all": false, "mempalace@mempalace": false }
 }
 EOF
@@ -52,6 +53,7 @@ ENV \
   CLAUDE_CODE_SANDBOXED=1 \
   COPILOT_ALLOW_ALL=true \
   MISE_DISABLE_TOOLS=agentsview,apm,cosign,destructive-command-guard,herdr,incus,mempalace,microsandbox,sbx,srt \
+  MISE_ENV=sandbox \
   # Use a subdirectory of the each sandbox mount to avoid lost+found issue
   MISE_INSTALLS_DIR=/home/agent/.local/share/mise/installs/sandbox \
   PATH=/home/agent/.local/share/mise/shims:$PATH

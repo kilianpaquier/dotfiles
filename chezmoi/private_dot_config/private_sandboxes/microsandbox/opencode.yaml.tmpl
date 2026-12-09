@@ -12,11 +12,19 @@ pull_policy: never
 idle_timeout: 10m
 cpus: 1
 memory: 1G
-security: restricted
+security: default
 user: root
 workdir: ${PWD}
 # shim mise tools to auto install lazy ones on use
 entrypoint: [bash, -c, mise reshim && exec mise exec -- "$@", bash]
+# docker's tini as PID 1 reaps the orphaned containerd-shim processes, as the docker:dind image does,
+# and the native snapshotter copies layers, since overlay can't mount on the sandbox's overlay root
+init:
+  cmd: /usr/libexec/docker/docker-init
+  args:
+    - --
+    - /usr/bin/dockerd
+    - --storage-driver=native
 cmd: [opencode]
 env:
   NODE_EXTRA_CA_CERTS: "/etc/ssl/certs/ca-certificates.crt"

@@ -10,8 +10,6 @@ self_update.auto = true
 tool_update.check_duration = "24h"
 tool_update.global_auto = true
 trusted_config_paths = ["~/workspaces", "~/.local/share/chezmoi", "~/.local/share/chezmoi.worktrees"]
-upgrade.auto_prune = true
-upgrade.prune_after = "24h"
 
 [settings.npm]
 package_manager = "aube" # only aube supports provenance verification with 'npm:' dependencies
@@ -60,4 +58,3 @@ CHECKPOINT_DISABLE = "1" # Terraform
 CTX7_TELEMETRY_DISABLED = "1"
 DO_NOT_TRACK = "1" # General env variable to disable telemetry (standard)
 MISE_IGNORED_CONFIG_PATHS = "**/private_dot_*/**"
-SBX_NO_TELEMETRY = "1"

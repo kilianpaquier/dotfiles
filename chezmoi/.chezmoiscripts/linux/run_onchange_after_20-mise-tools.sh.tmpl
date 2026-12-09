@@ -5,10 +5,11 @@ set -e
 # date: {{ now | date "2006-01-02" }}
 # mise config: {{ list
   (include (joinPath .chezmoi.homeDir ".config/mise/conf.d/20-tools.toml"))
-  (include (joinPath .chezmoi.homeDir ".config/mise/config.secrets.toml")) | join "" | sha256sum }}
+  (include (joinPath .chezmoi.homeDir ".config/mise/config.host.toml")) | join "" | sha256sum }}
 
 # shellcheck disable=SC1091
 [ ! -f "$HOME/.profile" ] || . "$HOME/.profile"
 
 # tools install on first use and upgrade daily on use, so only the bootstrap shims of a hand-edited config need rebuilding.
-mise reshim --force -y
+mise reshim -yf
+mise prune -yq

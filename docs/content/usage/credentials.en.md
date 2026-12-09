@@ -57,9 +57,8 @@ The next `chezmoi apply` then creates the store again, since a missing store mak
 
 ## Secrets file
 
-For security, never store tokens, passwords or passphrases raw in your shell files or in the `[env]` section of [**mise**](https://mise.jdx.dev).
-
-Store them in **gopass** instead (`gopass insert <path>`), where `~/.config/mise/config.secrets.toml` reads each one **only** when its command starts,
+For security, store tokens, passwords and passphrases in **gopass** (`gopass insert <path>`) rather than raw in your shell files
+or the `[env]` section of [**mise**](https://mise.jdx.dev), and use the `~/.config/mise/config.host.toml` to read each one **only** when a given command starts,
 such as `claude` for `CLAUDE_CODE_OAUTH_TOKEN`:
 
 ```toml
@@ -70,12 +69,14 @@ CLAUDE_CODE_OAUTH_TOKEN = "{{ exec(command='gopass show -o anthropic.com/oauth-t
 GITHUB_TOKEN = "{{ exec(command='gopass show -o github.com/token') }}"
 ```
 
-To make tokens easier to use, `config.secrets.toml` lists each wrapper token below, filled in when its sandbox token has a `command`, empty otherwise.
+To make tokens easier to use, `config.host.toml` lists each wrapper token below, filled in when its sandbox token has a `command`, empty otherwise.
 
 | Wrapper           | Keys                                                                                           |
 | ----------------- | ---------------------------------------------------------------------------------------------- |
 | `chezmoi`, `mise` | `GITHUB_TOKEN`                                                                                 |
 | `claude`          | `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_CODE_OAUTH_TOKEN`                         |
 | `copilot`         | `COPILOT_GITHUB_TOKEN`                                                                         |
+| `ctx7`            | `CONTEXT7_API_KEY`                                                                             |
 | `opencode`, `pi`  | `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_CODE_OAUTH_TOKEN`, `COPILOT_GITHUB_TOKEN` |
+| `sbx`             | None, **sbx** stores its tokens with `sbx secret`                                              |
 | `srt`, `msb`      | Tokens [declared for the sandboxes](/usage/sandboxes#secure-accesses)                          |

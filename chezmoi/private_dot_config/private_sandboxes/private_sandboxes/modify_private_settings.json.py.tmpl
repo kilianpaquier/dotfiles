@@ -1,7 +1,8 @@
 {{- $set := dict
   "env.rememberHostCommands" true
   "feature.ssh" (dict "enabled" true)
-  "kit.shortcuts.shell" (joinPath .chezmoi.homeDir ".sbx/kits/shell") }}
+  "kit.shortcuts.shell" (joinPath .chezmoi.homeDir ".sbx/kits/shell")
+  "telemetry.disabled" true }}
 
 {{- $unset := list }}
 {{- range .agent_runtimes }}

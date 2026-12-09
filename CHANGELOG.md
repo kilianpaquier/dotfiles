@@ -2,6 +2,18 @@
 
 # Changelog
 
+## 2026-12-09
+
+### Breaking changes
+
+The **mise** environment of your machine is now `host` instead of `secrets`, and every sandbox runs with `sandbox`.
+Run this command on an existing machine, before any other **chezmoi** command:
+
+```sh
+mv ~/.config/mise/config.secrets.toml ~/.config/mise/config.host.toml
+chezmoi apply
+```
+
 ## 2026-11-15
 
 ### Breaking changes

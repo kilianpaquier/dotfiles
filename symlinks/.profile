@@ -69,7 +69,7 @@ fi
 unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy
 
 # source mise env and aliases
-export MISE_ENV=secrets
+export MISE_ENV=host
 command -v mise >/dev/null 2>&1 && eval "$(mise env | grep -v 'PATH=')"
 
 # set go cache variables

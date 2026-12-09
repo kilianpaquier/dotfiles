@@ -38,4 +38,18 @@ fetch_domain:{{ if eq (len $fetch_domain) 0 }} []{{ else }}{{ $fetch_domain | to
 #
 # A preset with the same token wins.
 # Got one for a public API? Open a merge request to make it a preset.
-credentials:{{ if eq (len $credentials) 0 }} {}{{ else }}{{ $credentials | toYaml | trim | nindent 2 }}{{ end }}
+credentials:{{ if eq (len $credentials) 0 }} {}{{ end }}
+{{- /* Rendered by hand, since chezmoi's toYaml doesn't indent a list under its key. */}}
+{{- range $name, $credential := $credentials }}
+  {{ $name }}:
+  {{- with $credential.command }}
+    command: {{ . | toYaml | trim }}
+  {{- end }}
+    hosts:{{ if empty $credential.hosts }} []{{ end }}
+  {{- range $credential.hosts }}
+      - {{ . | toYaml | trim }}
+  {{- end }}
+  {{- with $credential.prefix }}
+    prefix: {{ . | toYaml | trim }}
+  {{- end }}
+{{- end }}

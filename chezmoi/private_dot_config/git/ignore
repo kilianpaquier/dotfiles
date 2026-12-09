@@ -1,18 +1,18 @@
-# Agent local settings and instructions.
+# Agent state
 **/.claude/.cc-writes/
-**/.claude/settings.local.json
 **/.claude/worktrees/
-**/CLAUDE.local.md
 
-# Codegraph index.
+# Codegraph index
 .codegraph/
 
-# Merge leftovers.
+# Merge leftovers
 *.rej
 
-# Mise local configuration.
-mise.local.toml
+# Local configurations
+*.local.*
+*.local
+!*.example
 
-# Tools local state.
+# Tools local state
 .gitlab-ci-local/
 .mempalace/

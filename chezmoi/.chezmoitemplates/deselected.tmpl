@@ -15,6 +15,7 @@
 .bashenv
 .bashrc
 .cache
+.config/chezmoi/sandbox.local.yaml
 .config/environment.d
 .config/home-manager
 .config/gopass
@@ -107,10 +108,6 @@ AppData
 
 {{- if and (ne $data.machine.kind "desktop") (not (has "copilot" $data.ai.runtimes)) }}
 .copilot
-{{- end }}
-
-{{- if eq (len $data.ai.sandboxes) 0 }}
-.config/chezmoi/sandbox.local.yaml
 {{- end }}
 
 {{- if not (has "srt" $data.ai.sandboxes) }}

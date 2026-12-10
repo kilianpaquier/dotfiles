@@ -6,8 +6,8 @@ weight: 10
 
 For security and to stay non-intrusive, `chezmoi update` only pulls the changes for you to review before applying them.
 
-Running `chezmoi update --init` pulls the remote changes while keeping your edits in the source directory,
-and regenerates your configuration, which only asks about options added since your last run.
+Running `chezmoi update --init` pulls the remote changes on top of your edits and regenerates your configuration,
+asking only about options added since your last run.
 
 ```sh
 chezmoi update --init
@@ -35,8 +35,8 @@ chezmoi apply
 ```
 
 > [!warning]
-> Back up what you want to keep, app profiles and agent sessions included,
-> before deselecting an option or changing the profile or machine kind, which deletes the data of the tools involved at the next apply.
+> Back up what you want to keep, app profiles and agent sessions included, before deselecting an option or changing the profile or machine kind,
+> since the next apply deletes the data of the tools involved.
 
 ## Automatic updates
 

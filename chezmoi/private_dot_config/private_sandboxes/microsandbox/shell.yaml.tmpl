@@ -25,6 +25,15 @@ init:
     - --
     - /usr/bin/dockerd
     - --storage-driver=native
+{{- $proxy := list }}
+{{- range list "HTTP_PROXY" "HTTPS_PROXY" "NO_PROXY" "http_proxy" "https_proxy" "no_proxy" }}{{- if env . }}{{ $proxy = append $proxy . }}{{- end }}{{- end }}
+{{- if $proxy }}
+  # Since dockerd starts outside mise, it reads the host's proxy at each start.
+  env:
+{{- range $proxy }}
+    {{ . }}: {{ printf "${%s}" . | quote }}
+{{- end }}
+{{- end }}
 env:
   NODE_EXTRA_CA_CERTS: "/etc/ssl/certs/ca-certificates.crt"
 mounts:
@@ -56,5 +65,6 @@ network:
     - {{ . | quote }}
 {{- end }}
   deny: {{ .sandbox.network.deny_domain | sortAlpha | toJson }}
+  trust_host_cas: true
   tls:
     enabled: true

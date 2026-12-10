@@ -4,9 +4,8 @@ title: Containers
 weight: 40
 ---
 
-**Docker**, [**Podman**](https://podman.io) or both can be used as container runtimes (rootless mode only), the former being widely used
-while the latter offers more flexibility, since it doesn't need a *daemon* running in the background
-and can therefore reuse the current terminal's environment variables, such as a proxy.
+You can pick **Docker**, [**Podman**](https://podman.io) or both as rootless container runtimes,
+**Podman** reusing your terminal's environment variables, such as a proxy, since it runs without a daemon.
 
 When you pick both, the engine you choose during the install builds the [sandbox image](/deep-dive/agents#kernel-isolated-level) and runs **gitlab-ci-local**.
 

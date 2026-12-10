@@ -53,10 +53,8 @@ and upgrades them on the first apply of each day.
 
 ## Mise
 
-As the main tool manager, [**mise**](https://mise.jdx.dev) comes with bundles that set up extras such as agent plugins, default configurations
-and language servers for agents.
-
-Every tool below exists on any machine and installs the first time you use it, whereas a bundle adds the extras that configure it.
+Every tool below installs on first use on any machine, and its [**mise**](https://mise.jdx.dev) bundle adds the extras that configure it,
+such as agent plugins, default configurations or language servers.
 
 | Bundle                      | Tools                                                                                                                        | Extras                                      |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |

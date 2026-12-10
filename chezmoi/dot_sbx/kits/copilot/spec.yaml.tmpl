@@ -1,6 +1,7 @@
 {{/* chezmoi:template:missing-key=zero */}}
 
 {{- $local := includeTemplate "sandbox/sandbox.local.yaml.tmpl" . | fromYaml }}
+{{- $os_ids := concat (list .chezmoi.osRelease.id) (.chezmoi.osRelease.idLike | default "" | splitList " ") }}
 
 {{- $domains := concat .sandbox.network.fetch_domain .sandbox.network.auth_domain .sandbox.network.dl_domain
       ($local.fetch_domain | default list) ($local.auth_domain | default list) ($local.dl_domain | default list) }}
@@ -15,6 +16,19 @@ displayName: Copilot
 build: |
   FROM localhost/dotfiles-sandbox:local
   COPY --chown=1000:1000 files/ /home/agent/
+  USER 0
+{{- if has "debian" $os_ids }}
+  COPY ca-certificates/ /usr/local/share/ca-certificates/host/
+  RUN update-ca-certificates
+{{- else }}
+  RUN --mount=type=bind,source=ca-certificates,target=/tmp/ca-certificates \
+    find /tmp/ca-certificates -type f | while read -r cert; do \
+      name=$(basename "$cert"); crt="/usr/local/share/ca-certificates/${name%.*}.crt"; \
+      if grep -q "BEGIN CERTIFICATE" "$cert"; then cp "$cert" "$crt"; else openssl x509 -inform DER -in "$cert" -out "$crt"; fi; \
+    done \
+    && update-ca-certificates
+{{- end }}
+  USER 1000
   RUN mise reshim
   ENTRYPOINT ["mise", "exec", "--", "copilot", "--allow-all"]
   CMD []

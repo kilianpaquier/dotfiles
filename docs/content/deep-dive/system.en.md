@@ -9,7 +9,7 @@ weight: 10
 The apply detects the distribution and isolates it like a remote server, through an `/etc/wsl.conf` that turns off drive mounts and interop,
 enables **systemd** and renames the host.
 
-With **WSL** selected on the **Windows** host, this repository writes a `~/.wslconfig` to limit the endless disk growth and full resource use of distributions:
+With **WSL** selected on the **Windows** host, this repository writes a `~/.wslconfig` that limits the resources of distributions:
 
 - Disk capped at 60 GB.
 - Half of the memory.

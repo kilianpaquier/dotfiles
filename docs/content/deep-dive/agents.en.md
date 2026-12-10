@@ -66,7 +66,7 @@ in which case it either shares the kernel of your machine or boots its own, depe
 
 ### Kernel shared level
 
-**Sandbox Runtime** runs the agent on your machine, where it writes only to the current project, `~/workspaces` and its session files.
+**Sandbox Runtime (srt)** runs the agent on your machine, where it writes only to the current project, `~/workspaces` and its session files.
 It can't change its own configuration, install a tool or reach a host you [haven't allowed](/usage/sandboxes#secure-accesses).
 
 Prefer a provider key over a saved login, because the agent then sees only a placeholder instead of the real key,
@@ -74,14 +74,19 @@ whereas a saved **OpenCode** login stays readable since **OpenCode** can't start
 
 ### Kernel isolated level
 
-The **sbx** and **microsandbox** sandboxes boot the agent's microVM from a base OCI image that a [container runtime](/deep-dive/containers) builds.
-The apply also loads it into **Docker**, where **sbx** builds its kits, when **Docker** isn't your container engine.
-Each apply that finds a new or changed certificate authority in the directory of your distribution rebuilds the image to trust it:
+The **sbx** and **microsandbox** sandboxes boot the agent's microVM from a base OCI image that a [container runtime](/deep-dive/containers) builds,
+loaded additionally into **Docker** for **sbx** since it hardcodes its usage.
+
+Regarding host mounts, some tools like **destructive-command-guard**, **agentsview** or **MemPalace** are disabled in **mise**,
+and each agent's harness is mounted depending on the running agent (except `shell`, which doesn't mount any harness).
+
+| Host setting            | **sbx**                                             | **microsandbox**                                                                    |
+| ----------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Certificate authorities | Those of your distribution's directory, at each run | Every one your machine trusts                                                       |
+| **Docker** proxy        | Your proxy, which the **sbx** daemon forwards to    | The proxy of your [**mise**](https://mise.jdx.dev/) configuration, updated on apply |
+
+Your distribution's directory is one of:
 
 - Debian and Ubuntu: `/usr/local/share/ca-certificates`
 - Fedora and RHEL: `/etc/pki/ca-trust/source/anchors`
 - Arch: `/etc/ca-certificates/trust-source/anchors`
-
-Given that agents have more liberty with the filesystem there, the microVM runs without **destructive-command-guard**,
-along with the tools that are very specific to the host, such as **agentsview**, **herdr**, **incus** and **MemPalace**.
-It also copies only the harness of the agent you start, such as its settings, rules, skills and hooks, whereas a `shell` sandbox copies none.

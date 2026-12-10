@@ -40,14 +40,6 @@ COPY <<EOF /etc/github-copilot/managed-settings.json
 }
 EOF
 
-# Host custom CAs from the "ca" build context, with Fedora and Arch DER files converted, become the PEM *.crt files update-ca-certificates reads.
-RUN --mount=type=bind,from=ca,target=/tmp/ca \
-  find /tmp/ca -type f | while read -r cert; do \
-    name=$(basename "$cert"); crt="/usr/local/share/ca-certificates/${name%.*}.crt"; \
-    if grep -q "BEGIN CERTIFICATE" "$cert"; then cp "$cert" "$crt"; else openssl x509 -inform DER -in "$cert" -out "$crt"; fi; \
-  done \
-  && update-ca-certificates
-
 ENV \
   CLAUDE_CODE_SANDBOXED=1 \
   MISE_DISABLE_TOOLS=agentsview,apm,cosign,destructive-command-guard,herdr,incus,mempalace,microsandbox,sbx,srt \

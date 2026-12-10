@@ -3,10 +3,16 @@
 
 set -e
 
-# sbx rebuilds a kit whose files changed, so each kit gets the current harness without an apply.
 case "$1" in
 run | create)
+  for ca_dir in /usr/local/share/ca-certificates /etc/pki/ca-trust/source/anchors /etc/ca-certificates/trust-source/anchors; do
+    [ ! -d "$ca_dir" ] || break
+  done
+
   for kit in "$HOME"/.sbx/kits/*/; do
+    mkdir -p "${kit}ca-certificates"
+    [ ! -d "$ca_dir" ] || rsync -ar --copy-links --delete "$ca_dir/" "${kit}ca-certificates/"
+
     rsync -ar --copy-links --delete --ignore-missing-args --files-from="${kit}files.txt" "$HOME/" "${kit}files/"
   done
   ;;

@@ -6,12 +6,10 @@ weight: 20
 
 ## SSH key
 
-The first apply generates an [Ed25519](https://ed25519.cr.yp.to/) SSH key on every machine, whatever its kind or profile,
-saved as `~/.ssh/id_ed25519` with `~/.ssh/id_ed25519.pub` for its public part.
-Whether you use it is up to you.
+The first apply generates an [Ed25519](https://ed25519.cr.yp.to/) SSH key on every machine,
+saved as `~/.ssh/id_ed25519` with its public part in `~/.ssh/id_ed25519.pub`.
 
-The key comment is built from `<user.username>@<machine.name>`, two options you answer on the first init.
-To change the comment, [change these options](/usage/day-to-day#change-an-option), since the next apply rewrites the comment from them.
+The key comment is `<user.username>@<machine.name>`, which the next apply rewrites once you [change these options](/usage/day-to-day#change-an-option).
 
 The ssh-agent keeps the key for one hour once **Git** adds it, which happens on the first SSH action such as `fetch`, `pull` or `push`,
 and on the first commit or tag it signs when you selected the [`git.ssh`](/getting-started/options#git-identity) option.
@@ -47,19 +45,19 @@ While it's locked, the tools that can't ask for the passphrase fail.
 
 ### Recreating the store after a bad passphrase
 
-Remove what the failed attempt left behind, which holds no secret yet, because the first apply only creates the store when none exists:
+Remove what the failed attempt left behind, which holds no secret yet:
 
 ```sh
 rm -rf ~/.config/gopass ~/.local/share/gopass ~/.cache/gopass
 ```
 
-The next `chezmoi apply` then creates the store again, since a missing store makes it rerun the store setup.
+The next `chezmoi apply` creates the store again.
 
 ## Secrets file
 
-For security, store tokens, passwords and passphrases in **gopass** (`gopass insert <path>`) rather than raw in your shell files
-or the `[env]` section of [**mise**](https://mise.jdx.dev), and use the `~/.config/mise/config.host.toml` to read each one **only** when a given command starts,
-such as `claude` for `CLAUDE_CODE_OAUTH_TOKEN`:
+Store tokens, passwords and passphrases in **gopass** (`gopass insert <path>`)
+rather than raw in your shell files or the `[env]` section of [**mise**](https://mise.jdx.dev),
+then read each one in `~/.config/mise/config.host.toml` **only** when its command starts:
 
 ```toml
 [wrappers.claude.env]
@@ -69,7 +67,7 @@ CLAUDE_CODE_OAUTH_TOKEN = "{{ exec(command='gopass show -o anthropic.com/oauth-t
 GITHUB_TOKEN = "{{ exec(command='gopass show -o github.com/token') }}"
 ```
 
-To make tokens easier to use, `config.host.toml` lists each wrapper token below, filled in when its sandbox token has a `command`, empty otherwise.
+Your `config.host.toml` already lists each sandbox token in its wrapper, filled in when the token has a `command`.
 
 | Wrapper           | Keys                                                                                           |
 | ----------------- | ---------------------------------------------------------------------------------------------- |

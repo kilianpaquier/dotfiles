@@ -4,10 +4,8 @@ title: Sandboxes
 weight: 30
 ---
 
-An unsandboxed agent or install script runs with your full access, able to read the tokens in your environment and files,
-damage your projects or home and send anything to any host.
-
-That's why this repository sets up [shared and isolated](/deep-dive/agents#sandboxing) sandboxes, so that you match the isolation to how far you trust the task.
+This repository sets up [shared and isolated](/deep-dive/agents#sandboxing) sandboxes to match the isolation to how far you trust the task,
+as an unsandboxed agent or install script runs with your full access to tokens, files and hosts.
 
 > [!note]
 > Each run starts from your current agent settings and harness, with no apply needed after installing a new skill, agent or hook.
@@ -67,7 +65,7 @@ whereas **srt** and **microsandbox** read it from their wrappers in the [secrets
 
 ### Presets
 
-Presets are predefined credentials or host groups, which make each authentication method or language of your development environment easier to set up.
+Each preset adds the token and hosts of a sign-in method, or the registries and docs of a language.
 
 | Preset                 | Token                                                             | Hosts                                                        |
 | ---------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------ |
@@ -121,7 +119,7 @@ The command runs in a [microVM](/deep-dive/agents#kernel-isolated-level) with it
 
 ### Docker Sandboxes
 
-The first apply asks you to sign **sbx** in to **Docker**, and every apply after a [token](#secure-accesses) change replaces the tokens whose settings changed.
+The first apply asks you to sign **sbx** in to **Docker**, and later applies only replace the [tokens](#secure-accesses) you changed.
 Start your agent from a project, or `shell` for any other command:
 
 ```sh
@@ -136,7 +134,7 @@ sbx create --name my-project claude
 sbx run --name my-project
 ```
 
-To pull or push private **Docker** images, store the registry login once, before creating the sandbox, which then logs in without seeing the password:
+To pull or push private **Docker** images, store the registry login before creating the sandbox, which then logs in without seeing the password:
 
 ```sh
 sbx secret set --registry registry.example.com --all-sandboxes
@@ -144,16 +142,15 @@ sbx secret set --registry registry.example.com --all-sandboxes
 
 ### Microsandbox
 
-Start your agent from a project with the configuration that `chezmoi apply` writes for it, which runs the agent by default,
-or any other command you want to isolate with `shell.yaml`:
+Start your agent from a project with its configuration, or any other command with `shell.yaml`:
 
 ```sh
 msb run --conf ~/.config/sandboxes/microsandbox/claude.yaml # or copilot, opencode, pi
 msb run --conf ~/.config/sandboxes/microsandbox/shell.yaml -- npm install
 ```
 
-Each `msb run` starts a new sandbox, which carries over only the tools you installed before.
-To reuse one, boot it with `msb create --name`, named `<agent>-<directory>` as **sbx** does, then use `msb exec` until it stops after 10 idle minutes:
+Each `msb run` starts a new sandbox that carries over only the tools you installed before.
+To reuse one, boot it with `msb create --name`, then use `msb exec` until it stops after 10 idle minutes:
 
 ```sh
 msb create --conf ~/.config/sandboxes/microsandbox/claude.yaml --name claude-my-project

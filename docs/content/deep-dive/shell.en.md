@@ -24,7 +24,7 @@ The **Bash** files are linked whichever shell you choose:
 ### Zsh
 
 **Zsh** comes with [**zsh4humans**](https://github.com/romkatv/zsh4humans) for autosuggestions, syntax highlighting and **fzf** completion,
-and reuses the **Bash** `.profile` and `.bash_aliases` to keep one environment and set of aliases for both shells:
+and reuses the **Bash** `.profile` and `.bash_aliases`:
 
 ```tree
 ~/

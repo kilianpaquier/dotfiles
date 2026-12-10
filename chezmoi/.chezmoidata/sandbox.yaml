@@ -259,16 +259,20 @@ sandbox:
         - cli.netlify.com
         - code.visualstudio.com
         - developer.atlassian.com
+        - docs.fedoraproject.org
         - docs.netbird.io
         - docs.nextcloud.com
+        - docs.redhat.com
         - help.libreoffice.org
         - imfing.github.io
+        - man.archlinux.org
         - nix-community.github.io
         - oauth2-proxy.github.io
         - obsidian.md
         - open-api.netlify.com
         - sass-lang.com
         - search.nixos.org
+        - src.fedoraproject.org
         - support.atlassian.com
         - support.discord.com
         - support.mozilla.org
@@ -554,15 +558,11 @@ sandbox:
       - www.sqlite.org
 
       # Operating systems and manuals
-      - docs.fedoraproject.org
       - docs.kernel.org
-      - docs.redhat.com
-      - man.archlinux.org
       - man.openbsd.org
       - man7.org
       - packages.debian.org
       - pkgs.alpinelinux.org
-      - src.fedoraproject.org
       - www.gnu.org
 
       # Specifications and schemas

@@ -5,7 +5,6 @@ set -e
 
 {{- $ca_dirs := list "/usr/local/share/ca-certificates" "/etc/pki/ca-trust/source/anchors" "/etc/ca-certificates/trust-source/anchors" }}
 
-# date: {{ now | date "2006-01-02" }}
 # sandbox image: {{ includeTemplate "private_dot_config/private_sandboxes/Dockerfile.tmpl" . | sha256sum }}
 # ca certificates:{{ range $ca_dirs }}{{ range glob (print . "/**") }}{{ if not (stat .).isDir }} {{ include . | sha256sum }}{{ end }}{{ end }}{{ end }}
 

@@ -1,10 +1,6 @@
 {
     "askUser": true,
     "bashEnv": true,
-    "buildInAgents": {
-        "rubberDuck": false,
-        "rubberDuckAutoInvoke": false
-    },
     "deniedUrls": [],
     "extraKnownMarketplaces": {
         "docker": {

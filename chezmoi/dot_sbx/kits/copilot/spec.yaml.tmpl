@@ -16,7 +16,7 @@ build: |
   FROM localhost/dotfiles-sandbox:local
   COPY --chown=1000:1000 files/ /home/agent/
   RUN mise reshim
-  ENTRYPOINT ["mise", "exec", "--", "copilot"]
+  ENTRYPOINT ["mise", "exec", "--", "copilot", "--allow-all"]
   CMD []
 capabilities:
   - type: com.docker.sandbox/sbx@1

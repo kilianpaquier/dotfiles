@@ -5,10 +5,14 @@ set -e
 # date: {{ now | date "2006-01-02T15" }}
 # apm config: {{ include "dot_apm/apm.yml.tmpl" | sha256sum }}
 {{- if has "claude" .ai.runtimes }}
-# claude settings: {{ include (joinPath .chezmoi.homeDir ".claude/settings.json") | sha256sum }}
+{{- $path := joinPath .chezmoi.homeDir ".claude/settings.json" }}
+{{- $settings := dict }}{{- if stat $path }}{{ $settings = include $path | fromJson }}{{- end }}
+# claude plugins: {{ dict "enabledPlugins" (index $settings "enabledPlugins") "extraKnownMarketplaces" (index $settings "extraKnownMarketplaces") | toJson | sha256sum }}
 {{- end }}
 {{- if has "copilot" .ai.runtimes }}
-# copilot settings: {{ include (joinPath .chezmoi.homeDir ".copilot/settings.json") | sha256sum }}
+{{- $path := joinPath .chezmoi.homeDir ".copilot/settings.json" }}
+{{- $settings := dict }}{{- if stat $path }}{{ $settings = include $path | fromJson }}{{- end }}
+# copilot plugins: {{ dict "enabledPlugins" (index $settings "enabledPlugins") "extraKnownMarketplaces" (index $settings "extraKnownMarketplaces") | toJson | sha256sum }}
 {{- end }}
 
 # shellcheck disable=SC1091

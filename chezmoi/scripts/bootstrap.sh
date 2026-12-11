@@ -32,12 +32,13 @@ if [ ! -f "$single" ] && [ ! -f "$multi" ]; then
     fi
   fi
 
+  info "installing nix $nix_version"
   if command -v curl >/dev/null 2>&1; then
     curl -fsSL "$nix_installer" | sh -s -- --no-channel-add --no-daemon --no-modify-profile
   elif command -v wget >/dev/null 2>&1; then
     wget -qO- "$nix_installer" | sh -s -- --no-channel-add --no-daemon --no-modify-profile
   else
-    error "Neither curl nor wget is installed, one is needed to install nix"
+    error "neither curl nor wget is installed, one is needed to install nix"
   fi
 fi
 
@@ -46,6 +47,7 @@ if [ -f "$single" ]; then . "$single"; else . "$multi"; fi
 
 # the installer's channel step reads its certificates from ~/.nix-profile, which the XDG setting never creates
 if [ -f "$single" ] && [ ! -e "$HOME/.local/state/nix/defexpr/channels/nixpkgs" ]; then
+  debug "adding the nixpkgs channel"
   nix-channel --add https://nixos.org/channels/nixpkgs-unstable nixpkgs
   nix-channel --update
 fi
@@ -53,23 +55,26 @@ fi
 # tools the modify_ scripts need, a GC-rooted build independent from home.nix and its apply order
 env="$HOME/.local/state/chezmoi/env"
 if [ ! -x "$env/bin/python3" ]; then
+  debug "building python and jq for the modify scripts"
   mkdir -p "$(dirname "$env")"
   nix-build -E 'with import <nixpkgs> {}; buildEnv { name = "chezmoi-env"; paths = [ jq (python3.withPackages (ps: [ ps.tomlkit ])) ]; }' -o "$env"
 fi
 
 # same delay as minimum_release_age in 10-settings.toml, and an installed mise is left to mise self-update
 if [ ! -x "$HOME/.local/bin/mise" ]; then
+  info "installing mise"
   if command -v curl >/dev/null 2>&1; then
     curl -fsSL "https://mise.run" | MISE_INSTALL_PATH="$HOME/.local/bin/mise" MISE_MINIMUM_RELEASE_AGE=4d sh
   elif command -v wget >/dev/null 2>&1; then
     wget -qO- "https://mise.run" | MISE_INSTALL_PATH="$HOME/.local/bin/mise" MISE_MINIMUM_RELEASE_AGE=4d sh
   else
-    error "Neither curl nor wget is installed, one is needed to install mise"
+    error "neither curl nor wget is installed, one is needed to install mise"
   fi
 fi
 
 # home-manager init keeps an existing home.nix, otherwise its default one is overwritten in the file phase
 if ! command -v home-manager >/dev/null 2>&1; then
+  info "installing home-manager"
   nix-channel --add https://github.com/nix-community/home-manager/archive/master.tar.gz home-manager
   nix-channel --update
   nix-shell '<home-manager>' -A install

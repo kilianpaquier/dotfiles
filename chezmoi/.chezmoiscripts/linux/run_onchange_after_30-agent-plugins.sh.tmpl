@@ -16,23 +16,30 @@ set -e
 {{- end }}
 
 # shellcheck disable=SC1091
+. "{{ .chezmoi.sourceDir }}/scripts/log.sh"
+
+# shellcheck disable=SC1091
 [ ! -f "$HOME/.profile" ] || . "$HOME/.profile"
 
 {{- if has "claude" .ai.runtimes }}
 
+debug "syncing the claude plugins"
 disabled="{{ range $id, $on := includeTemplate "plugins.json.tmpl" (merge (dict "lsps" true) .) | fromJson }}{{ if not $on }} {{ $id }}{{ end }}{{ end }}"
 {{ include ".chezmoitemplates/linux/claude-plugins.sh" | trim }}
 {{- end }}
 
 {{- if has "copilot" .ai.runtimes }}
 
+debug "syncing the copilot plugins"
 disabled="{{ range $id, $on := includeTemplate "plugins.json.tmpl" (merge (dict "lsps" false) .) | fromJson }}{{ if not $on }} {{ $id }}{{ end }}{{ end }}"
 {{ include ".chezmoitemplates/linux/copilot-plugins.sh" | trim }}
 {{- end }}
 
 # install is idempotent, and rewrites each hook script to the installed herdr version
+debug "installing the herdr integrations"
 {{- range .ai.runtimes }}
 herdr integration install {{ . }}
 {{- end }}
 
+debug "updating the apm packages"
 apm update -g -y

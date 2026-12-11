@@ -1,8 +1,12 @@
 # date: {{ now | date "2006-01-02" }}
 
+# set CHEZMOI_DEBUG=1 when running chezmoi to turn on Write-Verbose
+if ($env:CHEZMOI_DEBUG -eq '1') { $VerbosePreference = 'Continue' }
+
 $bin = Join-Path $HOME '.local\bin'
 $path = [Environment]::GetEnvironmentVariable('Path', 'User')
 if (($path -split ';') -notcontains $bin) {
+  Write-Verbose "adding $bin to the user Path"
   [Environment]::SetEnvironmentVariable('Path', "$path;$bin".TrimStart(';'), 'User')
 }
 
@@ -12,7 +16,9 @@ if (($path -split ';') -notcontains $bin) {
 
 # wsl.exe installs the Store package (updated by the Store), winget's Microsoft.WSL conflicts with it
 if (-not (Get-AppxPackage MicrosoftCorporationII.WindowsSubsystemForLinux)) {
+  Write-Host "installing WSL"
   wsl --install --no-distribution
 }
+Write-Verbose "updating WSL"
 wsl --update
 {{- end }}

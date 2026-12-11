@@ -64,13 +64,16 @@ $arguments = @{
 }
 
 foreach ($id in $wanted | Where-Object { $_ -notin $installed }) {
+  Write-Host "installing $id"
   $extra = $arguments[$id]
   if (-not $extra) { $extra = @('-i') }
   winget install -e --id $id @extra
 }
 
 foreach ($id in $managed | Where-Object { $_ -notin $wanted -and $_ -in $installed }) {
+  Write-Host "uninstalling $id"
   winget uninstall -e -i --id $id
 }
 
+Write-Verbose "upgrading the winget packages"
 winget upgrade --all

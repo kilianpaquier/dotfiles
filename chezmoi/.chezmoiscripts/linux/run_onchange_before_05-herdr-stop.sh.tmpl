@@ -5,8 +5,12 @@ set -e
 # herdr selected: {{ gt (len .ai.runtimes) 0 }}
 
 # shellcheck disable=SC1091
+. "{{ .chezmoi.sourceDir }}/scripts/log.sh"
+
+# shellcheck disable=SC1091
 [ ! -f "$HOME/.profile" ] || . "$HOME/.profile"
 
 if command -v herdr >/dev/null 2>&1 && [ -S "$HOME/.config/herdr/herdr.sock" ]; then
+  debug "stopping the herdr server"
   herdr server stop
 fi

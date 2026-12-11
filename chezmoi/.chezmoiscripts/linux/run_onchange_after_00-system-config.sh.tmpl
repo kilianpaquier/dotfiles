@@ -10,10 +10,10 @@ set -e
 # sourced scripts: {{ list (include "scripts/log.sh") (include "scripts/pkg.sh") (include "scripts/sudo.sh") | join "" | sha256sum }}
 
 # shellcheck disable=SC1091
-[ ! -f "$HOME/.profile" ] || . "$HOME/.profile"
+. "{{ .chezmoi.sourceDir }}/scripts/log.sh"
 
 # shellcheck disable=SC1091
-. "{{ .chezmoi.sourceDir }}/scripts/log.sh"
+[ ! -f "$HOME/.profile" ] || . "$HOME/.profile"
 
 # shellcheck disable=SC1091
 . "{{ .chezmoi.sourceDir }}/scripts/pkg.sh"
@@ -50,6 +50,7 @@ pcscd() {
     return 0
   fi
 
+  info "enabling pcscd.socket for yubioath-flutter"
   if ! sudo_run systemctl enable --now pcscd.socket; then
     warn "pcscd.socket isn't enabled, yubioath-flutter can't reach the YubiKey, run as root: systemctl enable --now pcscd.socket"
   fi

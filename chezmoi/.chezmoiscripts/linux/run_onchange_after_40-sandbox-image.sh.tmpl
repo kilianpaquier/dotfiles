@@ -6,9 +6,10 @@ set -e
 # sandbox image: {{ includeTemplate "private_dot_config/private_sandboxes/Dockerfile.tmpl" . | sha256sum }}
 
 # shellcheck disable=SC1091
-[ ! -f "$HOME/.profile" ] || . "$HOME/.profile"
-# shellcheck disable=SC1091
 . "{{ .chezmoi.sourceDir }}/scripts/log.sh"
+
+# shellcheck disable=SC1091
+[ ! -f "$HOME/.profile" ] || . "$HOME/.profile"
 
 engine={{ .container.engine | default "docker" }}
 dockerfile="$HOME/.config/sandboxes/Dockerfile"
@@ -18,6 +19,7 @@ if ! command -v "$engine" >/dev/null 2>&1; then
   error "$engine isn't installed, select it in container.runtimes" || exit 127
 fi
 
+info "building the sandbox image with $engine"
 [ "$engine" = docker ] || set -- --ignorefile "$dockerfile.dockerignore"
 "$engine" build "$@" --file "$dockerfile" --tag localhost/dotfiles-sandbox:local "$HOME"
 
@@ -27,7 +29,7 @@ fi
 msb image prune --yes
 
 # save the docker image in msb local store
-info "loading the sandbox image in msb"
+debug "loading the sandbox image in msb"
 "$engine" save localhost/dotfiles-sandbox:local | msb load
 {{- end }}
 
@@ -40,12 +42,12 @@ fi
 
 # sbx builds its kits with docker, which needs the image the main engine built
 if [ "$engine" != docker ]; then
-  info "loading the sandbox image in docker"
+  debug "loading the sandbox image in docker"
   "$engine" save localhost/dotfiles-sandbox:local | docker load
 fi
 
 # save the docker image in sbx local store
-info "loading the sandbox image in sbx"
+debug "loading the sandbox image in sbx"
 "$engine" save localhost/dotfiles-sandbox:local | sbx template load /dev/stdin
 
 # each kit's cache key covers its directory, so the image ID makes sbx rebuild the kits on the new image

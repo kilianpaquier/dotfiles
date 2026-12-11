@@ -6,6 +6,7 @@ set_hostname() {
     return 0
   fi
 
+  info "renaming the host from $old to {{ .machine.name }}"
   if ! ignored /etc/hosts; then
     # hostnamectl leaves /etc/hosts alone, replace the whitespace-bounded old name
     hosts=$(sed -E "s#(^|[[:space:]])$old([[:space:]]|$)#\1{{ .machine.name }}\2#g" /etc/hosts)
@@ -22,6 +23,7 @@ set_timezone() {
     return 0
   fi
 
+  info "setting the timezone to {{ .machine.timezone }}"
   if ! sudo_run timedatectl set-timezone "{{ .machine.timezone }}"; then
     warn "timezone isn't {{ .machine.timezone }}, run as root: timedatectl set-timezone {{ .machine.timezone }}"
     return 0
@@ -30,6 +32,7 @@ set_timezone() {
   # long-running daemons cache the timezone, the cron unit is crond on Fedora and Arch
   for service in cron crond rsyslog; do
     systemctl is-active --quiet "$service" || continue
+    debug "restarting $service to load the new timezone"
     if ! sudo_run systemctl restart "$service"; then
       warn "$service keeps the old timezone, run as root: systemctl restart $service"
     fi

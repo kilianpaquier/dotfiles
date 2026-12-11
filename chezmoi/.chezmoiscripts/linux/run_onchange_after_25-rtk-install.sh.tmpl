@@ -8,9 +8,13 @@ set -e
   (includeTemplate "private_dot_config/rtk/pipeline.toml.tmpl" .) | join "" | sha256sum }}
 
 # shellcheck disable=SC1091
+. "{{ .chezmoi.sourceDir }}/scripts/log.sh"
+
+# shellcheck disable=SC1091
 [ ! -f "$HOME/.profile" ] || . "$HOME/.profile"
 
 # init is idempotent, and rewrites the hooks and the awareness text from the config above
+debug "installing the rtk hooks for {{ join ", " .ai.runtimes }}"
 {{- if has "claude" .ai.runtimes }}
 rtk init -g --auto-patch
 {{- end }}

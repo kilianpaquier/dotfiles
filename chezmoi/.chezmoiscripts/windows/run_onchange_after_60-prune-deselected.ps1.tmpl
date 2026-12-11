@@ -7,6 +7,7 @@ $paths = @(
 {{- end }}
 )
 foreach ($path in $paths | Where-Object { Test-Path -LiteralPath $_ }) {
+  Write-Host "removing $path"
   try { Remove-Item -LiteralPath $path -Recurse -Force -ErrorAction Stop }
   catch { Write-Warning "failed to remove ${path}: $_" }
 }

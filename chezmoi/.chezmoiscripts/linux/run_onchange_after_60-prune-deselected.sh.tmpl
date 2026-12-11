@@ -8,20 +8,29 @@ set -e
 # chezmoi never removes an ignored target, drop the ones it managed before the option was deselected
 
 {{- range includeTemplate "deselected.tmpl" . | splitList "\n" | compact }}
-rm -rf "$HOME/{{ . }}"
+if [ -e "$HOME/{{ . }}" ] || [ -L "$HOME/{{ . }}" ]; then
+  info "removing ~/{{ . }}"
+  rm -rf "$HOME/{{ . }}"
+fi
 {{- end }}
 
 {{- if not (has "go" .tools.mise) }}
 
 # GOPATH module cache directories are read-only
-[ ! -d "$HOME/.cache/go" ] || chmod -R u+w "$HOME/.cache/go"
-rm -rf "$HOME/.cache/go"
+if [ -d "$HOME/.cache/go" ]; then
+  info "removing ~/.cache/go"
+  chmod -R u+w "$HOME/.cache/go"
+  rm -rf "$HOME/.cache/go"
+fi
 {{- end }}
 
 {{- range $runtime, $storage := dict "docker" ".local/share/docker" "podman" ".local/share/containers" }}
 {{- if not (has $runtime $.container.runtimes) }}
 
 # rootless storage holds files owned by subordinate uids, removable only inside a user namespace
-[ ! -d "$HOME/{{ $storage }}" ] || unshare --map-auto --map-root-user rm -rf "$HOME/{{ $storage }}" || warn "failed to remove $HOME/{{ $storage }}, unshare needs util-linux 2.38 or later and subuid ranges"
+if [ -d "$HOME/{{ $storage }}" ]; then
+  info "removing ~/{{ $storage }}"
+  unshare --map-auto --map-root-user rm -rf "$HOME/{{ $storage }}" || warn "failed to remove $HOME/{{ $storage }}, unshare needs util-linux 2.38 or later and subuid ranges"
+fi
 {{- end }}
 {{- end }}

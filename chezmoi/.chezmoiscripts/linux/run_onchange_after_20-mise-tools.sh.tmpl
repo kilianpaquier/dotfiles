@@ -8,8 +8,12 @@ set -e
   (include (joinPath .chezmoi.homeDir ".config/mise/config.host.toml")) | join "" | sha256sum }}
 
 # shellcheck disable=SC1091
+. "{{ .chezmoi.sourceDir }}/scripts/log.sh"
+
+# shellcheck disable=SC1091
 [ ! -f "$HOME/.profile" ] || . "$HOME/.profile"
 
 # tools install on first use and upgrade daily on use, so only the bootstrap shims of a hand-edited config need rebuilding.
+debug "rebuilding the mise shims and pruning unused tool versions"
 mise reshim -yf
 mise prune -yq

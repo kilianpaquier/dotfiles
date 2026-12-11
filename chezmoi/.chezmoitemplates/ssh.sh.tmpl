@@ -3,12 +3,17 @@
 
 {{- if stat $key }}
 {{ if eq .chezmoi.os "windows" -}}
-Write-Host "Changing the comment of {{ $key }} to {{ $comment }}, type the passphrase of this key if asked."
+Write-Host "changing the comment of {{ $key }} to {{ $comment }}, type the passphrase of this key if asked"
 {{- else -}}
-info "Changing the comment of {{ $key }} to {{ $comment }}, type the passphrase of this key if asked."
+info "changing the comment of {{ $key }} to {{ $comment }}, type the passphrase of this key if asked"
 {{- end }}
 ssh-keygen -c -C "{{ $comment }}" -f "{{ $key }}"
 {{- else }}
+{{ if eq .chezmoi.os "windows" -}}
+Write-Host "creating {{ $key }}, type a passphrase to protect it"
+{{- else -}}
+info "creating {{ $key }}, type a passphrase to protect it"
+{{- end }}
 ssh-keygen -t ed25519 -C "{{ $comment }}" -f "{{ $key }}"
 {{- end }}
 cat "{{ $key }}.pub"

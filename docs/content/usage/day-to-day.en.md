@@ -25,6 +25,25 @@ The `chezmoi apply` command makes these changes, asking before it overwrites a f
 chezmoi apply
 ```
 
+To also see the debug lines of each script, set `CHEZMOI_DEBUG` to `1` for that apply.
+
+{{< tabs >}}
+{{< tab name="Linux" >}}
+
+```sh
+CHEZMOI_DEBUG=1 chezmoi apply
+```
+
+{{< /tab >}}
+{{< tab name="Windows" >}}
+
+```ps1
+$env:CHEZMOI_DEBUG = 1; chezmoi apply; $env:CHEZMOI_DEBUG = $null
+```
+
+{{< /tab >}}
+{{< /tabs >}}
+
 ## Change an option
 
 To change one of the [options](/getting-started/options) you already picked, run `chezmoi init --prompt`, then `chezmoi apply`.

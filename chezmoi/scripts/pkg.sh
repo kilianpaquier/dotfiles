@@ -16,11 +16,14 @@ pkg_install() {
   fi
 
   if command -v apt-get >/dev/null 2>&1; then
+    info "installing $1 with apt"
     sudo_run apt-get update || return 1
     sudo_run apt-get install -y "$1"
   elif command -v dnf >/dev/null 2>&1; then
+    info "installing $2 with dnf"
     sudo_run dnf install -y "$2"
   elif command -v pacman >/dev/null 2>&1; then
+    info "installing $3 with pacman"
     sudo_run pacman -S --needed --noconfirm "$3"
   else
     return 1

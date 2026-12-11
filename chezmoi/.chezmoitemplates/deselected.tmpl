@@ -104,6 +104,7 @@ AppData
 
 {{- if and (ne $data.machine.kind "desktop") (not (has "claude" $data.ai.runtimes)) }}
 .claude
+.claude.json
 {{- end }}
 
 {{- if and (ne $data.machine.kind "desktop") (not (has "copilot" $data.ai.runtimes)) }}

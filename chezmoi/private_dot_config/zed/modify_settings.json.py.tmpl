@@ -16,7 +16,9 @@
 {{- end }}
 
 {{- $set = dict "agent_servers" $servers "disable_ai" (eq (len .ai.runtimes) 0) }}
-{{- $set = merge $set (pick (include "private_dot_config/zed/global_settings.partial.jsonc" | fromJsonc) "file_types" "git" "languages" "lsp" "session") }}
+{{- $set = merge $set (pick
+    (include "private_dot_config/zed/global_settings.partial.jsonc" | fromJsonc)
+    "file_types" "git" "languages" "lsp" "session" "suggest_extensions") }}
 
 {{- includeTemplate "scripts/json-merge.py" (dict
   "indent" 4

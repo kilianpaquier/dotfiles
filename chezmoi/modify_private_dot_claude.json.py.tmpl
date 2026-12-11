@@ -1,0 +1,6 @@
+{{- includeTemplate "scripts/json-merge.py" (dict
+  "indent" 2
+  "override" list
+  "set" (dict "lspRecommendationDisabled" true)
+  "sort" list
+  "unset" list) }}

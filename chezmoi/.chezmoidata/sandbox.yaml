@@ -41,11 +41,14 @@ sandbox:
       - ~/.config/opencode/agents
       - ~/.config/opencode/cli.json
       - ~/.config/opencode/commands
+      - ~/.config/opencode/herdr-opencode
+      - ~/.config/opencode/herdr-tui-session.js
       - ~/.config/opencode/opencode.json
       - ~/.config/opencode/plugins
       - ~/.config/opencode/skills
     pi:
       - ~/.agents/skills
+      - ~/.pi/agent/AGENTS.md
       - ~/.pi/agent/extensions
       - ~/.pi/agent/git
       - ~/.pi/agent/keybindings.json
@@ -88,21 +91,24 @@ sandbox:
 
     # Claude harness
     - ~/.claude/debug
+    - ~/.claude/file-history
     - ~/.claude/history.jsonl
+    - ~/.claude/paste-cache
     - ~/.claude/plans
     - ~/.claude/projects
     - ~/.claude/session-env
     - ~/.claude/sessions
 
     # Copilot harness
-    - ~/.copilot/command-history-state
+    - ~/.copilot/command-history-state.json
     - ~/.copilot/ide
     - ~/.copilot/logs
+    - ~/.copilot/open-sessions-state.json
     - ~/.copilot/session-state
     - ~/.copilot/session-store.db
     - ~/.copilot/session-store.db-shm
     - ~/.copilot/session-store.db-wal
-    - ~/.copilot/sidebar-session-state
+    - ~/.copilot/sidebar-sessions-state
 
     # MemPalace
     - ~/.mempalace/hook_state
@@ -120,6 +126,7 @@ sandbox:
     # Pi harness
     - ~/.pi/agent/bin
     - ~/.pi/agent/mcp.log
+    - ~/.pi/agent/models-store.json
     - ~/.pi/agent/sessions
     - ~/.pi/agent/tmp
 

@@ -1,4 +1,5 @@
 {{- $plugins := dict
+  "bash-language-server@claude-code-lsps" false
   "cave-talk@one-for-all" (has "cave-talk" .ai.plugins)
   "caveman@one-for-all" false
   "code-simplifier@one-for-all" true
@@ -10,20 +11,15 @@
   "exam-drill@one-for-all" true
   "feature-dev@one-for-all" (has "feature-dev" .ai.plugins)
   "go@go-skills" (has "go" .tools.mise)
+  "gopls@claude-code-lsps" false
   "humanizer@humanizer" (has "humanizer" .ai.plugins)
+  "jdtls@claude-code-lsps" false
+  "kotlin-lsp@claude-code-lsps" false
   "mempalace@mempalace" (has "mempalace" .tools.mise)
   "ponytail@ponytail" (has "ponytail" .ai.plugins)
   "protected-paths@one-for-all" false
-  "schema-converter@one-for-all" true }}
-
-{{- if .lsps }}
-  {{- $plugins = merge $plugins (dict
-    "bash-language-server@claude-code-lsps" (has "shell" .tools.mise)
-    "gopls@claude-code-lsps" (has "go" .tools.mise)
-    "jdtls@claude-code-lsps" (has "java" .tools.mise)
-    "kotlin-lsp@claude-code-lsps" (has "kotlin" .tools.mise)
-    "terraform-ls@claude-code-lsps" (has "terraform" .tools.mise)
-    "tofu-ls@claude-code-lsps" (has "opentofu" .tools.mise)) }}
-{{- end }}
+  "schema-converter@one-for-all" true
+  "terraform-ls@claude-code-lsps" false
+  "tofu-ls@claude-code-lsps" false }}
 
 {{- $plugins | toJson }}

@@ -10,9 +10,9 @@
 {{- $_ := set $set.permissions "allow" (concat $set.permissions.allow $fetch (list (printf "Read(%s)" $tmp) (printf "Edit(%s)" $tmp))) }}
 
 {{- $enabled_plugins := dict }}
-{{- $unset := list (list "permissions" "defaultMode") (list "permissions" "disableBypassPermissionsMode") (list "sandbox") }}
+{{- $unset := list (list "extraKnownMarketplaces" "claude-code-lsps") (list "permissions" "defaultMode") (list "permissions" "disableBypassPermissionsMode") (list "sandbox") }}
 
-{{- range $id, $on := includeTemplate "plugins.json.tmpl" (merge (dict "lsps" true) .) | fromJson }}
+{{- range $id, $on := includeTemplate "plugins.json.tmpl" . | fromJson }}
 {{- if $on }}{{- $_ := set $enabled_plugins $id true }}{{- else }}{{- $unset = append $unset (list "enabledPlugins" $id) }}{{- end }}
 {{- end }}
 {{- $_ := set $set "enabledPlugins" $enabled_plugins }}

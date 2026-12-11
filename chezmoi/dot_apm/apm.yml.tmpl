@@ -8,16 +8,91 @@ description: APM project for {{ .user.username }}
 
 dependencies:
   apm:
+{{- if has "k8s" .tools.mise }}
+    - akin-ozer/cc-devops-skills/devops-skills-plugin/skills/k8s-debug
+{{- end }}
     - mattpocock/skills/skills/engineering/diagnosing-bugs
     - mattpocock/skills/skills/productivity/grill-me
     - mattpocock/skills/skills/productivity/grilling
     - mattpocock/skills/skills/productivity/writing-for-agents
     - vercel-labs/skills/skills/find-skills
+{{- if or (has "go" .tools.mise) (has "java" .tools.mise) (has "kotlin" .tools.mise) (has "opentofu" .tools.mise) (has "shell" .tools.mise) (has "terraform" .tools.mise) }}
+  lsp:
+{{- end }}
+{{- if has "shell" .tools.mise }}
+    - name: bash-language-server
+      command: bash-language-server
+      args:
+        - start
+      extensionToLanguage:
+        ".bash": shellscript
+        ".sh": shellscript
+      maxRestarts: 3
+{{- end }}
+{{- if has "go" .tools.mise }}
+    - name: gopls
+      command: gopls
+      extensionToLanguage:
+        ".go": go
+      maxRestarts: 3
+{{- end }}
+{{- if has "java" .tools.mise }}
+    - name: jdtls
+      command: jdtls
+      extensionToLanguage:
+        ".java": java
+      initializationOptions:
+        settings:
+          java:
+            maven:
+              downloadJavadoc: true
+              downloadSources: true
+      maxRestarts: 100
+      shutdownTimeout: 15000
+      startupTimeout: 300000
+{{- end }}
+{{- if has "kotlin" .tools.mise }}
+    - name: kotlin-lsp
+      command: kotlin-lsp
+      args:
+        - --stdio
+      extensionToLanguage:
+        ".kt": kotlin
+        ".kts": kotlin
+      maxRestarts: 3
+      startupTimeout: 60000
+{{- end }}
+{{- if has "terraform" .tools.mise }}
+    - name: terraform-ls
+      command: terraform-ls
+      args:
+        - serve
+      extensionToLanguage:
+        ".policy.hcl": terraform-policy
+        ".policytest.hcl": terraform-policytest
+        ".tf": terraform
+        ".tfcomponent.hcl": terraform-stack
+        ".tfdeploy.hcl": terraform-deploy
+        ".tfquery.hcl": terraform-search
+        ".tfvars": terraform-vars
+      maxRestarts: 3
+{{- end }}
+{{- if has "opentofu" .tools.mise }}
+    - name: tofu-ls
+      command: tofu-ls
+      args:
+        - serve
+      extensionToLanguage:
+        ".tf": opentofu
+        ".tfvars": opentofu-vars
+        ".tofu": opentofu
+      maxRestarts: 3
+{{- end }}
   mcp: []
 
 includes: auto
 targets:
-{{- /* APM has no pi target before 0.39, and pi reads the agent-skills target's ~/.agents/skills. */}}
+  - agent-skills
 {{- range .ai.runtimes }}
-  - {{ eq . "pi" | ternary "agent-skills" . }}
+  - {{ . }}
 {{- end }}

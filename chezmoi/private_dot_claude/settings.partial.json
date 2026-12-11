@@ -19,12 +19,6 @@
         "CLAUDE_CODE_SHELL": "/usr/bin/bash"
     },
     "extraKnownMarketplaces": {
-        "claude-code-lsps": {
-            "source": {
-                "repo": "piebald-ai/claude-code-lsps",
-                "source": "github"
-            }
-        },
         "claude-plugins-official": {
             "source": {
                 "repo": "anthropics/claude-plugins-official",

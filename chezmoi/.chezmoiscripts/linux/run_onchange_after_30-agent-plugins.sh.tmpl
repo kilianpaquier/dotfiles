@@ -24,14 +24,14 @@ set -e
 {{- if has "claude" .ai.runtimes }}
 
 debug "syncing the claude plugins"
-disabled="{{ range $id, $on := includeTemplate "plugins.json.tmpl" (merge (dict "lsps" true) .) | fromJson }}{{ if not $on }} {{ $id }}{{ end }}{{ end }}"
+disabled="{{ range $id, $on := includeTemplate "plugins.json.tmpl" . | fromJson }}{{ if not $on }} {{ $id }}{{ end }}{{ end }}"
 {{ include ".chezmoitemplates/linux/claude-plugins.sh" | trim }}
 {{- end }}
 
 {{- if has "copilot" .ai.runtimes }}
 
 debug "syncing the copilot plugins"
-disabled="{{ range $id, $on := includeTemplate "plugins.json.tmpl" (merge (dict "lsps" false) .) | fromJson }}{{ if not $on }} {{ $id }}{{ end }}{{ end }}"
+disabled="{{ range $id, $on := includeTemplate "plugins.json.tmpl" . | fromJson }}{{ if not $on }} {{ $id }}{{ end }}{{ end }}"
 {{ include ".chezmoitemplates/linux/copilot-plugins.sh" | trim }}
 {{- end }}
 

@@ -46,7 +46,7 @@
         },
         "humanizer": {
             "source": {
-                "ref": "v3.1.0",
+                "ref": "v4.0.0",
                 "repo": "blader/humanizer",
                 "source": "github"
             }

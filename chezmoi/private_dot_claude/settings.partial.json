@@ -64,6 +64,12 @@
                 "repo": "DietrichGebert/ponytail",
                 "source": "github"
             }
+        },
+        "reins": {
+            "source": {
+                "repo": "kilianpaquier/reins",
+                "source": "github"
+            }
         }
     },
     "fileCheckpointingEnabled": true,

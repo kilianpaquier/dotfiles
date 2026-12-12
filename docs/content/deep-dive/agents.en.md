@@ -13,11 +13,11 @@ though starting it through a sandbox also shields your files and the network fro
 
 | Component              | Kind               | Source                                                                                                            | When                                         |
 | ---------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| `agent-rules`          | Instructions       | [agent-rules](https://github.com/kilianpaquier/agent-rules/tree/HEAD/.apm/instructions)                           | Always                                       |
+| `rules`                | Instructions       | [reins](https://github.com/kilianpaquier/reins/tree/HEAD/plugins/rules/.apm/instructions)                         | Always                                       |
 | `code-simplifier`      | Agents, skills     | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/code-simplifier)                  | Always                                       |
-| `devkit`               | Agents, skills     | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/devkit)                           | Always                                       |
-| `exam-drill`           | Skills             | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/exam-drill)                       | Always                                       |
-| `schema-converter`     | Skills             | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/schema-converter)                 | Always                                       |
+| `devkit`               | Agents, skills     | [reins](https://github.com/kilianpaquier/reins/tree/HEAD/plugins/devkit)                                          | Always                                       |
+| `exam-drill`           | Skills             | [reins](https://github.com/kilianpaquier/reins/tree/HEAD/plugins/exam-drill)                                      | Always                                       |
+| `schema-converter`     | Skills             | [reins](https://github.com/kilianpaquier/reins/tree/HEAD/plugins/schema-converter)                                | Always                                       |
 | `diagnosing-bugs`      | Skills             | [mattpocock/skills](https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/diagnosing-bugs)            | Always                                       |
 | `grill-me`             | Skills             | [mattpocock/skills](https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/grill-me)                  | Always                                       |
 | `grilling`             | Skills             | [mattpocock/skills](https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/grilling)                  | Always                                       |
@@ -47,7 +47,7 @@ though starting it through a sandbox also shields your files and the network fro
 > **OpenCode** and **Pi** support only part of these components, because their plugins must be written in **TypeScript** or **JavaScript**,
 > which most of the sources above don't ship.
 
-To keep your own global instructions instead of `agent-rules`, list `.claude/rules` or `.copilot/instructions` in `~/.config/chezmoi/chezmoiignore`.
+To keep your own global instructions instead of `rules`, list `.claude/rules` or `.copilot/instructions` in `~/.config/chezmoi/chezmoiignore`.
 
 ## Process limits
 

@@ -7,20 +7,20 @@
 {{- if and (has "claude" .ai.runtimes) (not (has ".claude/rules" $ignore)) }}
 .claude/rules:
   type: archive
-  url: https://github.com/kilianpaquier/agent-rules/archive/refs/heads/main.tar.gz
+  url: https://github.com/kilianpaquier/reins/archive/refs/heads/main.tar.gz
   include:
-    - "*/.apm/instructions/**"
-  stripComponents: 3
+    - "*/plugins/rules/.apm/instructions/**"
+  stripComponents: 5
   refreshPeriod: 24h
 {{- end }}
 
 {{- if and (has "copilot" .ai.runtimes) (not (has ".copilot/instructions" $ignore)) }}
 .copilot/instructions:
   type: archive
-  url: https://github.com/kilianpaquier/agent-rules/archive/refs/heads/main.tar.gz
+  url: https://github.com/kilianpaquier/reins/archive/refs/heads/main.tar.gz
   include:
-    - "*/.apm/instructions/**"
-  stripComponents: 3
+    - "*/plugins/rules/.apm/instructions/**"
+  stripComponents: 5
   refreshPeriod: 24h
 {{- end }}
 {{- end }}

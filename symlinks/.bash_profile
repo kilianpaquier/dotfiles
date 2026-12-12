@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# shellcheck disable=SC1091
+[ ! -f "$HOME/.profile" ] || . "$HOME/.profile"
+
+# shellcheck disable=SC1091
+[ ! -f "$HOME/.bashrc" ] || . "$HOME/.bashrc"

@@ -16,6 +16,7 @@ The **Bash** files are linked whichever shell you choose:
 ~/
 ├── .bash_aliases # aliases for both shells
 ├── .bash_logout  # clears the console when a login shell exits
+├── .bash_profile # loads .profile then .bashrc for login Bash
 ├── .bashenv      # loads .profile for non-interactive Bash
 ├── .bashrc       # interactive Bash: history, prompt and completion
 └── .profile      # PATH, umask and the mise environment, for both shells

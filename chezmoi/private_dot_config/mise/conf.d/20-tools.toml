@@ -33,7 +33,7 @@ kubectl = { version = "latest", lazy = true }
 kustomize = { version = "latest", lazy = true }
 maven = { version = "latest", lazy = true }
 mempalace = { version = "latest", lazy = true, lazy_bins = ["mempalace", "mempalace-light-mcp", "mempalace-mcp"] }
-microsandbox = { version = "0.7.15", lazy = true }
+microsandbox = { version = "latest", lazy = true }
 node = { version = "24", lazy = true }
 opencode = { version = "latest", lazy = true, lazy_bins = ["opencode"], depends = ["node"] }
 opentofu = { version = "latest", lazy = true }

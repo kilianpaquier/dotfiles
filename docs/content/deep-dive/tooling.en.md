@@ -29,24 +29,26 @@ as it does on any graphical session whose GPU drivers aren't linked yet.
 Applications come from [**winget**](https://learn.microsoft.com/windows/package-manager/winget/), which adds or removes them after an option change
 and upgrades them on the first apply of each day.
 
-| Application                                                                                   | When                  |
-| --------------------------------------------------------------------------------------------- | --------------------- |
-| **Spotify**                                                                                   | Always                |
-| **Git**, **7-Zip**                                                                            | Always                |
-| **VS Code**                                                                                   | `vscode` in `ide`     |
-| **Zed**                                                                                       | `zed` in `ide`        |
-| **IntelliJ IDEA Ultimate**                                                                    | `intellij` in `ide`   |
-| **Brave**, **Discord**, **NetBird**, **Nextcloud**, **Yubico Authenticator**                  | `home` profile        |
-| **LibreOffice**, **Filen**, **VeraCrypt**                                                     | `home` profile        |
-| **.NET** Desktop Runtime 8 and 10, **YubiKey Manager** CLI, **YubiKey** smart card minidriver | `home` profile        |
-| **CPU-Z**, **OCCT**, **HWiNFO**, **MSI Afterburner**, **RTSS**                                | `gaming` option       |
-| **Steam**, **Ubisoft Connect**                                                                | `gaming` option       |
-| **Firefox**                                                                                   | `soprasteria` profile |
-| **Microsoft Office**, **Microsoft Teams**, **Obsidian**                                       | `soprasteria` profile |
-| **WSL**                                                                                       | `wsl`                 |
+| Application                                                                                   | When                    |
+| --------------------------------------------------------------------------------------------- | ----------------------- |
+| **Spotify**                                                                                   | Always                  |
+| **Git**, **7-Zip**                                                                            | Always                  |
+| **VS Code**                                                                                   | `vscode` in `ide`       |
+| **Zed**                                                                                       | `zed` in `ide`          |
+| **IntelliJ IDEA Ultimate**                                                                    | `intellij` in `ide`     |
+| **Brave**, **Discord**, **NetBird**, **Nextcloud**, **Yubico Authenticator**                  | `home` profile          |
+| **LibreOffice**, **Filen**, **VeraCrypt**                                                     | `home` profile          |
+| **.NET** Desktop Runtime 8 and 10, **YubiKey Manager** CLI, **YubiKey** smart card minidriver | `home` profile          |
+| **CPU-Z**, **OCCT**, **HWiNFO**, **MSI Afterburner**, **RTSS**                                | `gaming` option         |
+| **Steam**, **Ubisoft Connect**                                                                | `gaming` option         |
+| **Firefox**                                                                                   | `soprasteria` profile   |
+| **Obsidian**                                                                                  | `soprasteria` profile   |
+| **Excel**, **OneDrive**, **OneNote**, **Outlook**, **PowerPoint**, **Teams**, **Word**        | Picked in `office.apps` |
+| **WSL**                                                                                       | `wsl`                   |
 
 > [!note]
-> Unlike the other applications, **WSL** comes from `wsl --install` and `wsl --update` instead of **winget**.
+> - Unlike the other applications, **WSL** comes from `wsl --install` and `wsl --update` instead of **winget**.
+> - The apps in `office.apps`, except **OneDrive** and **Teams**, come from the **Office** install matching `office.license`, which updates itself instead of **winget**.
 
 {{< /tab >}}
 {{< /tabs >}}

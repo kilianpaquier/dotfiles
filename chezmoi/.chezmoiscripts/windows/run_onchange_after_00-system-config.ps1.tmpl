@@ -1,6 +1,5 @@
 # date: {{ now | date "2006-01-02" }}
 
-# set CHEZMOI_DEBUG=1 when running chezmoi to turn on Write-Verbose
 if ($env:CHEZMOI_DEBUG -eq '1') { $VerbosePreference = 'Continue' }
 
 $bin = Join-Path $HOME '.local\bin'

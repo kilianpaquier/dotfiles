@@ -20,10 +20,16 @@
 {{- end }}
 
 {{- $gaming := false }}
+{{- $office_apps := list }}
+{{- $office_license := "" }}
 {{- $wsl := false }}
 {{- if eq .chezmoi.os "windows" }}
   {{- if eq $profile "home" }}
     {{- $gaming = promptBoolOnce . "gaming" "Is this a gaming machine" (dig "gaming" false .) }}
+  {{- end }}
+  {{- $office_apps = promptMultichoiceOnce . "office.apps" "Which Office apps would you like to install (none uninstalls Office)" $data.office_apps (index $data.default_office_apps $profile) }}
+  {{- if gt (len $office_apps) 0 }}
+    {{- $office_license = promptChoiceOnce . "office.license" "Which Office license do you have" ($data.office_licenses | keys | sortAlpha) }}
   {{- end }}
   {{- $wsl = promptBoolOnce . "wsl" "Will you be using WSL" (dig "wsl" true .) }}
 {{- end }}
@@ -128,6 +134,11 @@ data:
 
   # Which IDEs to install ('intellij', 'vscode', 'zed')
   ide:{{ if eq (len $ide) 0 }} []{{ else }}{{ $ide | toYaml | trim | nindent 4 }}{{ end }}
+  office:
+    # Which Office apps to install ({{ $data.office_apps | join ", " }}), none uninstalls Office
+    apps:{{ if eq (len $office_apps) 0 }} []{{ else }}{{ $office_apps | toYaml | trim | nindent 6 }}{{ end }}
+    # Which Office license you have ({{ $data.office_licenses | keys | sortAlpha | join ", " }})
+    license: {{ $office_license }}
   # Default shell ('git-bash' or 'powershell')
   shell: {{ $shell }}
   # Whether to install and configure WSL

@@ -23,6 +23,9 @@
 .config/mise
 .config/systemd
 .profile
+{{- if not .office.apps }}
+.config/office
+{{- end }}
 {{- if not .wsl }}
 .wslconfig
 {{- end }}
@@ -36,6 +39,7 @@ AppData/Roaming/Zed
 
 {{- if eq .chezmoi.os "linux" }}
 .config/git/git-prompt.sh
+.config/office
 .inputrc
 .wslconfig
 AppData

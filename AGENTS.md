@@ -15,7 +15,7 @@ The docs site lives in `docs/content/` at the repository root, and each of its s
 - The `getting-started/` pages cover the requirements, the install commands and the options chosen during the install.
 - The `usage/` pages cover day-to-day use once the install is done.
 - The `deep-dive/` pages detail the files, tools and services each option sets up.
-- The `usage/changelog.en.md` page is the changelog, and a change that makes an existing machine run commands before `chezmoi apply` gets a dated "Breaking changes" section there.
+- A change needing a manual step besides `chezmoi update --init`, such as moving a file, gets a dated "Breaking changes" section in `usage/changelog.en.md`, the changelog.
 - The install commands of `README.md` and `docs/content/getting-started/install.en.md` form a **pair**.
 - Name the step that acts ("the install", "the apply"), never the docs or the repository ("this repository", "these pages", "the dotfiles", "the setup").
 - Open a page on a tagline of its content, with no sentence introducing it.

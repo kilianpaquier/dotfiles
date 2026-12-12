@@ -8,6 +8,15 @@ default_container_runtimes:
   home: [docker]
   soprasteria: [podman]
 
+office_apps: [Excel, OneDrive, OneNote, OutlookForWindows, PowerPoint, Teams, Word]
+default_office_apps:
+  home: []
+  soprasteria: [Excel, OneDrive, OneNote, OutlookForWindows, PowerPoint, Teams, Word]
+office_licenses:
+  Office Professional 2024: Professional2024Retail
+  Personal or Family Microsoft 365: O365HomePremRetail
+  Pro Microsoft 365: O365ProPlusRetail
+
 tools:
   mise:
     - agentsview

@@ -13,6 +13,7 @@ An installed [**VS Code**](https://code.visualstudio.com) keeps your own setting
 For remote use, this repository sets the Machine settings of the **VS Code** server:
 
 - The **Git** commands you run in its terminal edit their messages in **VS Code**.
+- The terminal opens the shell you chose.
 - The AI features stay off unless you chose **Copilot**, which then gets the commands and hosts your agents may use.
 - The **Claude Code** extension runs through its [wrapper](/usage/credentials#secrets-file).
 
@@ -22,8 +23,12 @@ The `code` command opens files in your last **VS Code** window, even from a term
 
 An installed [**Zed**](https://zed.dev) reads its theme, editor settings and key bindings from two files next to your own `settings.json`.
 
-For remote use, this repository merges the same editor settings into your `settings.json`, along with an agent for each runtime you chose.
-The AI features stay off when you chose no runtime.
+For remote use, this repository merges these settings into your `settings.json`:
+
+- The same editor settings.
+- An agent for each runtime you chose.
+- The AI features stay off when you chose no runtime.
+- The terminal opens the shell you chose.
 
 ## Git
 

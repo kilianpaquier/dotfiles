@@ -1,6 +1,8 @@
 {{/* chezmoi:template:missing-key=zero */}}
-{{- $set := include "dot_vscode-server/data/Machine/settings.base.partial.json" | fromJson }}
+
 {{- $unset := list }}
+{{- $set := dict "terminal.integrated.defaultProfile.linux" .shell }}
+{{- $set = merge $set (include "dot_vscode-server/data/Machine/settings.base.partial.json" | fromJson) }}
 
 {{- $local := includeTemplate "sandbox/sandbox.local.yaml.tmpl" . | fromYaml }}
 

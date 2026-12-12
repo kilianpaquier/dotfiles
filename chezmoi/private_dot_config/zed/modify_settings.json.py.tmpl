@@ -1,4 +1,3 @@
-{{- $set := dict }}
 {{- $unset := list }}
 
 {{- $agents := dict "claude" "claude-acp" "copilot" "github-copilot-cli" "opencode" "opencode" "pi" "pi-acp" }}
@@ -15,7 +14,10 @@
 {{- $_ := set (index $servers "claude-acp") "env" (dict "CLAUDE_CODE_EXECUTABLE" (printf "%s/.local/share/mise/command-wrappers/bin/claude" .chezmoi.homeDir)) }}
 {{- end }}
 
-{{- $set = dict "agent_servers" $servers "disable_ai" (eq (len .ai.runtimes) 0) }}
+{{- $set := dict
+    "agent_servers" $servers
+    "disable_ai" (eq (len .ai.runtimes) 0)
+    "terminal" (dict "shell" (dict "program" .shell)) }}
 {{- $set = merge $set (pick
     (include "private_dot_config/zed/global_settings.partial.jsonc" | fromJsonc)
     "file_types" "git" "languages" "lsp" "session" "suggest_extensions") }}

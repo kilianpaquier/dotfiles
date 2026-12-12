@@ -5,7 +5,7 @@ weight: 30
 ---
 
 Once the [requirements](/getting-started/requirements) are installed, run the command for your system.
-It installs [**chezmoi**](https://www.chezmoi.io/), clones this repository and asks you to choose the [options](/getting-started/options) for this machine.
+It installs [**chezmoi**](https://www.chezmoi.io/), clones `kilianpaquier/dotfiles` and asks you to choose the [options](/getting-started/options) for this machine.
 
 {{< tabs >}}
 {{< tab name="Linux" >}}

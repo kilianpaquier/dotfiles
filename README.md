@@ -17,10 +17,20 @@
   - [Linux](#linux)
   - [Windows](#windows)
 
-This repository sets up **Linux** (**WSL** included) and **Windows** machines,
-with [**chezmoi**](https://www.chezmoi.io) for configuration files and **home-manager** for packages.
+A dotfiles repository to manage **Linux** (**WSL** included) and **Windows** machines
+with [**chezmoi**](https://www.chezmoi.io), [**mise**](https://mise.jdx.dev/)
+and [**Nix home-manager**](https://nix-community.github.io/home-manager/).
 
-For more information, see the [documentation](https://dotfiles.kilianpaquier.dev) which lists every option, tool, credential and agent sandbox available.
+Depending on the options, the install sets up:
+
+- **Bash** and **Zsh** on **Linux**, **Git Bash** and **PowerShell** on **Windows**.
+- **VS Code** and **Zed**, installed or configured for remote use.
+- Desktop applications and development tools.
+- Rootless **Docker** or [**Podman**](https://podman.io) containers.
+- AI agents and the sandboxes that isolate them.
+- An SSH key and a [**gopass**](https://www.gopass.pw) store for your credentials.
+
+Browse every option, tool, credential and agent sandbox in the [documentation](https://dotfiles.kilianpaquier.dev).
 
 ## Install
 

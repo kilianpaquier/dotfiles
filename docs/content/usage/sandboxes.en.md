@@ -4,7 +4,7 @@ title: Sandboxes
 weight: 30
 ---
 
-This repository sets up [shared and isolated](/deep-dive/agents#sandboxing) sandboxes to match the isolation to how far you trust the task,
+The apply sets up [shared and isolated](/deep-dive/agents#sandboxing) sandboxes to match the isolation to how far you trust the task,
 as an unsandboxed agent or install script runs with your full access to tokens, files and hosts.
 
 > [!note]
@@ -82,7 +82,7 @@ Each preset adds the token and hosts of a sign-in method, or the registries and 
 | `copilot-gh`           | `COPILOT_GITHUB_TOKEN`, read from `gh auth token`                 | `githubcopilot.com`, `*.githubcopilot.com`, `api.github.com` |
 | `copilot-token`        | `COPILOT_GITHUB_TOKEN`                                            | `githubcopilot.com`, `*.githubcopilot.com`, `api.github.com` |
 | `dart`                 | None, registries and docs                                         | Dart and Flutter                                             |
-| `dotfiles-docs`        | None, docs                                                        | Docs researched for this repository                          |
+| `dotfiles-docs`        | None, docs                                                        | Docs for working on a dotfiles repository                    |
 | `dotnet`               | None, registries and docs                                         | .NET                                                         |
 | `gemini-api-key`       | `GEMINI_API_KEY`                                                  | `generativelanguage.googleapis.com`                          |
 | `github-gh`            | `GITHUB_TOKEN`, read from `gh auth token`                         | `api.github.com`, `uploads.github.com`                       |

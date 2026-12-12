@@ -8,9 +8,9 @@ Each editor you [pick during the install](/getting-started/options#shell-and-app
 
 ## VS Code
 
-An installed [**VS Code**](https://code.visualstudio.com) keeps your own settings, since this repository installs only the application.
+An installed [**VS Code**](https://code.visualstudio.com) keeps your own settings, since the apply installs only the application.
 
-For remote use, this repository sets the Machine settings of the **VS Code** server:
+For remote use, the apply sets the Machine settings of the **VS Code** server:
 
 - The **Git** commands you run in its terminal edit their messages in **VS Code**.
 - The terminal opens the shell you chose.
@@ -23,7 +23,7 @@ The `code` command opens files in your last **VS Code** window, even from a term
 
 An installed [**Zed**](https://zed.dev) reads its theme, editor settings and key bindings from two files next to your own `settings.json`.
 
-For remote use, this repository merges these settings into your `settings.json`:
+For remote use, the apply merges these settings into your `settings.json`:
 
 - The same editor settings.
 - An agent for each runtime you chose.

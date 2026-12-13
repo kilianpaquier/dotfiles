@@ -3,4 +3,4 @@
 {{- $unset = append $unset (list "tools" $id) }}
 {{- end }}
 
-{{- includeTemplate "scripts/toml-merge.py" (dict "set" dict "sort" (list (list)) "unset" $unset) -}}
+{{- includeTemplate "scripts/toml-merge.py" (dict "sort" (list (list)) "unset" $unset) -}}

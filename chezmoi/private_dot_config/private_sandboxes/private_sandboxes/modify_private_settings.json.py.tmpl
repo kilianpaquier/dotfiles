@@ -13,4 +13,4 @@
   {{- end }}
 {{- end }}
 
-{{- includeTemplate "scripts/json-merge.py" (dict "indent" 2 "override" list "set" $set "sort" (list (list)) "unset" $unset) }}
+{{- includeTemplate "scripts/json-merge.py" (dict "indent" 2 "set" $set "sort" (list (list)) "unset" $unset) }}

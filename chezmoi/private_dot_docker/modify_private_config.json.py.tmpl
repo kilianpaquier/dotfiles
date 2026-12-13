@@ -1,6 +1,4 @@
 {{- includeTemplate "scripts/json-merge.py" (dict
-  "indent" "'\\t'"
-  "override" list
+  "indent" "\t"
   "set" (dict "credsStore" "secretservice")
-  "sort" (list (list))
-  "unset" list) }}
+  "sort" (list (list))) }}

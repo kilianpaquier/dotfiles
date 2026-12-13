@@ -7,7 +7,5 @@
 
 {{- includeTemplate "scripts/json-merge.py" (dict
   "indent" 2
-  "override" list
   "set" $set
-  "sort" (list (list) (list "trustedFolders"))
-  "unset" list) }}
+  "sort" (list (list) (list "trustedFolders"))) }}

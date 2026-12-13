@@ -52,12 +52,14 @@ if [ -f "$single" ] && [ ! -e "$HOME/.local/state/nix/defexpr/channels/nixpkgs" 
   nix-channel --update
 fi
 
-# tools the modify_ scripts need, a GC-rooted build independent from home.nix and its apply order
+# tools the modify_ scripts need, a GC-rooted build independent from home.nix and its apply order, rebuilt when its expression changes
 env="$HOME/.local/state/chezmoi/env"
-if [ ! -x "$env/bin/python3" ]; then
+env_expr='with import <nixpkgs> {}; buildEnv { name = "chezmoi-env"; paths = [ jq (python3.withPackages (ps: [ ps.ruamel-yaml ps.tomlkit ])) ]; }'
+if [ ! -x "$env/bin/python3" ] || [ "$(cat "$env.nix" 2>/dev/null)" != "$env_expr" ]; then
   debug "building python and jq for the modify scripts"
   mkdir -p "$(dirname "$env")"
-  nix-build -E 'with import <nixpkgs> {}; buildEnv { name = "chezmoi-env"; paths = [ jq (python3.withPackages (ps: [ ps.tomlkit ])) ]; }' -o "$env"
+  nix-build -E "$env_expr" -o "$env"
+  printf '%s' "$env_expr" >"$env.nix"
 fi
 
 # same delay as minimum_release_age in 10-settings.toml, and an installed mise is left to mise self-update

@@ -83,8 +83,11 @@ Done when the sibling has no item the new tool lacks.
 ## Modify scripts
 
 - A modify script includes the `.chezmoitemplates/scripts/<format>-merge.py` of its file's format, which sets only the keys it lists.
-- A modify script writes nothing while its file doesn't exist, so a value the tool needs on its first run takes a plain file.
-- Pass every key a `*-merge.py` takes (an empty list when unused), and add one only with all its callers passing it, since **chezmoi** fails on a missing key (`missingkey=error`).
+- A missing file gets the keys its `*-merge.py` sets.
+- Pass only the keys its `*-merge.py` reads from `params`, since it defaults a missing list or map key to empty and ignores a key it doesn't read.
+- Pass `indent` wherever the script reads it, as a number or string for JSON and INI, and as a mapping of **ruamel.yaml** `indent()` arguments for YAML.
+- A YAML modify script passes `set` as YAML text (a partial or `toYaml`) to carry the partial's comments into a new file.
+- Remove a scalar list item dropped from a YAML partial through `unset` as well, since the merge keeps the file's own scalar items.
 - A file of many keys, its conditions included, goes in `<name>.partial.<ext>`, which `.chezmoiignore.tmpl` skips.
 
 ## Scripts

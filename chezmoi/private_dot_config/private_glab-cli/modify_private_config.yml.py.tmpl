@@ -1,1 +1,3 @@
-{{- includeTemplate "scripts/yaml-merge.py" (dict "set" (dict "check_update" "false" "telemetry" "false" "show_whats_new" "false")) }}
+{{- includeTemplate "scripts/yaml-merge.py" (dict
+  "indent" (dict "mapping" 4)
+  "set" (dict "check_update" false "show_whats_new" false "telemetry" false | toYaml)) }}

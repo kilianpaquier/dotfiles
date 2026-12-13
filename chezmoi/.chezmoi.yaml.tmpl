@@ -119,76 +119,76 @@ interpreters:
 
 data:
 {{- if eq .chezmoi.os "windows" }}
-  # Which work profile applies ('home' or 'soprasteria')
+  # Which work profile applies ('home' or 'soprasteria').
   profile: {{ $profile }}
-  # Whether this is a gaming machine (adds Steam, Ubisoft Connect and hardware monitoring tools)
-  # This option only works when 'profile' is 'home' (obviously)
+  # Whether this is a gaming machine (adds Steam, Ubisoft Connect and hardware monitoring tools).
+  # This option only works when 'profile' is 'home' (obviously).
   gaming: {{ $gaming }}
   machine:
-    # Name for this machine, used as the SSH key comment or server hostname
+    # Name for this machine, used as the SSH key comment or server hostname.
     name: {{ $machine_name }}
 
   user:
-    # Username used as git committer and in the SSH key comment
+    # Username used as git committer and in the SSH key comment.
     username: {{ $username }}
 
-  # Which IDEs to install ('intellij', 'vscode', 'zed')
+  # Which IDEs to install ('intellij', 'vscode', 'zed').
   ide:{{ if eq (len $ide) 0 }} []{{ else }}{{ $ide | toYaml | trim | nindent 4 }}{{ end }}
   office:
-    # Which Office apps to install ({{ $data.office_apps | join ", " }}), none uninstalls Office
+    # Which Office apps to install ({{ $data.office_apps | join ", " }}), none uninstalls Office.
     apps:{{ if eq (len $office_apps) 0 }} []{{ else }}{{ $office_apps | toYaml | trim | nindent 6 }}{{ end }}
-    # Which Office license you have ({{ $data.office_licenses | keys | sortAlpha | join ", " }})
+    # Which Office license you have ({{ $data.office_licenses | keys | sortAlpha | join ", " }}).
     license: {{ $office_license }}
-  # Default shell ('git-bash' or 'powershell')
+  # Default shell ('git-bash' or 'powershell').
   shell: {{ $shell }}
-  # Whether to install and configure WSL
+  # Whether to install and configure WSL.
   wsl: {{ $wsl }}
 {{- else }}
-  # Which work profile applies ('home' or 'soprasteria')
+  # Which work profile applies ('home' or 'soprasteria').
   profile: {{ $profile }}
   machine:
-    # What kind of machine this is ('desktop', 'workstation', 'server')
+    # What kind of machine this is ('desktop', 'workstation', 'server').
     kind: {{ $machine }}
-    # Name for this machine, used as the SSH key comment or server hostname
+    # Name for this machine, used as the SSH key comment or server hostname.
     name: {{ $machine_name }}
-    # Timezone to define on the host when 'machine.kind' is 'server'
+    # Timezone to define on the host when 'machine.kind' is 'server'.
     timezone: {{ $timezone }}
 
   user:
-    # Email to use as git committer
+    # Email to use as git committer.
     email: {{ $email }}
-    # Username used as git committer and in the SSH key comment
+    # Username used as git committer and in the SSH key comment.
     username: {{ $username }}
 
   git:
-    # Whether to sign commits with the SSH key
+    # Whether to sign commits with the SSH key.
     ssh: {{ $git_ssh }}
-  # Which IDEs to install ('intellij', 'vscode', 'zed')
+  # Which IDEs to install ('intellij', 'vscode', 'zed').
   ide:{{ if eq (len $ide) 0 }} []{{ else }}{{ $ide | toYaml | trim | nindent 4 }}{{ end }}
-  # Default shell ('bash' or 'zsh')
+  # Default shell ('bash' or 'zsh').
   shell: {{ $shell }}
 
   container:
-    # Which container engine builds the sandbox image and runs gitlab-ci-local
+    # Which container engine builds the sandbox image and runs gitlab-ci-local.
     engine: {{ $container_engine }}
-    # Which container runtimes to install ({{ $data.container_runtimes | join ", " }})
+    # Which container runtimes to install ({{ $data.container_runtimes | join ", " }}).
     runtimes:{{ if eq (len $container_runtimes) 0 }} []{{ else }}{{ $container_runtimes | toYaml | trim | nindent 6 }}{{ end }}
 
   ai:
-    # Which agent plugins to enable ({{ $data.plugins | join ", " }})
+    # Which agent plugins to enable ({{ $data.plugins | join ", " }}).
     #
-    # When selected, the following plugins are installed on all chosen runtimes below
+    # When selected, the following plugins are installed on all chosen runtimes below.
     plugins:{{ if eq (len $plugins) 0 }} []{{ else }}{{ $plugins | toYaml | trim | nindent 6 }}{{ end }}
-    # Which AI agent runtimes to install ({{ $data.agent_runtimes | join ", " }})
+    # Which AI agent runtimes to install ({{ $data.agent_runtimes | join ", " }}).
     runtimes:{{ if eq (len $agent_runtimes) 0 }} []{{ else }}{{ $agent_runtimes | toYaml | trim | nindent 6 }}{{ end }}
-    # Which sandboxes chezmoi configures ({{ $data.sandboxes | join ", " }})
+    # Which sandboxes chezmoi configures ({{ $data.sandboxes | join ", " }}).
     #
     # Even when on, agents do not run by default in sandboxes, please see https://dotfiles.kilianpaquier.dev/usage/sandboxes/
     sandboxes:{{ if eq (len $sandboxes) 0 }} []{{ else }}{{ $sandboxes | toYaml | trim | nindent 6 }}{{ end }}
 
-  # Which tool bundles to install
+  # Which tool bundles to install.
   #
-  # available tools per manager:
+  # Available tools per manager:
   {{- range $bundle_summary }}
   #   - {{ . }}
   {{- end }}

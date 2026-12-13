@@ -19,6 +19,7 @@ office_licenses:
 
 tools:
   mise:
+    - agent-browser
     - agentsview
     - bun
     - codegraph
@@ -36,7 +37,6 @@ tools:
     - kotlin
     - mempalace
     - opentofu
-    - playwright
     - pre-commit
     - pulumi
     - rtk
@@ -45,6 +45,7 @@ tools:
     - uv
 default_tools:
   home:
+    - agent-browser
     - agentsview
     - bun
     - codegraph
@@ -60,12 +61,12 @@ default_tools:
     - k8s
     - mempalace
     - opentofu
-    - playwright
     - pre-commit
     - rtk
     - shell
     - uv
   soprasteria:
+    - agent-browser
     - agentsview
     - codegraph
     - context7
@@ -76,7 +77,6 @@ default_tools:
     - java
     - k8s
     - mempalace
-    - playwright
     - pre-commit
     - rtk
     - shell

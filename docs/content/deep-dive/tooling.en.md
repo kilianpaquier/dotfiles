@@ -61,6 +61,7 @@ such as agent plugins, default configurations or language servers.
 | Bundle                      | Tools                                                                                                                        | Extras                                      |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
 | None, always on             | **age**, **apm**, **cosign**, **herdr**, **Node.js** 24, **sops**, **usage**, [agent runtimes](/deep-dive/agents), sandboxes | -                                           |
+| `agent-browser`             | **agent-browser**                                                                                                            | Agent skill                                 |
 | `agentsview`                | **agentsview**                                                                                                               | Sessions service                            |
 | `bun`                       | **Bun**                                                                                                                      | -                                           |
 | `codegraph`                 | **codegraph**                                                                                                                | Agent plugin, settings                      |
@@ -78,7 +79,6 @@ such as agent plugins, default configurations or language servers.
 | `kotlin`                    | **Kotlin**, **kotlin-lsp**                                                                                                   | Language server                             |
 | `mempalace`                 | **MemPalace**                                                                                                                | Agent plugin                                |
 | `opentofu`                  | **OpenTofu**, **TFLint**, **tofu-ls**                                                                                        | Language server, provider cache             |
-| `playwright`                | **Playwright** CLI                                                                                                           | Agent skill                                 |
 | `pre-commit`                | **pre-commit**                                                                                                               | -                                           |
 | `pulumi`                    | **Pulumi**                                                                                                                   | -                                           |
 | `rtk`                       | **rtk**                                                                                                                      | Hooks in every agent runtime                |

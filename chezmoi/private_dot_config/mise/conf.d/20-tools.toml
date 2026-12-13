@@ -2,6 +2,7 @@
 # Tools with an explicit backend name their commands in lazy_bins, so mise shims them before their first install.
 [tools]
 age = { version = "latest", lazy = true }
+agent-browser = { version = "latest", lazy = true }
 agentsview = { version = "latest", lazy = true, lazy_bins = ["agentsview"] }
 apm = { version = "latest", lazy = true }
 bash-language-server = { version = "latest", lazy = true, lazy_bins = ["bash-language-server"] }
@@ -38,7 +39,6 @@ node = { version = "24", lazy = true }
 opencode = { version = "latest", lazy = true, lazy_bins = ["opencode"], depends = ["node"] }
 opentofu = { version = "latest", lazy = true }
 pi = { version = "latest", lazy = true, depends = ["node"] }
-playwright = { version = "latest", lazy = true }
 pre-commit = { version = "latest", lazy = true }
 pulumi = { version = "latest", lazy = true }
 rtk = { version = "latest", lazy = true }

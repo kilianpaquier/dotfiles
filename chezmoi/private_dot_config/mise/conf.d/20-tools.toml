@@ -38,6 +38,7 @@ node = { version = "24", lazy = true }
 opencode = { version = "latest", lazy = true, lazy_bins = ["opencode"], depends = ["node"] }
 opentofu = { version = "latest", lazy = true }
 pi = { version = "latest", lazy = true, depends = ["node"] }
+playwright = { version = "latest", lazy = true }
 pre-commit = { version = "latest", lazy = true }
 pulumi = { version = "latest", lazy = true }
 rtk = { version = "latest", lazy = true }

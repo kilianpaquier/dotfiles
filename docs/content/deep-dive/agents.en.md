@@ -34,6 +34,7 @@ though starting it through a sandbox also shields your files and the network fro
 | `mempalace`            | Hooks, MCP, skills | [mempalace](https://github.com/mempalace/mempalace/tree/HEAD/.claude-plugin)                                      | `mempalace` in `tools.mise`                  |
 | `go`                   | Skills             | [go-skills](https://github.com/spf13/go-skills/tree/HEAD/go)                                                      | `go` in `tools.mise`                         |
 | `k8s-debug`            | Skills             | [cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills/tree/HEAD/devops-skills-plugin/skills/k8s-debug) | `k8s` in `tools.mise`                        |
+| `playwright-cli`       | Skills             | [playwright-cli](https://github.com/microsoft/playwright-cli/tree/HEAD/skills/playwright-cli)                     | `playwright` in `tools.mise`                 |
 | `rtk`                  | Hooks              | [rtk](https://github.com/rtk-ai/rtk)                                                                              | `rtk` in `tools.mise`                        |
 | `docker-skills`        | Skills             | [docker/skills](https://github.com/docker/skills)                                                                 | At least one runtime in `container.runtimes` |
 | `bash-language-server` | LSP                | [bash-language-server](https://github.com/bash-lsp/bash-language-server)                                          | `shell` in `tools.mise`                      |

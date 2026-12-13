@@ -36,6 +36,7 @@ tools:
     - kotlin
     - mempalace
     - opentofu
+    - playwright
     - pre-commit
     - pulumi
     - rtk
@@ -59,6 +60,7 @@ default_tools:
     - k8s
     - mempalace
     - opentofu
+    - playwright
     - pre-commit
     - rtk
     - shell
@@ -74,6 +76,7 @@ default_tools:
     - java
     - k8s
     - mempalace
+    - playwright
     - pre-commit
     - rtk
     - shell

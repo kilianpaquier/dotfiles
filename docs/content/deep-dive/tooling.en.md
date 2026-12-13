@@ -78,6 +78,7 @@ such as agent plugins, default configurations or language servers.
 | `kotlin`                    | **Kotlin**, **kotlin-lsp**                                                                                                   | Language server                             |
 | `mempalace`                 | **MemPalace**                                                                                                                | Agent plugin                                |
 | `opentofu`                  | **OpenTofu**, **TFLint**, **tofu-ls**                                                                                        | Language server, provider cache             |
+| `playwright`                | **Playwright** CLI                                                                                                           | Agent skill                                 |
 | `pre-commit`                | **pre-commit**                                                                                                               | -                                           |
 | `pulumi`                    | **Pulumi**                                                                                                                   | -                                           |
 | `rtk`                       | **rtk**                                                                                                                      | Hooks in every agent runtime                |

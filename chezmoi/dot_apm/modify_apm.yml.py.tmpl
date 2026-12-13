@@ -1,0 +1,7 @@
+{{- $unset := list }}
+
+{{- if not (has "k8s" .tools.mise) }}{{- $unset = append $unset (list "dependencies" "apm" "akin-ozer/cc-devops-skills/devops-skills-plugin/skills/k8s-debug") }}{{- end }}
+{{- if not (has "reins-rules" .ai.plugins) }}{{- $unset = append $unset (list "dependencies" "apm" "kilianpaquier/reins/plugins/rules") }}{{- end }}
+{{- range .agent_runtimes }}{{- if not (has . $.ai.runtimes) }}{{- $unset = append $unset (list "targets" .) }}{{- end }}{{- end }}
+
+{{- includeTemplate "scripts/yaml-merge.py" (dict "indent" (dict "mapping" 2 "sequence" 4 "offset" 2) "set" (includeTemplate "dot_apm/apm.partial.yml.tmpl" .) "unset" $unset) }}

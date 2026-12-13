@@ -13,7 +13,6 @@ though starting it through a sandbox also shields your files and the network fro
 
 | Component              | Kind               | Source                                                                                                            | When                                         |
 | ---------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| `rules`                | Instructions       | [reins](https://github.com/kilianpaquier/reins/tree/HEAD/plugins/rules/.apm/instructions)                         | Always                                       |
 | `code-simplifier`      | Agents, skills     | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/code-simplifier)                  | Always                                       |
 | `devkit`               | Agents, skills     | [reins](https://github.com/kilianpaquier/reins/tree/HEAD/plugins/devkit)                                          | Always                                       |
 | `exam-drill`           | Skills             | [reins](https://github.com/kilianpaquier/reins/tree/HEAD/plugins/exam-drill)                                      | Always                                       |
@@ -28,6 +27,7 @@ though starting it through a sandbox also shields your files and the network fro
 | `feature-dev`          | Agents, skills     | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/feature-dev)                      | `feature-dev` in `ai.plugins`                |
 | `humanizer`            | Skills             | [humanizer](https://github.com/blader/humanizer)                                                                  | `humanizer` in `ai.plugins`                  |
 | `ponytail`             | Hooks, skills      | [ponytail](https://github.com/DietrichGebert/ponytail)                                                            | `ponytail` in `ai.plugins`                   |
+| `rules`                | Instructions       | [reins](https://github.com/kilianpaquier/reins/tree/HEAD/plugins/rules/.apm/instructions)                         | `reins-rules` in `ai.plugins`                |
 | `codegraph`            | Hooks, MCP, skills | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/codegraph)                        | `codegraph` in `tools.mise`                  |
 | `context7`             | Hooks, MCP, skills | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/context7)                         | `context7` in `tools.mise`                   |
 | `dcg`                  | Hooks              | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/dcg)                              | `destructive-command-guard` in `tools.mise`  |
@@ -46,8 +46,6 @@ though starting it through a sandbox also shields your files and the network fro
 > [!warning]
 > **OpenCode** and **Pi** support only part of these components, because their plugins must be written in **TypeScript** or **JavaScript**,
 > which most of the sources above don't ship.
-
-To keep your own global instructions instead of `rules`, list `.claude/rules` or `.copilot/instructions` in `~/.config/chezmoi/chezmoiignore`.
 
 ## Process limits
 

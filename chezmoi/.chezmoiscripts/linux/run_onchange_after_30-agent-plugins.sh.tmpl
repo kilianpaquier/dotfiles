@@ -3,7 +3,7 @@
 set -e
 
 # date: {{ now | date "2006-01-02T15" }}
-# apm config: {{ include "dot_apm/apm.yml.tmpl" | sha256sum }}
+# apm config: {{ include "dot_apm/apm.partial.yml.tmpl" | sha256sum }}
 {{- if has "claude" .ai.runtimes }}
 {{- $path := joinPath .chezmoi.homeDir ".claude/settings.json" }}
 {{- $settings := dict }}{{- if stat $path }}{{ $settings = include $path | fromJson }}{{- end }}

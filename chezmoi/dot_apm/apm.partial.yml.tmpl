@@ -8,9 +8,8 @@ description: APM project for {{ .user.username }}
 
 dependencies:
   apm:
-{{- if has "k8s" .tools.mise }}
     - akin-ozer/cc-devops-skills/devops-skills-plugin/skills/k8s-debug
-{{- end }}
+    - kilianpaquier/reins/plugins/rules
     - mattpocock/skills/skills/engineering/diagnosing-bugs
     - mattpocock/skills/skills/productivity/grill-me
     - mattpocock/skills/skills/productivity/grilling
@@ -18,6 +17,8 @@ dependencies:
     - vercel-labs/skills/skills/find-skills
 {{- if or (has "go" .tools.mise) (has "java" .tools.mise) (has "kotlin" .tools.mise) (has "opentofu" .tools.mise) (has "shell" .tools.mise) (has "terraform" .tools.mise) }}
   lsp:
+{{- else }}
+  lsp: []
 {{- end }}
 {{- if has "shell" .tools.mise }}
     - name: bash-language-server

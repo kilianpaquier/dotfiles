@@ -8,7 +8,5 @@
 # /etc/subuid (covers /etc/subgid too)
 # /etc/wsl.conf
 
-# .claude/rules
-# .copilot/instructions
 # .config/git/config
 # ...

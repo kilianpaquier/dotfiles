@@ -10,9 +10,6 @@ tmp/
 # Hugo direct module checksums
 hugo.direct.sum
 
-# Local Netlify folder
-.netlify
-
 # Created by https://www.toptal.com/developers/gitignore/api/dotenv,git,hugo,visualstudiocode
 # Edit at https://www.toptal.com/developers/gitignore?templates=dotenv,git,hugo,visualstudiocode
 

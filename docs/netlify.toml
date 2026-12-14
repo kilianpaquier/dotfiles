@@ -1,5 +1,0 @@
-[[redirects]]
-  force = true
-  from = "https://dotfiles-kilianpaquier.netlify.app/*"
-  status = 301
-  to = "https://dotfiles.kilianpaquier.dev/:splat"

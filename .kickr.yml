@@ -13,5 +13,6 @@ maintainers:
 modules:
   - path: docs
     deployment:
-      target: netlify
+      auto: true
+      target: pages
 platform: gitlab

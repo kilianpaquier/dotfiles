@@ -69,12 +69,22 @@ GITHUB_TOKEN = "{{ exec(command='gopass show -o github.com/token') }}"
 
 Your `config.host.toml` already lists each sandbox token in its wrapper, filled in when the token has a `command`.
 
-| Wrapper           | Keys                                                                                           |
-| ----------------- | ---------------------------------------------------------------------------------------------- |
-| `chezmoi`, `mise` | `GITHUB_TOKEN`                                                                                 |
-| `claude`          | `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_CODE_OAUTH_TOKEN`                         |
-| `copilot`         | `COPILOT_GITHUB_TOKEN`                                                                         |
-| `ctx7`            | `CONTEXT7_API_KEY`                                                                             |
-| `opencode`, `pi`  | `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_CODE_OAUTH_TOKEN`, `COPILOT_GITHUB_TOKEN` |
-| `sbx`             | None, **sbx** stores its tokens with `sbx secret`                                              |
-| `srt`, `msb`      | Tokens [declared for the sandboxes](/usage/sandboxes#secure-accesses)                          |
+| Wrapper          | Keys                                                                                           |
+| ---------------- | ---------------------------------------------------------------------------------------------- |
+| `chezmoi`        | `GITHUB_TOKEN`                                                                                 |
+| `claude`         | `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_CODE_OAUTH_TOKEN`                         |
+| `copilot`        | `COPILOT_GITHUB_TOKEN`                                                                         |
+| `ctx7`           | `CONTEXT7_API_KEY`                                                                             |
+| `opencode`, `pi` | `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_CODE_OAUTH_TOKEN`, `COPILOT_GITHUB_TOKEN` |
+| `sbx`            | None, **sbx** stores its tokens with `sbx secret`                                              |
+| `srt`, `msb`     | Tokens [declared for the sandboxes](/usage/sandboxes#secure-accesses)                          |
+
+For **GitHub** and **GitLab**, fill the empty `credential_command` of your `config.host.toml`, as **mise** updates tools from their shims outside any wrapper:
+
+```toml
+[settings.github]
+credential_command = "gopass show -o github.com/token"
+
+[settings.gitlab]
+credential_command = "gopass show -o gitlab.com/token"
+```

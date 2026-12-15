@@ -11,55 +11,58 @@
   {{- $_ := set $tokens $name (empty $credential.command | ternary "" (printf "{{ exec(command='PATH=~/.local/share/mise/shims:$PATH; %s') }}" $credential.command)) }}
 {{- end }}
 
-{{- $managed := list "chezmoi" "claude" "copilot" "ctx7" "mise" "msb" "opencode" "pi" "srt" }}
-{{- $wanted := dict
-      "chezmoi" (dict
-        "run" (list "{{ env.HOME }}/.local/bin/chezmoi")
-        "env" (dict "GITHUB_TOKEN" ""))
-      "mise" (dict
-        "run" (list "{{ env.HOME }}/.local/bin/mise")
-        "env" (dict "GITHUB_TOKEN" "")) }}
+{{- $settings := dict "github" (dict "credential_command" "") "gitlab" (dict "credential_command" "") }}
+
+{{- $managed_wrappers := list "chezmoi" "claude" "copilot" "ctx7" "mise" "msb" "opencode" "pi" "srt" }}
+{{- $wrappers := dict
+      "chezmoi" (dict "command" "{{ env.HOME }}/.local/bin/chezmoi" "args" (list) "env" (dict "GITHUB_TOKEN" "")) }}
+
+{{- $sort := list (list) (list "settings") (list "wrappers") (list "wrappers" "chezmoi" "env") }}
 
 {{- if has "context7" .tools.mise }}
-  {{- $_ := set $wanted "ctx7" (dict
-    "run" (list "{{ env.HOME }}/.local/share/mise/shims/ctx7")
-    "env" (dict "CONTEXT7_API_KEY" "")) }}
+  {{- $sort = append $sort (list "wrappers" "ctx7" "env") }}
+  {{- $_ := set $wrappers "ctx7" (dict "command" "{{ env.HOME }}/.local/share/mise/shims/ctx7" "args" (list) "env" (dict "CONTEXT7_API_KEY" "")) }}
 {{- end }}
 {{- if has "claude" .ai.runtimes }}
-  {{- $_ := set $wanted "claude" (dict
-    "run" (concat $scope (list "/usr/bin/env" $claude))
+  {{- $sort = append $sort (list "wrappers" "claude" "env") }}
+  {{- $run := concat $scope (list "/usr/bin/env" $claude) }}
+  {{- $_ := set $wrappers "claude" (dict
+    "command" (first $run)
+    "args" (rest $run)
     "env" (dict "ANTHROPIC_API_KEY" "" "ANTHROPIC_AUTH_TOKEN" "" "CLAUDE_CODE_OAUTH_TOKEN" "" "TMPDIR" (print "/tmp/claude-" .chezmoi.uid))) }}
 {{- end }}
 {{- if has "copilot" .ai.runtimes }}
-  {{- $_ := set $wanted "copilot" (dict
-    "run" (concat $scope (list "{{ env.HOME }}/.local/share/mise/shims/copilot"))
-    "env" (dict "COPILOT_GITHUB_TOKEN" "")) }}
+  {{- $sort = append $sort (list "wrappers" "copilot" "env") }}
+  {{- $run := concat $scope (list "{{ env.HOME }}/.local/share/mise/shims/copilot") }}
+  {{- $_ := set $wrappers "copilot" (dict "command" (first $run) "args" (rest $run) "env" (dict "COPILOT_GITHUB_TOKEN" "")) }}
 {{- end }}
 {{- if has "opencode" .ai.runtimes }}
-  {{- $_ := set $wanted "opencode" (dict
-    "run" (concat $scope (list "{{ env.HOME }}/.local/share/mise/shims/opencode"))
+  {{- $sort = append $sort (list "wrappers" "opencode" "env") }}
+  {{- $run := concat $scope (list "{{ env.HOME }}/.local/share/mise/shims/opencode") }}
+  {{- $_ := set $wrappers "opencode" (dict
+    "command" (first $run)
+    "args" (rest $run)
     "env" (dict "ANTHROPIC_API_KEY" "" "ANTHROPIC_AUTH_TOKEN" "" "CLAUDE_CODE_OAUTH_TOKEN" "" "COPILOT_GITHUB_TOKEN" "")) }}
 {{- end }}
 {{- if has "pi" .ai.runtimes }}
-  {{- $_ := set $wanted "pi" (dict
-    "run" (concat $scope (list "{{ env.HOME }}/.local/share/mise/shims/pi"))
+  {{- $sort = append $sort (list "wrappers" "pi" "env") }}
+  {{- $run := concat $scope (list "{{ env.HOME }}/.local/share/mise/shims/pi") }}
+  {{- $_ := set $wrappers "pi" (dict
+    "command" (first $run)
+    "args" (rest $run)
     "env" (dict "ANTHROPIC_API_KEY" "" "ANTHROPIC_AUTH_TOKEN" "" "CLAUDE_CODE_OAUTH_TOKEN" "" "COPILOT_GITHUB_TOKEN" "")) }}
 {{- end }}
 {{- if has "microsandbox" .ai.sandboxes }}
-  {{- $_ := set $wanted "msb" (dict "run" (list "{{ env.HOME }}/.local/share/mise/shims/msb") "env" $tokens) }}
+  {{- $sort = append $sort (list "wrappers" "msb" "env") }}
+  {{- $_ := set $wrappers "msb" (dict "command" "{{ env.HOME }}/.local/share/mise/shims/msb" "args" (list) "env" $tokens) }}
 {{- end }}
 {{- if has "srt" .ai.sandboxes }}
-  {{- $_ := set $wanted "srt" (dict "run" (concat $scope (list "{{ env.HOME }}/.local/share/mise/shims/srt")) "env" (merge (dict "MISE_ENV" "sandbox") $tokens)) }}
-{{- end }}
-
-{{- $set := dict }}
-{{- $sort := list (list) (list "wrappers") }}
-{{- range $id, $wrapper := $wanted }}
-  {{- $_ := set $set $id (dict "command" (first $wrapper.run) "args" (rest $wrapper.run) "env" $wrapper.env) }}
-  {{- $sort = append $sort (list "wrappers" $id "env") }}
+  {{- $sort = append $sort (list "wrappers" "srt" "env") }}
+  {{- $run := concat $scope (list "{{ env.HOME }}/.local/share/mise/shims/srt") }}
+  {{- $_ := set $wrappers "srt" (dict "command" (first $run) "args" (rest $run) "env" (merge (dict "MISE_ENV" "sandbox") $tokens)) }}
 {{- end }}
 
 {{- $unset := list }}
-{{- range $managed }}{{- if not (hasKey $wanted .) }}{{ $unset = append $unset (list "wrappers" .) }}{{- end }}{{- end }}
+{{- range $managed_wrappers }}{{- if not (hasKey $wrappers .) }}{{ $unset = append $unset (list "wrappers" .) }}{{- end }}{{- end }}
 
-{{- includeTemplate "scripts/toml-merge.py" (dict "set" (dict "wrappers" $set) "sort" $sort "unset" $unset) }}
+{{- includeTemplate "scripts/toml-merge.py" (dict "set" (dict "settings" $settings "wrappers" $wrappers) "sort" $sort "unset" $unset) }}

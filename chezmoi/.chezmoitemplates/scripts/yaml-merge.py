@@ -55,7 +55,7 @@ def main():
         if isinstance(table, dict):
             table.pop(last, None)
         elif isinstance(table, list) and last in table:
-            del table[table.index(last)]
+            table.remove(last)
 
     # an unchanged document keeps the target's bytes, since ruamel.yaml normalizes indentation
     if text.strip() and json.dumps(doc, default=str) == before:

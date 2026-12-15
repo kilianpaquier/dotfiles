@@ -14,6 +14,10 @@ def lookup(table, path):
         table = table[key]
     return table
 
+def sort_key(item):
+    # the sentinel sorts a string after any longer string it prefixes
+    return str(item).lower() + "￿"
+
 def merge(table, wanted):
     for key, value in wanted.items():
         existing = table.get(key)
@@ -34,25 +38,18 @@ def main():
     # remove unwanted keys from TOML file
     for *parents, key in params.get("unset", []):
         table = lookup(doc, parents)
-        if table is not None:
+        if isinstance(table, dict):
             table.pop(key, None)
 
-    # re-append keys in order, tomlkit has no sort
-    # the sentinel sorts a string after any longer string it prefixes
-    sort_key = lambda item: str(item).lower() + "￿"
+    # re-append keys in order, tomlkit has no sort, popping every key first since tomlkit picks a table's blank line against the item before it
     for path in params.get("sort", []):
         table = lookup(doc, path)
-        if table is None:
-            continue
-        # Pop every key first, since tomlkit picks a table's blank line against the item before it, which a later pop would move.
-        items = [(key, table.pop(key)) for key in sorted(table, key=sort_key)]
-        for key, value in items:
-            # A table tomlkit added carries a leading blank line, doubled once sorted after a table that ends with one.
-            if isinstance(value, tomlkit.items.Table):
-                value.trivia.indent = value.trivia.indent.lstrip("\n")
-            table[key] = value
+        if isinstance(table, dict):
+            table.update([(key, table.pop(key)) for key in sorted(table, key=sort_key)])
 
-    sys.stdout.write(tomlkit.dumps(doc).lstrip("\n"))
+    # a re-appended table keeps the blank lines it ended with, so each run of blank lines shrinks to one and the file has none at its ends
+    lines = tomlkit.dumps(doc).strip("\n").splitlines()
+    sys.stdout.write("".join(f"{line}\n" for line, after in zip(lines, lines[1:] + ["end"]) if line or after))
 
 if __name__ == "__main__":
     main()

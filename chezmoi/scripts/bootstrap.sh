@@ -54,7 +54,7 @@ fi
 
 # tools the modify_ scripts need, a GC-rooted build independent from home.nix and its apply order, rebuilt when its expression changes
 env="$HOME/.local/state/chezmoi/env"
-env_expr='with import <nixpkgs> {}; buildEnv { name = "chezmoi-env"; paths = [ jq (python3.withPackages (ps: [ ps.ruamel-yaml ps.tomlkit ])) ]; }'
+env_expr='with import <nixpkgs> {}; buildEnv { name = "chezmoi-env"; paths = [ jq (python3.withPackages (ps: [ ps.json5 ps.ruamel-yaml ps.tomlkit ])) ]; }'
 if [ ! -x "$env/bin/python3" ] || [ "$(cat "$env.nix" 2>/dev/null)" != "$env_expr" ]; then
   debug "building python and jq for the modify scripts"
   mkdir -p "$(dirname "$env")"

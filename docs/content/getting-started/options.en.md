@@ -36,7 +36,7 @@ and picks the [desktop applications](/deep-dive/tooling#desktop-applications) th
 - [`shell`](/deep-dive/shell): your main shell.
 - [`ide`](/deep-dive/editors): your editors (**IntelliJ IDEA** on Windows only).
 - [`gaming`](/deep-dive/tooling#desktop-applications): gaming apps and hardware monitoring tools (Windows with `home` only).
-- [`office.apps`](/deep-dive/tooling#desktop-applications): the **Office** apps, all of them with `soprasteria` and none with `home` by default (Windows only).
+- [`office.apps`](/deep-dive/tooling#desktop-applications): the **Office** apps (Windows only).
 - [`office.license`](/deep-dive/tooling#desktop-applications): your **Office** license, asked once you pick an app in `office.apps` (Windows only).
 
 ## Development tooling

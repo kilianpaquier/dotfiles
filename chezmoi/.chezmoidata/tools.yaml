@@ -3,6 +3,11 @@ profiles: [home, soprasteria]
 
 managers: [mise]
 
+ides: [intellij, vscode, zed]
+default_ides:
+  home: [vscode, zed]
+  soprasteria: [vscode]
+
 container_runtimes: [docker, podman]
 default_container_runtimes:
   home: [docker]

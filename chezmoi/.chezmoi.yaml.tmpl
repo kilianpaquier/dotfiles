@@ -34,7 +34,7 @@
   {{- $wsl = promptBoolOnce . "wsl" "Will you be using WSL" (dig "wsl" true .) }}
 {{- end }}
 
-{{- $ide := promptMultichoiceOnce . "ide" "What IDE are you using to develop" (list "intellij" "vscode" "zed") (list "vscode") }}
+{{- $ide := promptMultichoiceOnce . "ide" "What IDE are you using to develop" $data.ides (index $data.default_ides $profile) }}
 
 {{- $timezone := "UTC" }}
 {{- if eq $machine "server" }}

@@ -4,7 +4,8 @@ title: Editors and Git
 weight: 60
 ---
 
-Each editor you [pick during the install](/getting-started/options#shell-and-applications) is either installed or configured for remote use, as is **Git**.
+Each editor you [pick during the install](/getting-started/options#shell-and-applications), **VS Code** by default plus **Zed** with the `home` profile,
+is either installed or configured for remote use, as is **Git**.
 
 ## VS Code
 

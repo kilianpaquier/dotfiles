@@ -110,7 +110,7 @@ foreach ($id in $pinned) { winget pin add -e --id $id --nowarn | Out-Null }
 foreach ($id in $managed | Where-Object { $_ -notin $wanted -and $_ -in $installed }) {
   Write-Host "uninstalling $id"
   winget pin remove -e --id $id | Out-Null
-  winget uninstall -e -i --id $id
+  winget uninstall -e -i --all-versions --id $id
   Remove-Item -Path (Join-Path $state $id) -ErrorAction SilentlyContinue
 }
 

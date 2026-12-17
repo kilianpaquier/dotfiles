@@ -35,9 +35,10 @@ Once you've reviewed the changes `diff` shows, run the `apply` line.
 {{< tab name="Windows" >}}
 
 ```ps1
-iex "&{$(irm 'https://get.chezmoi.io/ps1')} -b '~/.local/bin' -- init --branch 'main' 'https://gitlab.com/kilianpaquier/dotfiles.git'"
-~/.local/bin/chezmoi.exe diff
-# ~/.local/bin/chezmoi.exe apply (raw 'chezmoi' binary can be used afterward)
+winget install -e --id twpayne.chezmoi
+chezmoi init --branch main https://gitlab.com/kilianpaquier/dotfiles.git
+chezmoi diff
+# chezmoi apply
 ```
 
 Once you've reviewed the changes `diff` shows, run the `apply` line.

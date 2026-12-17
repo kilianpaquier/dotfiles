@@ -53,7 +53,8 @@ sh -c "$(wget -qO- https://get.chezmoi.io)" -- -b $HOME/.local/bin init --branch
 ### Windows
 
 ```ps1
-iex "&{$(irm 'https://get.chezmoi.io/ps1')} -b '~/.local/bin' -- init --branch 'main' 'https://gitlab.com/kilianpaquier/dotfiles.git'"
-~/.local/bin/chezmoi.exe diff
-# ~/.local/bin/chezmoi.exe apply (raw 'chezmoi' binary can be used afterward)
+winget install -e --id twpayne.chezmoi
+chezmoi init --branch main https://gitlab.com/kilianpaquier/dotfiles.git
+chezmoi diff
+# chezmoi apply
 ```

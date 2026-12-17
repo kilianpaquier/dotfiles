@@ -2,13 +2,6 @@
 
 if ($env:CHEZMOI_DEBUG -eq '1') { $VerbosePreference = 'Continue' }
 
-$bin = Join-Path $HOME '.local\bin'
-$path = [Environment]::GetEnvironmentVariable('Path', 'User')
-if (($path -split ';') -notcontains $bin) {
-  Write-Verbose "adding $bin to the user Path"
-  [Environment]::SetEnvironmentVariable('Path', "$path;$bin".TrimStart(';'), 'User')
-}
-
 {{ includeTemplate "windows/winget-sync.ps1" . | trim }}
 
 {{- if .wsl }}

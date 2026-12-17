@@ -6,11 +6,12 @@ weight: 10
 
 For security and to stay non-intrusive, `chezmoi update` only pulls the changes for you to review before applying them.
 
-Running `chezmoi update --init` pulls the remote changes on top of your edits and regenerates your configuration,
+Running `chezmoi update` pulls the remote changes on top of your edits, then `chezmoi init` regenerates your configuration,
 asking only about options added since your last run.
 
 ```sh
-chezmoi update --init
+chezmoi update
+chezmoi init
 ```
 
 Then, `chezmoi diff` shows what `apply` would change.

@@ -60,7 +60,7 @@
         },
         "ponytail": {
             "source": {
-                "ref": "v5.3.3",
+                "ref": "v5.4.0",
                 "repo": "DietrichGebert/ponytail",
                 "source": "github"
             }

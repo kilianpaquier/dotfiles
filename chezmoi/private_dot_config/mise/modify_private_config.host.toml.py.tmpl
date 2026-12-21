@@ -29,12 +29,16 @@
   {{- $_ := set $wrappers "claude" (dict
     "command" (first $run)
     "args" (rest $run)
-    "env" (dict "ANTHROPIC_API_KEY" "" "ANTHROPIC_AUTH_TOKEN" "" "CLAUDE_CODE_OAUTH_TOKEN" "" "TMPDIR" (print "/tmp/claude-" .chezmoi.uid))) }}
+    "env" (dict
+        "ANTHROPIC_API_KEY" (get $tokens "ANTHROPIC_API_KEY")
+        "ANTHROPIC_AUTH_TOKEN" (get $tokens "ANTHROPIC_AUTH_TOKEN")
+        "CLAUDE_CODE_OAUTH_TOKEN" (get $tokens "CLAUDE_CODE_OAUTH_TOKEN")
+        "TMPDIR" (print "/tmp/claude-" .chezmoi.uid))) }}
 {{- end }}
 {{- if has "copilot" .ai.runtimes }}
   {{- $sort = append $sort (list "wrappers" "copilot" "env") }}
   {{- $run := concat $scope (list "{{ env.HOME }}/.local/share/mise/shims/copilot") }}
-  {{- $_ := set $wrappers "copilot" (dict "command" (first $run) "args" (rest $run) "env" (dict "COPILOT_GITHUB_TOKEN" "")) }}
+  {{- $_ := set $wrappers "copilot" (dict "command" (first $run) "args" (rest $run) "env" (dict "COPILOT_GITHUB_TOKEN" (get $tokens "COPILOT_GITHUB_TOKEN"))) }}
 {{- end }}
 {{- if has "opencode" .ai.runtimes }}
   {{- $sort = append $sort (list "wrappers" "opencode" "env") }}
@@ -42,7 +46,11 @@
   {{- $_ := set $wrappers "opencode" (dict
     "command" (first $run)
     "args" (rest $run)
-    "env" (dict "ANTHROPIC_API_KEY" "" "ANTHROPIC_AUTH_TOKEN" "" "CLAUDE_CODE_OAUTH_TOKEN" "" "COPILOT_GITHUB_TOKEN" "")) }}
+    "env" (dict
+        "ANTHROPIC_API_KEY" (get $tokens "ANTHROPIC_API_KEY")
+        "ANTHROPIC_AUTH_TOKEN" (get $tokens "ANTHROPIC_AUTH_TOKEN")
+        "CLAUDE_CODE_OAUTH_TOKEN" (get $tokens "CLAUDE_CODE_OAUTH_TOKEN")
+        "COPILOT_GITHUB_TOKEN" (get $tokens "COPILOT_GITHUB_TOKEN"))) }}
 {{- end }}
 {{- if has "pi" .ai.runtimes }}
   {{- $sort = append $sort (list "wrappers" "pi" "env") }}
@@ -50,7 +58,11 @@
   {{- $_ := set $wrappers "pi" (dict
     "command" (first $run)
     "args" (rest $run)
-    "env" (dict "ANTHROPIC_API_KEY" "" "ANTHROPIC_AUTH_TOKEN" "" "CLAUDE_CODE_OAUTH_TOKEN" "" "COPILOT_GITHUB_TOKEN" "")) }}
+    "env" (dict
+        "ANTHROPIC_API_KEY" (get $tokens "ANTHROPIC_API_KEY")
+        "ANTHROPIC_AUTH_TOKEN" (get $tokens "ANTHROPIC_AUTH_TOKEN")
+        "CLAUDE_CODE_OAUTH_TOKEN" (get $tokens "CLAUDE_CODE_OAUTH_TOKEN")
+        "COPILOT_GITHUB_TOKEN" (get $tokens "COPILOT_GITHUB_TOKEN"))) }}
 {{- end }}
 {{- if has "microsandbox" .ai.sandboxes }}
   {{- $sort = append $sort (list "wrappers" "msb" "env") }}

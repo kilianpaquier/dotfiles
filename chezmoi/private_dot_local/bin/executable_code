@@ -13,7 +13,7 @@ for dir in "$HOME"/.vscode-server/bin/*/bin/remote-cli; do
 done
 
 if [ ! -d "$remote_cli" ]; then
-  echo "No vscode-server installation found in '$HOME/.vscode-server/bin'" >&2
+  echo "no vscode-server installation found in '$HOME/.vscode-server/bin'" >&2
   exit 127
 fi
 

@@ -98,11 +98,11 @@
     },
 
     // Font Size
-    "agent_buffer_font_size": 13,
+    "agent_buffer_font_size": 13.5,
     // "agent_ui_font_size": 15,
-    "buffer_font_size": 14,
-    "git_commit_buffer_font_size": 13,
-    // "ui_font_size": 15,
+    "buffer_font_size": 13.5,
+    "git_commit_buffer_font_size": 13.5,
+    "ui_font_size": 15.5,
 
     // Extensions
     "auto_install_extensions": {
@@ -223,7 +223,29 @@
     },
     "languages": {
         "Git Commit": { "show_edit_predictions": false },
-        "Go": { "language_servers": ["gopls", "golangci-lint"] },
+        "Go": {
+            "inlay_hints": {
+                "enabled": true,
+                "show_background": false,
+                "show_other_hints": true,
+                "show_parameter_hints": true,
+                "show_type_hints": false,
+                "show_value_hints": true
+            },
+            "language_servers": ["gopls", "golangci-lint"]
+        },
+        "Java": {
+            "formatter": "language_server",
+            "inlay_hints": {
+                "enabled": true,
+                "show_background": false,
+                "show_other_hints": true,
+                "show_parameter_hints": true,
+                "show_type_hints": false,
+                "show_value_hints": true,
+            },
+            "preferred_line_length": 150,
+        },
         "JSON": { "tab_size": 4 },
         "JSONC": { "tab_size": 4 },
         "Markdown": { "tab_size": 2, "soft_wrap": "none" },
@@ -260,6 +282,20 @@
         "gopls": {
             "initialization_options": { "vulncheck": "Imports" },
         },
+        "jdtls": {
+            "initialization_options": {
+                "settings": {
+                    "java": {
+                        "autobuild": { "enabled": false },
+                        "compile": { "nullAnalysis": { "mode": "disabled" } },
+                        "configuration": { "updateBuildConfiguration": "disabled" },
+                        "import": { "maven": { "offline": { "enabled": true } } },
+                        "inlayHints": { "parameterNames": { "enabled": "literals" } },
+                        "jdt": { "ls": { "aspectjSupport": { "enabled": true } } },
+                    },
+                },
+            },
+        },
         "json-language-server": {
             "settings": {
                 "json": {
@@ -275,9 +311,17 @@
                 },
             },
         },
+        "terraform-ls": {
+            "initialization_options": { "ignoreSingleFileWarning": true },
+        },
         "yaml-language-server": {
             "settings": {
                 "yaml": {
+                    "disableSchemaDetection": [
+                        "**/.github/plumber.yml",
+                        "**/.gitlab/plumber.yml",
+                        "**/overlay.yml",
+                    ],
                     "schemas": {
                         "https://json.schemastore.org/github-workflow.json": "**/.github/workflows/*.yml",
                         "https://json.schemastore.org/github-action.json": "**/.github/actions/**/*.yml",

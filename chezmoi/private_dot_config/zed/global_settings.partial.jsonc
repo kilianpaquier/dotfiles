@@ -334,11 +334,10 @@
                         ],
                         "https://dependabot-gitlab.gitlab.io/dependabot/dependabot-gitlab-schema.json": "**/.gitlab/dependabot.yml",
                         "https://gitlab.com/gitlab-org/gitlab-foss/-/raw/master/app/assets/javascripts/editor/schema/ci.json": [
-                            ".gitlab-ci.yml",
                             ".gitlab-ci-diod.yml",
+                            ".gitlab-ci.yml",
                             "**/.gitlab/**/*.yml",
-                            "**/tbc-*/templates/**/*.yml",
-                            "**/templates/**/*.yml",
+                            "./templates/**/*.yml"
                         ],
                     },
                 },

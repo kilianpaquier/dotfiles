@@ -22,7 +22,8 @@ The `code` command opens files in your last **VS Code** window, even from a term
 
 ## Zed
 
-An installed [**Zed**](https://zed.dev) reads its theme, editor settings and key bindings from two files next to your own `settings.json`.
+An installed [**Zed**](https://zed.dev) reads its theme, editor settings and key bindings from two files next to your own `settings.json`,
+where the apply only turns off extension suggestions.
 
 For remote use, the apply merges these settings into your `settings.json`:
 

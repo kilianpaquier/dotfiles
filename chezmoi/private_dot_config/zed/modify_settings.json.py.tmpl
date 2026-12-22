@@ -1,3 +1,6 @@
+{{- if eq .machine.kind "desktop" }}
+{{- includeTemplate "scripts/json-merge.py" (dict "indent" 4 "set" (dict "suggest_extensions" false)) }}
+{{- else }}
 {{- $unset := list }}
 
 {{- $agents := dict "claude" "claude-acp" "copilot" "github-copilot-cli" "opencode" "opencode" "pi" "pi-acp" }}
@@ -20,10 +23,11 @@
     "terminal" (dict "shell" (dict "program" .shell)) }}
 {{- $set = merge $set (pick
     (include "private_dot_config/zed/global_settings.partial.jsonc" | fromJsonc)
-    "file_types" "git" "languages" "lsp" "session" "suggest_extensions") }}
+    "file_types" "git" "languages" "lsp" "session") }}
 
 {{- includeTemplate "scripts/json-merge.py" (dict
   "indent" 4
   "set" $set
   "sort" (list (list))
   "unset" $unset) }}
+{{- end }}

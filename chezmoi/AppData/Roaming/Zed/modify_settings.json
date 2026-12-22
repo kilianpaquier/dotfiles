@@ -1,0 +1,2 @@
+{{- /* chezmoi:modify-template */ -}}
+{{ fromJsonc (.chezmoi.stdin | default "{}") | setValueAtPath "suggest_extensions" false | toPrettyJson "    " -}}

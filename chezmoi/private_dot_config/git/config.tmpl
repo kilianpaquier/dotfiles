@@ -13,6 +13,15 @@
 	defaultbranch = main
 [push]
 	autoSetupRemote = true
+{{- if .git.signoff }}
+[hook "signoff"]
+	event = commit-msg
+	command = git interpret-trailers --in-place
+[trailer "signoff"]
+	key = Signed-off-by
+	ifexists = addIfDifferent
+	command = git var GIT_COMMITTER_IDENT | git check-mailmap --stdin
+{{- end }}
 {{- if .git.ssh }}
 [commit]
 	gpgsign = true

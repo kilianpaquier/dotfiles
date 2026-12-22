@@ -54,12 +54,14 @@
 {{- $container_engine := "" }}
 {{- $container_runtimes := list }}
 {{- $email := "" }}
+{{- $git_signoff := false }}
 {{- $git_ssh := false }}
 {{- $plugins := list }}
 {{- $sandboxes := list }}
 {{- if $dev }}
   {{- $email = promptStringOnce . "user.email" "What is your committer email" (dig "user" "email" "" .) }}
 
+  {{- $git_signoff = promptBoolOnce . "git.signoff" "Would you like to sign off commits with the Developer Certificate of Origin (DCO)" (dig "git" "signoff" true .) }}
   {{- $git_ssh = promptBoolOnce . "git.ssh" "Would you like to sign commits with your SSH key" (dig "git" "ssh" true .) }}
   {{- $agent_runtimes = promptMultichoiceOnce . "ai.runtimes" "Which agent runtimes will you be using" $data.agent_runtimes (index $data.default_agent_runtimes $profile) }}
 
@@ -161,6 +163,8 @@ data:
     username: {{ $username }}
 
   git:
+    # Whether to sign off commits with the DCO (Signed-off-by).
+    signoff: {{ $git_signoff }}
     # Whether to sign commits with the SSH key.
     ssh: {{ $git_ssh }}
   # Which IDEs to install ('intellij', 'vscode', 'zed').

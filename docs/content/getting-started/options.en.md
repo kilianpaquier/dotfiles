@@ -29,6 +29,7 @@ and picks the [desktop applications](/deep-dive/tooling#desktop-applications) th
 
 - [`user.username`](/usage/credentials#ssh-key): your name in commits and in the SSH key.
 - [`user.email`](/deep-dive/editors#git): your email in commits (workstation and server only).
+- [`git.signoff`](/deep-dive/editors#git): signs off commits with the [DCO](https://developercertificate.org) (workstation and server only).
 - [`git.ssh`](/usage/credentials#ssh-key): signs commits with your SSH key (workstation and server only).
 
 ## Shell and applications

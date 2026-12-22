@@ -41,10 +41,10 @@ The `~/.config/git/config` file holds these settings:
 - Your name and email.
 - The `main` default branch.
 - Remote branches created on the first push.
+- A [DCO](https://developercertificate.org) sign-off on commits, with each repository's own `user.name` and `user.email`, or those prompted at install when it sets none.
 - The [**gopass**](/usage/credentials#gopass-store) credential helper.
 
-A global ignore file also keeps agent local files and tool state out of every repository.
-To keep your own **Git** configuration, add `.config/git/config` to `~/.config/chezmoi/chezmoiignore`.
+The `~/.config/git/ignore` file keeps agent and tool state, as well as files named `*.local` or `*.local.*`, out of every repository.
 
 {{< /tab >}}
 {{< tab name="Windows" >}}

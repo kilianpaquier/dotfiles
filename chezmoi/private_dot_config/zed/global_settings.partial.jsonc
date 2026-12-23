@@ -250,6 +250,16 @@
         "JSONC": { "tab_size": 4 },
         "Markdown": { "tab_size": 2, "soft_wrap": "none" },
         "Plain Text": { "show_edit_predictions": false, "soft_wrap": "none" },
+        "Python": {
+            "inlay_hints": {
+                "enabled": true,
+                "show_background": false,
+                "show_other_hints": true,
+                "show_parameter_hints": true,
+                "show_type_hints": false,
+                "show_value_hints": true
+            }
+        },
         "Shell Script": {
             "formatter": {
                 "external": {

@@ -27,7 +27,14 @@
 
 {{- includeTemplate "scripts/json-merge.py" (dict
   "indent" 4
+  "inline" true
   "set" $set
-  "sort" (list (list))
+  "sort" (list
+    (list)
+    (list "agent_servers")
+    (list "file_types")
+    (list "git")
+    (list "languages")
+    (list "lsp"))
   "unset" $unset) }}
 {{- end }}

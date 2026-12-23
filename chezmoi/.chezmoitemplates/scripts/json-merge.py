@@ -1,4 +1,4 @@
-# Merges set into the JSON or JSONC file on stdin, where lists gain missing items and each override path replaces the file's value, then applies unset and sort.
+# Merges set into the JSON or JSONC file on stdin, where lists gain missing items and override paths replace values, then applies unset, sort and inline (one-line short values).
 
 import json
 import os
@@ -7,6 +7,16 @@ import sys
 from itertools import takewhile
 
 import json5
+
+INLINE_MAX = 60
+
+class InlineEncoder(json5.JSON5Encoder):
+    def encode(self, obj, seen, level, *, as_key):
+        text = super().encode(obj, seen, level, as_key=as_key)
+        line = " ".join(part.strip() for part in text.split("\n"))
+        if isinstance(obj, list):
+            line = f"[{line[2:-2]}]"
+        return line if level and len(line) <= INLINE_MAX else text
 
 def lookup(table, path):
     for key in path:
@@ -69,7 +79,10 @@ def main():
         return
 
     sys.stdout.write(head)
-    json.dump(doc, sys.stdout, indent=params["indent"], ensure_ascii=False)
+    if params.get("inline"):
+        json5.dump(doc, sys.stdout, cls=InlineEncoder, ensure_ascii=False, indent=params["indent"], quote_keys=True, trailing_commas=False)
+    else:
+        json.dump(doc, sys.stdout, indent=params["indent"], ensure_ascii=False)
 
     # keep the target's trailing newline as its tool wrote it (docker omits it), so a rewrite shows no diff
     if not body.strip() or body.endswith("\n"):

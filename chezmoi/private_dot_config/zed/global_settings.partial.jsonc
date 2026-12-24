@@ -17,25 +17,23 @@
         "dark": "Ayu Dark",
     },
     "theme_overrides": {
-        // Less orange, easier to read
+        // Mix of VS Code Dark 2026 and Dark Modern
         "Ayu Dark": {
             "background": "#191A1BFF",
-            "modified": "#E5BA7DFF",
             "panel.background": "#191A1BFF",
             "status_bar.background": "#191A1BFF",
             "syntax": {
-                "boolean": { "color": "#F07178FF" },
-                "constant": { "color": "#F07178FF" },
-                "function": { "color": "#DCDCAAFF" },
+                "boolean": { "color": "#569CD6FF" },
+                "constant": { "color": "#569CD6FF" },
+                "function": { "color": "#D2A8FFFF" },
+                "function.builtin": { "color": "#DCDCAAFF" },
                 "keyword": { "color": "#C586C0FF" },
-                "number": { "color": "#F07178FF" },
+                "number": { "color": "#569CD6FF" },
                 "operator": { "color": "#BFBDB6FF" },
-                "variable.parameter": { "color": "#BFBDB6FF" },
+                "variable.parameter": { "color": "#FFA657FF" },
             },
             "terminal.background": "#191A1BFF",
-            "text.muted": "#BFBFBFFF",
             "title_bar.background": "#191A1BFF",
-            "version_control.word_deleted": "#EF71774D",
         },
     },
 
@@ -183,7 +181,8 @@
     "languages": {
         "Git Commit": { "show_edit_predictions": false },
         "Go": {
-            "language_servers": ["gopls", "golangci-lint"]
+            "language_servers": ["gopls", "golangci-lint"],
+            "semantic_tokens": "combined",
         },
         "Java": {
             "formatter": "language_server",
@@ -208,6 +207,14 @@
             "tab_size": 2,
         },
         "YAML": { "tab_size": 2 },
+    },
+    "global_lsp_settings": {
+        "semantic_token_rules": [
+            // White struct fields, without changing YAML and JSON keys
+            { "token_type": "property", "style": ["variable"] },
+            // Keep the escape sequences of the grammar
+            { "token_type": "string" },
+        ],
     },
     "lsp": {
         "golangci-lint": {

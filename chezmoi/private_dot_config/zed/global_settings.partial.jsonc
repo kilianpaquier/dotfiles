@@ -19,7 +19,10 @@
     "theme_overrides": {
         // Less orange, easier to read
         "Ayu Dark": {
+            "background": "#191A1BFF",
             "modified": "#E5BA7DFF",
+            "panel.background": "#191A1BFF",
+            "status_bar.background": "#191A1BFF",
             "syntax": {
                 "boolean": { "color": "#F07178FF" },
                 "constant": { "color": "#F07178FF" },
@@ -29,7 +32,9 @@
                 "operator": { "color": "#BFBDB6FF" },
                 "variable.parameter": { "color": "#BFBDB6FF" },
             },
+            "terminal.background": "#191A1BFF",
             "text.muted": "#BFBFBFFF",
+            "title_bar.background": "#191A1BFF",
             "version_control.word_deleted": "#EF71774D",
         },
     },

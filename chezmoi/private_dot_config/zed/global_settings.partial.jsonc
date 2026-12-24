@@ -33,6 +33,7 @@
                 "variable.parameter": { "color": "#FFA657FF" },
             },
             "terminal.background": "#191A1BFF",
+            "text.muted": "#BFBFBFFF",
             "title_bar.background": "#191A1BFF",
         },
     },

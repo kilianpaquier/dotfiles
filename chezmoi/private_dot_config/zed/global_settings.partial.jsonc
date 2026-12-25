@@ -211,6 +211,8 @@
     },
     "global_lsp_settings": {
         "semantic_token_rules": [
+            // Keep import paths in one color
+            { "token_type": "namespace" },
             // White struct fields, without changing YAML and JSON keys
             { "token_type": "property", "style": ["variable"] },
             // Keep the escape sequences of the grammar

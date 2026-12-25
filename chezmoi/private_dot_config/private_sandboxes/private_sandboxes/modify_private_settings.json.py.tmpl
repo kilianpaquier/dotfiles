@@ -1,5 +1,6 @@
 {{- $set := dict
   "env.rememberHostCommands" true
+  "feature.optional-login" (dict "enabled" true)
   "feature.ssh" (dict "enabled" true)
   "kit.shortcuts.shell" (joinPath .chezmoi.homeDir ".sbx/kits/shell")
   "telemetry.disabled" true }}

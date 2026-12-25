@@ -34,11 +34,6 @@ debug "loading the sandbox image in msb"
 
 {{- if has "sbx" .ai.sandboxes }}
 
-if ! sbx diagnose --json | jq -e '.checks[] | select(.id == "authentication") | .status == "pass"' >/dev/null; then
-  info "sbx isn't signed in to Docker, sign in to continue"
-  sbx login
-fi
-
 # sbx builds its kits with docker, which needs the image the main engine built
 if [ "$engine" != docker ]; then
   debug "loading the sandbox image in docker"

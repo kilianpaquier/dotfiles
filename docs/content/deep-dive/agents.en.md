@@ -30,7 +30,7 @@ though starting it through a sandbox also shields your files and the network fro
 | `rules`                | Instructions       | [reins](https://github.com/kilianpaquier/reins/tree/HEAD/plugins/rules/.apm/instructions)                         | `reins-rules` in `ai.plugins`                |
 | `codegraph`            | Hooks, MCP, skills | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/codegraph)                        | `codegraph` in `tools.mise`                  |
 | `context7`             | Hooks, MCP, skills | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/context7)                         | `context7` in `tools.mise`                   |
-| `dcg`                  | Hooks              | [one-for-all](https://github.com/kilianpaquier/ai-integration/tree/HEAD/plugins/dcg)                              | `destructive-command-guard` in `tools.mise`  |
+| `dcg`                  | Hooks              | [reins](https://github.com/kilianpaquier/reins/tree/HEAD/plugins/dcg)                                             | `destructive-command-guard` in `tools.mise`  |
 | `mempalace`            | Hooks, MCP, skills | [mempalace](https://github.com/mempalace/mempalace/tree/HEAD/.claude-plugin)                                      | `mempalace` in `tools.mise`                  |
 | `go`                   | Skills             | [go-skills](https://github.com/spf13/go-skills/tree/HEAD/go)                                                      | `go` in `tools.mise`                         |
 | `k8s-debug`            | Skills             | [cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills/tree/HEAD/devops-skills-plugin/skills/k8s-debug) | `k8s` in `tools.mise`                        |

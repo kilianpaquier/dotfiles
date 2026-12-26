@@ -41,12 +41,12 @@ EOF
 
 ENV \
   CLAUDE_CODE_SANDBOXED=1 \
-  DCG_CONFIG=/home/agent/.config/dcg/sandbox.toml \
   MISE_DISABLE_TOOLS=agentsview,apm,cosign,herdr,incus,mempalace,microsandbox,sbx,srt \
   MISE_ENV=sandbox \
   # Use a subdirectory of the each sandbox mount to avoid lost+found issue
   MISE_INSTALLS_DIR=/home/agent/.local/share/mise/installs/sandbox \
-  PATH=/home/agent/.local/share/mise/shims:$PATH
+  PATH=/home/agent/.local/share/mise/shims:$PATH \
+  REINS_DCG_PROFILE=sandbox
 
 COPY --link --from=mise /usr/local/bin/mise /usr/local/bin/mise
 

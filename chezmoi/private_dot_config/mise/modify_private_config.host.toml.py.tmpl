@@ -74,7 +74,7 @@
   {{- $_ := set $wrappers "srt" (dict
     "command" (first $run)
     "args" (rest $run)
-    "env" (merge (dict "DCG_CONFIG" "{{ env.HOME }}/.config/dcg/sandbox.toml" "MISE_ENV" "sandbox") $tokens)) }}
+    "env" (merge (dict "MISE_ENV" "sandbox" "REINS_DCG_PROFILE" "host") $tokens)) }}
 {{- end }}
 
 {{- $unset := list }}

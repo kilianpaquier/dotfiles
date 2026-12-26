@@ -180,7 +180,7 @@
         "YAML": ["*.yaml.tmpl", "*.yml.tmpl", "*.yml.part.tmpl"],
     },
     "languages": {
-        "Git Commit": { "show_edit_predictions": false },
+        "Git Commit": { "show_edit_predictions": false, "soft_wrap": "none" },
         "Go": {
             "language_servers": ["gopls", "golangci-lint"],
             "semantic_tokens": "combined",

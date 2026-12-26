@@ -4,8 +4,9 @@ disabled_allowlist = true
 
 [general]
 fail_closed = true
+max_command_bytes = 750 # refuses long inline scripts, which nobody can review
 self_heal_hook = false # the dcg@one-for-all plugin owns the hook registration
-unverified_decision = "ask"
+unverified_decision = "deny"
 
 [history]
 enabled = true
@@ -87,7 +88,7 @@ custom_paths = [
 "chezmoi.git:git-ref-write" = "ask" # Creates, renames or deletes branches and tags
 "chezmoi.git:git-reflog-write" = "ask" # Deletes or expires reflog entries
 "chezmoi.git:git-remote-write" = "ask" # Adds, changes or removes remotes
-"chezmoi.git:git-stage-sync" = "ask" # Stages files, or fetches or pushes over the network
+"chezmoi.git:git-stage-sync" = "ask" # Stages files, or fetches over the network
 "chezmoi.git:git-stash-write" = "ask" # Creates, applies or drops a stash
 "chezmoi.git:git-submodule-write" = "ask" # Fetches, rewires or runs code in submodules
 "chezmoi.git:git-transport-exec" = "ask" # Runs a command or writes outside the new tree through a clone, archive or ls-remote option
@@ -117,6 +118,8 @@ custom_paths = [
 "chezmoi.package_managers:pnpm-write" = "ask" # Mutates pnpm dependencies
 "chezmoi.package_managers:uv-run" = "ask" # Runs a script or command in the project environment, after syncing it
 "chezmoi.package_managers:uv-write" = "ask" # Changes the uv project, its environment, its tools or its interpreters
+"chezmoi.remote_writes:git-push" = "ask" # Pushes over the network
+"chezmoi.remote_writes:image-push" = "ask" # Pushes an image or a chart to a registry
 
 # severity: medium
 "chezmoi.build_tools:just-run" = "log" # Runs a justfile recipe

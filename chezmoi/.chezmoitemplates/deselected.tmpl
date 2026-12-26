@@ -99,6 +99,10 @@ AppData
 .config/dcg
 {{- end }}
 
+{{- if or (not (has "opentofu" $data.tools.mise)) (has "terraform" $data.tools.mise) }}
+.config/dcg/packs/opentofu.yaml
+{{- end }}
+
 {{- if or (eq (len $data.ai.runtimes) 0) (not (has "rtk" $data.tools.mise)) }}
 .config/rtk
 {{- end }}

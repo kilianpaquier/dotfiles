@@ -1,0 +1,76 @@
+# Read in place of config.toml inside the sandboxes, through DCG_CONFIG, to ask before a write to a remote and leave local commands free
+
+[agents.default]
+trust_level = "low"
+disabled_allowlist = true
+
+[general]
+fail_closed = true
+max_command_bytes = 750 # refuses long inline scripts, which nobody can review
+self_heal_hook = false # the dcg@one-for-all plugin owns the hook registration
+unverified_decision = "deny"
+
+[history]
+enabled = false # srt can't write ~/.local/state/dcg
+
+[packs]
+enabled = [
+    "cicd.github_actions",
+    "cicd.gitlab_ci",
+    "cloud",
+    "dns",
+    "infrastructure",
+    "kubernetes",
+    "messaging.kafka",
+    "messaging.rabbitmq",
+    "monitoring",
+    "package_managers",
+    "platform.github",
+    "platform.gitlab",
+    "remote",
+    "search.elasticsearch",
+    "search.opensearch",
+    "secrets",
+    "storage"
+]
+custom_paths = [
+    "~/.config/dcg/packs/dcg.yaml",
+    "~/.config/dcg/packs/github.yaml",
+    "~/.config/dcg/packs/gitlab.yaml",
+    "~/.config/dcg/packs/remote-writes.yaml"
+]
+
+[policy]
+default_mode = "ask"
+
+# local commands, from the core packs that dcg can't turn off and from packs that mix local and remote rules
+[policy.packs]
+"core.filesystem" = "log"
+"core.git" = "log"
+"heredoc.posix" = "log"
+"heredoc.shell" = "log"
+"package_managers" = "log"
+"system.disk" = "log"
+
+[policy.rules]
+# severity: critical
+"chezmoi.dcg:dcg-relax" = "deny" # default_mode would relax it to ask
+
+# severity: high
+"package_managers:cargo-publish" = "ask" # cargo publish releases a crate to crates.io. Use --dry-run first.
+"package_managers:cargo-yank" = "ask" # cargo yank marks a version as unavailable. This can break dependent projects.
+"package_managers:gem-push" = "ask" # gem push releases a gem to rubygems.org. Verify before publishing.
+"package_managers:gem-yank" = "ask" # gem yank removes a published version from rubygems.org. This can break dependent projects.
+"package_managers:gradle-publish" = "ask" # gradle publish uploads artifacts. Use --dry-run first when possible.
+"package_managers:maven-deploy" = "ask" # mvn deploy publishes artifacts to a remote repository. Verify target repository.
+"package_managers:maven-release-perform" = "ask" # mvn release:perform publishes a release. Verify version and repository.
+"package_managers:npm-publish" = "ask" # npm publish releases a package publicly. Use --dry-run first.
+"package_managers:npm-unpublish" = "ask" # npm unpublish removes a published package. This can break dependent projects.
+"package_managers:nuget-delete" = "ask" # nuget delete removes a published package version. This can break dependent projects.
+"package_managers:pnpm-publish" = "ask" # pnpm publish releases a package publicly.
+"package_managers:poetry-publish" = "ask" # poetry publish releases a package. Use --dry-run first.
+"package_managers:yarn-publish" = "ask" # yarn publish releases a package publicly. Verify package.json first.
+
+# severity: low
+"chezmoi.github:gh-api-read" = "log" # gh api call defaulting to or explicitly using GET
+"chezmoi.gitlab:glab-api-read" = "log" # glab api call defaulting to or explicitly using GET

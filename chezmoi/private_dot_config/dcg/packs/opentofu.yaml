@@ -1,0 +1,32 @@
+schema_version: 1
+
+id: chezmoi.opentofu
+name: opentofu
+version: 0.0.0
+description: Terraform commands that OpenTofu replaces.
+
+# gates pattern evaluation: dcg skips this pack entirely unless one of these appears in the command
+keywords:
+  - terraform
+  - tf
+
+destructive_patterns:
+  # any terraform call, but not a path or an argument that only names it
+  - name: terraform-any
+    pattern: "(?<![\\w-])(?:terraform|tf)(?![\\w-])"
+    executables:
+      - bwrap
+      - srt
+      - terraform
+      - tf
+    severity: critical
+    description: Use tofu instead of terraform, with the same subcommand and arguments
+    explanation: &tofu OpenTofu replaces Terraform on this machine, and tofu reads the same files.
+  # any terraform call behind the rtk prefix, which dcg reads as a call of rtk
+  - name: rtk-terraform
+    pattern: "(?<![\\w-])rtk(?:\\s+(?:-\\S*|bypass|env|err|nice|nohup|proxy|run|summary|test|time|timeout|\\d+[smhd]?|\\w+=\\S*))*\\s+[\"']?(?:\\S*/)?(?:terraform|tf)(?![^\\s\"';&|)])"
+    executables:
+      - rtk
+    severity: critical
+    description: Use tofu instead of terraform, with the same subcommand and arguments
+    explanation: *tofu

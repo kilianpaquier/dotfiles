@@ -14,17 +14,29 @@ destructive_patterns:
   # a container option that drops the isolation from the host
   - name: container-escape
     pattern: "(?<![\\w-])(?:docker|podman)\\b[^;&|\\n]*\\s(?:--privileged|--pid[=\\s]host|--userns[=\\s]host|--ipc[=\\s]host|--net(?:work)?[=\\s]host|--cap-add|--device|--security-opt[=\\s]\\S*(?:unconfined|label[=:]disable))(?![\\w-])"
+    executables: &containers
+      - bwrap
+      - docker
+      - docker-buildx
+      - docker-compose
+      - podman
+      - podman-compose
+      - podman-remote
+      - rtk
+      - srt
     severity: high
     description: Drops the isolation of the container from the host
 
   # a bind mount of the host root, the home directory or a system directory (-v, --volume)
   - name: container-bind-host
-    pattern: "(?<![\\w-])(?:docker|podman)\\b[^;&|\\n]*\\s(?:-v|--volume)(?:=|\\s*)[\\\"']?(?!(?:~/workspaces|/home/[^/\\s\"']+/workspaces|/tmp)(?:[/:,\\s\"']|$))(?:/|~|\\$HOME|\\$\\{HOME\\})"
+    pattern: "(?<![\\w-])(?:docker|podman)\\b[^;&|\\n]*\\s(?:-[A-Za-z]*v|--volume)(?:=|\\s*)[\\\"']?(?!(?![^\\s:,]*\\.\\.)(?:(?:~|/home/[^/\\s\"']+|\\$HOME|\\$\\{HOME\\})/workspaces|/tmp)[\"']?(?:[/:,\\s]|$))(?:/|~|\\$HOME|\\$\\{HOME\\})"
+    executables: *containers
     severity: high
     description: Bind mounts a host directory other than the workspaces
 
   # a bind mount of the host root, the home directory or a system directory (--mount)
   - name: container-mount-host
-    pattern: "(?<![\\w-])(?:docker|podman)\\b[^;&|\\n]*\\s--mount(?:=|\\s+)[\\\"']?[^\\s\\\"']*?(?:source|src)=(?!(?:~/workspaces|/home/[^/\\s\"']+/workspaces|/tmp)(?:[/:,\\s\"']|$))(?:/|~|\\$HOME|\\$\\{HOME\\})"
+    pattern: "(?<![\\w-])(?:docker|podman)\\b[^;&|\\n]*\\s--mount(?:=|\\s+)[\\\"']?[^\\s\\\"']*?(?:source|src)=[\"']?(?!(?![^\\s:,]*\\.\\.)(?:(?:~|/home/[^/\\s\"']+|\\$HOME|\\$\\{HOME\\})/workspaces|/tmp)[\"']?(?:[/:,\\s]|$))(?:/|~|\\$HOME|\\$\\{HOME\\})"
+    executables: *containers
     severity: high
     description: Bind mounts a host directory other than the workspaces

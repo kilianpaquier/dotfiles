@@ -35,116 +35,213 @@ destructive_patterns:
   # runs an arbitrary package binary, where x only counts right after the tool
   - name: bun-exec
     pattern: "(?<![\\w-])bun(?:\\s+x(?:\\s|$)|\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:exec|create)\\b)"
+    executables: &bun
+      - bun
+      - bwrap
+      - rtk
+      - srt
     severity: critical
     description: Runs an arbitrary package binary
+    explanation: &installed Use a tool that is already installed, or ask the user to run or install the package.
   # runs an arbitrary package binary
   - name: bunx
     pattern: "(?<![\\w-])bunx\\b"
+    executables:
+      - bunx
+      - bwrap
+      - srt
     severity: critical
     description: Runs an arbitrary package binary
+    explanation: *installed
+  # any bunx call behind the rtk prefix, which dcg reads as a call of rtk
+  - name: rtk-bunx
+    pattern: "(?<![\\w-])rtk(?:\\s+(?:-\\S*|bypass|env|err|nice|nohup|proxy|run|summary|test|time|timeout|\\d+[smhd]?|\\w+=\\S*))*\\s+[\"']?(?:\\S*/)?bunx(?![^\\s\"';&|)])"
+    executables:
+      - rtk
+    severity: critical
+    description: Runs an arbitrary package binary
+    explanation: *installed
   # runs an arbitrary package binary
   - name: npm-exec
     pattern: "(?<![\\w-])npm(?:\\s+x(?:\\s|$)|\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:(?:exec|create)\\b|init(?:\\s+-\\S+)*\\s+[^-\\s]))"
+    executables: &npm
+      - bwrap
+      - corepack
+      - npm
+      - rtk
+      - srt
     severity: critical
     description: Runs an arbitrary package binary
+    explanation: *installed
+  # unscoped, since dcg reads npx as a launcher of the command it runs
   # runs an arbitrary package binary
   - name: npx
     pattern: "(?<![\\w-])npx\\b"
     severity: critical
     description: Runs an arbitrary package binary
+    explanation: *installed
   # runs an arbitrary package binary
   - name: pnpm-dlx
     pattern: "(?<![\\w-])pnpm\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:dlx|exec|create)\\b"
+    executables: &pnpm
+      - bwrap
+      - corepack
+      - pnpm
+      - rtk
+      - srt
     severity: critical
     description: Runs an arbitrary package binary
+    explanation: *installed
   # downloads and runs an arbitrary package
   - name: uv-tool-run
     pattern: "(?<![\\w-])uv\\s+tool\\s+run\\b"
+    executables: &uv
+      - bwrap
+      - python
+      - python3
+      - rtk
+      - srt
+      - uv
     severity: critical
     description: Downloads and runs an arbitrary package
+    explanation: *installed
   # downloads and runs an arbitrary package
   - name: uvx
     pattern: "(?<![\\w-])uvx\\b"
+    executables:
+      - bwrap
+      - srt
+      - uvx
     severity: critical
     description: Downloads and runs an arbitrary package
+    explanation: *installed
+  # any uvx call behind the rtk prefix, which dcg reads as a call of rtk
+  - name: rtk-uvx
+    pattern: "(?<![\\w-])rtk(?:\\s+(?:-\\S*|bypass|env|err|nice|nohup|proxy|run|summary|test|time|timeout|\\d+[smhd]?|\\w+=\\S*))*\\s+[\"']?(?:\\S*/)?uvx(?![^\\s\"';&|)])"
+    executables:
+      - rtk
+    severity: critical
+    description: Downloads and runs an arbitrary package
+    explanation: *installed
   # downloads and runs an arbitrary package
   - name: pipx-run
     pattern: "(?<![\\w-])pipx\\s+run\\b"
+    executables: &pipx
+      - bwrap
+      - pipx
+      - python
+      - python3
+      - rtk
+      - srt
     severity: critical
     description: Downloads and runs an arbitrary package
+    explanation: *installed
   # fetches and runs an arbitrary derivation
   - name: nix-run
     pattern: "(?<![\\w-])nix\\s+run\\b"
+    executables:
+      - bwrap
+      - nix
+      - rtk
+      - srt
     severity: critical
     description: Fetches and runs an arbitrary derivation
+    explanation: *installed
 
   # wipes the shared module download cache for every project
   - name: go-clean-modcache
     pattern: "(?<![\\w-])go\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+clean\\b[^;&|\\n]*\\s-{1,2}modcache\\b"
+    executables: &go
+      - bwrap
+      - go
+      - rtk
+      - srt
     severity: critical
     description: Wipes the shared module download cache for every project
+    explanation: Run go clean with -cache or -testcache for a stale build, since both keep the downloaded modules.
 
   # mutates bun dependencies or registry state
   - name: bun-write
     pattern: "(?<![\\w-])bun\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:a|add|i|init|install|link|pm\\s+cache\\s+rm|publish|remove|rm|unlink|up|update|upgrade)\\b"
+    executables: *bun
     severity: high
     description: Mutates bun dependencies or registry state
   # destructive package script
   - name: bun-run-destructive
     pattern: "(?<![\\w-])bun\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+run\\b[^;&|\\n]*?\\s\\S*(?:clean|delete|deploy|destroy|drop|install|publish|purge|push|release|reset|uninstall|wipe)"
+    executables: *bun
     severity: high
     description: Destructive package script
   # mutates npm dependencies
   - name: npm-write
     pattern: "(?<![\\w-])npm\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:add|ci|cit|dedupe|ddp|i|init|install|install-ci-test|install-test|it|link|ln|prune|r|rm|un|uninstall|unlink|up|update|upgrade)\\b"
+    executables: *npm
     severity: high
     description: Mutates npm dependencies
   # destructive package script
   - name: npm-run-destructive
     pattern: "(?<![\\w-])npm\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:run|run-script|rum|urn)\\b[^;&|\\n]*?\\s\\S*(?:clean|delete|deploy|destroy|drop|install|publish|purge|push|release|reset|uninstall|wipe)"
+    executables: *npm
     severity: high
     description: Destructive package script
   # mutates pnpm dependencies
   - name: pnpm-write
     pattern: "(?<![\\w-])pnpm\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:add|dedupe|i|import|init|install|install-test|it|link|ln|prune|remove|rm|un|uninstall|unlink|up|update|upgrade)\\b"
+    executables: *pnpm
     severity: high
     description: Mutates pnpm dependencies
   # destructive package script
   - name: pnpm-run-destructive
     pattern: "(?<![\\w-])pnpm\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+run\\b[^;&|\\n]*?\\s\\S*(?:clean|delete|deploy|destroy|drop|install|publish|purge|push|release|reset|uninstall|wipe)"
+    executables: *pnpm
     severity: high
     description: Destructive package script
   # runs a script or command in the project environment, after syncing it (which installs)
   - name: uv-run
     pattern: "(?<![\\w-])uv\\s+run\\b"
+    executables: *uv
     severity: high
     description: Runs a script or command in the project environment, after syncing it
 
+  # unscoped, since a versioned interpreter (python3.14) runs pip too
   # installs, removes or downloads python packages
   - name: pip-write
-    pattern: "(?<![\\w-])(?:pip3?|python3?\\s+-m\\s+pip)\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:download|install|uninstall|wheel)\\b"
+    pattern: "(?<![\\w-])(?:pip[\\d.]*|python[\\d.]*\\s+-m\\s+pip)\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:download|install|uninstall|wheel)\\b"
     severity: high
     description: Installs, removes or downloads python packages
   # installs, removes or upgrades pipx applications
   - name: pipx-write
     pattern: "(?<![\\w-])pipx\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:ensurepath|inject|install|install-all|reinstall|reinstall-all|uninstall|uninstall-all|upgrade|upgrade-all)\\b"
+    executables: *pipx
     severity: high
     description: Installs, removes or upgrades pipx applications
   # changes the uv project, its environment, its tools or its interpreters
   - name: uv-write
     pattern: "(?<![\\w-])uv\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:add|build|init|lock|publish|remove|sync|cache\\s+(?:clean|prune)|pip\\s+(?:compile|install|sync|uninstall)|python\\s+(?:install|uninstall|upgrade)|self\\s+update|tool\\s+(?:install|uninstall|upgrade))\\b"
+    executables: *uv
     severity: high
     description: Changes the uv project, its environment, its tools or its interpreters
   # installs, removes or publishes rust crates
   - name: cargo-write
-    pattern: "(?<![\\w-])cargo\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:add|fetch|install|login|owner|publish|remove|uninstall|update|vendor|yank)\\b"
+    pattern: "(?<![\\w-])cargo\\b(?:\\s+\\+\\S+)?(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:add|fetch|install|login|owner|publish|remove|uninstall|update|vendor|yank)\\b"
+    executables:
+      - bwrap
+      - cargo
+      - rtk
+      - srt
     severity: high
     description: Installs, removes or publishes rust crates
   # installs, removes or publishes ruby gems
   - name: gem-write
     pattern: "(?<![\\w-])gem\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:cleanup|install|push|uninstall|update|yank)\\b"
+    executables:
+      - bwrap
+      - gem
+      - rtk
+      - srt
     severity: high
     description: Installs, removes or publishes ruby gems
+  # unscoped, since dcg reads mise exec as the command it runs
   # installs, upgrades or removes mise tools, or changes mise settings and trust
   - name: mise-write
     pattern: "(?<![\\w-])mise\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:alias\\s+set|exec|generate|i|implode|install|link|lock|pin|plugins?\\s+(?:add|install|remove|uninstall|update)|prune|rm|self-update|set|settings\\s+set|sync|trust|u|uninstall|unpin|unset|up|upgrade|use|x)\\b"
@@ -153,37 +250,52 @@ destructive_patterns:
   # installs, builds or removes nix packages
   - name: nix-write
     pattern: "(?<![\\w-])(?:nix\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:build|copy|develop|env|flake\\s+(?:lock|update)|profile\\s+(?:install|remove|rollback|upgrade|wipe-history)|shell|store\\s+(?:delete|gc|repair))|nix-(?:channel(?!\\s+--list(?![\\w-]))|collect-garbage|env(?!\\s+(?:-q|--query)(?![\\w-]))|store(?!\\s+(?:-q|--query|--verify-path|--read-log|-l)(?![\\w-]))))\\b"
+    executables:
+      - bwrap
+      - nix
+      - nix-channel
+      - nix-collect-garbage
+      - nix-env
+      - nix-store
+      - rtk
+      - srt
     severity: high
     description: Installs, builds or removes nix packages
 
   # installs a binary or fetches a dependency, which the agent leaves to the user
   - name: go-install-get
     pattern: "(?<![\\w-])go\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:get|install)\\b"
+    executables: *go
     severity: high
     description: Installs a binary or fetches a dependency
   # writes the go env file
   - name: go-env-write
     pattern: "(?<![\\w-])go\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+env\\s+-[wu]\\b"
+    executables: *go
     severity: high
     description: Writes the go env file
   # fetches dependencies or rewrites go.mod
   - name: go-mod-write
     pattern: "(?<![\\w-])go\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+mod\\s+(?:download|edit|init)\\b"
+    executables: *go
     severity: high
     description: Fetches dependencies or rewrites go.mod
 
   # runs a package script
   - name: bun-run
     pattern: "(?<![\\w-])bun\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+run\\b"
+    executables: *bun
     severity: medium
     description: Runs a package script
   # runs a package script
   - name: npm-run
     pattern: "(?<![\\w-])npm\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:run|run-script|rum|urn|start|stop|test|t|restart)\\b"
+    executables: *npm
     severity: medium
     description: Runs a package script
   # runs a package script
   - name: pnpm-run
     pattern: "(?<![\\w-])pnpm\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(?:run|start|test|t)\\b"
+    executables: *pnpm
     severity: medium
     description: Runs a package script

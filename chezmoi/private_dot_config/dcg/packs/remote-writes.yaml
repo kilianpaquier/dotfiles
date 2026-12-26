@@ -1,0 +1,41 @@
+schema_version: 1
+
+id: chezmoi.remote_writes
+name: remote-writes
+version: 0.0.0
+description: Pushes of git commits, container images and helm charts to a remote.
+
+# gates pattern evaluation: dcg skips this pack entirely unless one of these appears in the command
+keywords:
+  - docker
+  - git
+  - helm
+  - podman
+
+destructive_patterns:
+  # pushes over the network, a dry run passes
+  - name: git-push
+    pattern: "(?<![\\w.-])git(?:\\s+(?:(?:-[Cc]|--(?:attr-source|config-env|git-dir|namespace|super-prefix|work-tree))(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+)|\\s+(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))|(?!(?:-[Cc]|--(?:attr-source|config-env|git-dir|namespace|super-prefix|work-tree))(?=[\\s=]|$))-{1,2}[A-Za-z][\\w-]*(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))?))*\\s+(?:push|send-email|send-pack|(?:lfs|subtree)\\s+push|svn\\s+dcommit)(?![\\w-])(?!\\s+(?:-n|--dry-run)(?![\\w-]))"
+    executables:
+      - bwrap
+      - git
+      - rtk
+      - srt
+    severity: high
+    description: Pushes over the network
+  # pushes an image or a chart to a registry
+  - name: image-push
+    pattern: "(?<![\\w-])(?:docker(?:-buildx|-compose)?|podman(?:-compose|-remote)?)\\b[^;&|\\n]*\\s(?:push|--push)(?![\\w-])|(?<![\\w-])helm\\b(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+push(?![\\w-])"
+    executables:
+      - bwrap
+      - docker
+      - docker-buildx
+      - docker-compose
+      - helm
+      - podman
+      - podman-compose
+      - podman-remote
+      - rtk
+      - srt
+    severity: high
+    description: Pushes an image or a chart to a registry

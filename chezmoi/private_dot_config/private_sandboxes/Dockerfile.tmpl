@@ -26,7 +26,7 @@ RUN mkdir -p {{ dir .chezmoi.homeDir }} && ln -s /home/agent {{ .chezmoi.homeDir
 # Claude settings the VMs enforce over the user ones.
 COPY <<EOF /etc/claude-code/managed-settings.d/20-sandbox.json
 {
-    "enabledPlugins": { "dcg@one-for-all": false, "mempalace@mempalace": false },
+    "enabledPlugins": { "mempalace@mempalace": false },
     "permissions": { "defaultMode": "bypassPermissions" },
     "skipDangerousModePermissionPrompt": true
 }
@@ -35,13 +35,14 @@ EOF
 # Copilot settings the VMs enforce over the user ones.
 COPY <<EOF /etc/github-copilot/managed-settings.json
 {
-    "enabledPlugins": { "dcg@one-for-all": false, "mempalace@mempalace": false }
+    "enabledPlugins": { "mempalace@mempalace": false }
 }
 EOF
 
 ENV \
   CLAUDE_CODE_SANDBOXED=1 \
-  MISE_DISABLE_TOOLS=agentsview,apm,cosign,destructive-command-guard,herdr,incus,mempalace,microsandbox,sbx,srt \
+  DCG_CONFIG=/home/agent/.config/dcg/sandbox.toml \
+  MISE_DISABLE_TOOLS=agentsview,apm,cosign,herdr,incus,mempalace,microsandbox,sbx,srt \
   MISE_ENV=sandbox \
   # Use a subdirectory of the each sandbox mount to avoid lost+found issue
   MISE_INSTALLS_DIR=/home/agent/.local/share/mise/installs/sandbox \

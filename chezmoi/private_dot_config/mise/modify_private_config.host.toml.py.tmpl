@@ -71,7 +71,10 @@
 {{- if has "srt" .ai.sandboxes }}
   {{- $sort = append $sort (list "wrappers" "srt" "env") }}
   {{- $run := concat $scope (list "{{ env.HOME }}/.local/share/mise/shims/srt") }}
-  {{- $_ := set $wrappers "srt" (dict "command" (first $run) "args" (rest $run) "env" (merge (dict "MISE_ENV" "sandbox") $tokens)) }}
+  {{- $_ := set $wrappers "srt" (dict
+    "command" (first $run)
+    "args" (rest $run)
+    "env" (merge (dict "DCG_CONFIG" "{{ env.HOME }}/.config/dcg/sandbox.toml" "MISE_ENV" "sandbox") $tokens)) }}
 {{- end }}
 
 {{- $unset := list }}

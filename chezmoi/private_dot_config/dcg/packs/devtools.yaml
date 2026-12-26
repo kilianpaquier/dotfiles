@@ -15,18 +15,31 @@ destructive_patterns:
   # disabled ctx7 subcommand
   - name: ctx7-disabled
     pattern: "(?<![\\w-])ctx7\\s+(?:login|logout|remove|setup|uninstall|upgrade)\\b"
+    executables:
+      - bwrap
+      - ctx7
+      - rtk
+      - srt
     severity: critical
     description: Disabled ctx7 subcommand
+    explanation: Read documentation with ctx7 library and ctx7 docs, and leave the login and setup to the user.
 
   # permanently deletes managed files, the source repo, or drops tracking
   - name: chezmoi-destructive
     pattern: "(?<![\\w-])chezmoi(?:\\s+(?:(?:-[DScWo]|--(?:cache|config|config-format|destination|mode|output|override-data|persistent-state|source|working-tree))(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+)|\\s+(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))|(?!(?:-[DScWo]|--(?:cache|config|config-format|destination|mode|output|override-data|persistent-state|source|working-tree))(?=[\\s=]|$))-{1,2}[A-Za-z][\\w-]*(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))?))*\\s+(?:destroy|purge|remove|rm|unmanage)(?![\\w-])"
+    executables: &chezmoi
+      - bwrap
+      - chezmoi
+      - rtk
+      - srt
     severity: critical
     description: Permanently deletes managed files, the source repo, or drops tracking
+    explanation: Edit the source files instead, and ask the user to run the command.
 
   # writes to the target machine, the source repo, or chezmoi's own config, or runs a command through chezmoi
   - name: chezmoi-mutating
     pattern: "(?<![\\w-])chezmoi(?:\\s+(?:(?:-[DScWo]|--(?:cache|config|config-format|destination|mode|output|override-data|persistent-state|source|working-tree))(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+)|\\s+(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))|(?!(?:-[DScWo]|--(?:cache|config|config-format|destination|mode|output|override-data|persistent-state|source|working-tree))(?=[\\s=]|$))-{1,2}[A-Za-z][\\w-]*(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))?))*\\s+(?:add|apply|cd|chattr|decrypt|edit|edit-config|edit-config-template|edit-encrypted|encrypt|execute-template|forget|generate|git|import|init|manage|merge|merge-all|re-add|secret|state|update|upgrade)(?![\\w-])"
+    executables: *chezmoi
     severity: high
     description: Writes to the target machine, the source repo, or chezmoi's own config, or runs a command through chezmoi
 

@@ -1,0 +1,23 @@
+schema_version: 1
+
+id: chezmoi.dcg
+name: dcg
+version: 0.0.0
+description: dcg subcommands that lift a denial or change its own setup.
+
+# gates pattern evaluation: dcg skips this pack entirely unless one of these appears in the command
+keywords:
+  - dcg
+
+destructive_patterns:
+  # lifts a denial or changes the dcg setup, test, explain and the lists pass
+  - name: dcg-relax
+    pattern: "(?<![\\w-])dcg(?:\\s+-{1,2}[A-Za-z][\\w-]*(?:=\\S+)?)*\\s+(?:allow|allow-once(?!\\s+list(?![\\w-]))|allowlist(?!\\s+(?:list|validate)(?![\\w-]))|init|install|unallow|uninstall|update)(?![\\w-])"
+    executables:
+      - bwrap
+      - dcg
+      - rtk
+      - srt
+    severity: critical
+    description: Lifts a denial or changes the dcg setup
+    explanation: Ask the user to run it in their own terminal, since only they lift a denial.

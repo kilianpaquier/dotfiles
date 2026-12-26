@@ -64,6 +64,9 @@ in which case it either shares the kernel of your machine or boots its own, depe
 | [**sbx**](https://docs.docker.com/ai/sandboxes/)                    | Kernel isolated |
 | [**microsandbox**](https://github.com/superradcompany/microsandbox) | Kernel isolated |
 
+In every sandbox, [**destructive-command-guard**](https://github.com/Dicklesworthstone/destructive_command_guard) makes **Claude Code**
+and **Copilot** ask before a remote change, such as a push, and blocks the most destructive local commands, such as `git reset --hard`.
+
 ### Kernel shared level
 
 **Sandbox Runtime (srt)** runs the agent on your machine, where it writes only to the current project, `~/workspaces` and its session files.
@@ -77,7 +80,7 @@ whereas a saved **OpenCode** login stays readable since **OpenCode** can't start
 The **sbx** and **microsandbox** sandboxes boot the agent's microVM from a base OCI image that a [container runtime](/deep-dive/containers) builds,
 loaded additionally into **Docker** for **sbx** since it hardcodes its usage.
 
-Regarding host mounts, some tools like **destructive-command-guard**, **agentsview** or **MemPalace** are disabled in **mise**,
+Regarding host mounts, some tools like **agentsview** or **MemPalace** are disabled in **mise**,
 and each agent's harness is mounted depending on the running agent (except `shell`, which doesn't mount any harness).
 
 | Host setting            | **sbx**                                             | **microsandbox**                                                                    |

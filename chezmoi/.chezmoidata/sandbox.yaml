@@ -1,6 +1,10 @@
 sandbox:
   # Paths every sandbox reads, which srt allows in place and the microVM sandboxes copy in.
   read:
+    # DCG configuration of the sandboxes, without the rest of its directory, where DCG keeps past commands
+    - ~/.config/dcg/packs
+    - ~/.config/dcg/sandbox.toml
+
     # Git configuration (signing, aliases, etc.)
     - ~/.config/git
     - ~/.gitconfig

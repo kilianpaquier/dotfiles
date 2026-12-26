@@ -16,6 +16,14 @@ destructive_patterns:
   # any curl/wget call, WebFetch returns better quality content faster
   - name: curl-wget
     pattern: "(?<![\\w-])(?:aria2c|curl|wget|xh)(?![\\w-])"
+    executables:
+      - aria2c
+      - bwrap
+      - curl
+      - rtk
+      - srt
+      - wget
+      - xh
     severity: critical
     description: Prefer the WebFetch tool over curl and wget
 

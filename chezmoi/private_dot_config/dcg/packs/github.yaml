@@ -13,29 +13,39 @@ destructive_patterns:
   # disabled gh subcommand
   - name: gh-disabled
     pattern: "(?<![\\w-])gh(?:\\s+(?:(?:-R|--(?:hostname|repo))(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+)|\\s+(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))|(?!(?:-R|--(?:hostname|repo))(?=[\\s=]|$))-{1,2}[A-Za-z][\\w-]*(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))?))*\\s+(?:agent-task|attestation|codespace|copilot|preview|skill)(?![\\w-])"
+    executables: &gh
+      - bwrap
+      - gh
+      - rtk
+      - srt
     severity: critical
     description: Disabled gh subcommand
+    explanation: Ask the user to run it, since agents don't use this subcommand.
 
   # mutating gh subcommand, with the flags allowed between the words, a download into the cwd passes
   - name: gh-mutating
     pattern: "(?<![\\w-])gh(?:\\s+(?:(?:-R|--(?:hostname|repo))(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+)|\\s+(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))|(?!(?:-R|--(?:hostname|repo))(?=[\\s=]|$))-{1,2}[A-Za-z][\\w-]*(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))?))*\\s+[a-z][\\w-]*(?:\\s+(?:(?:-R|--(?:hostname|repo))(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+)|\\s+(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))|(?!(?:-R|--(?:hostname|repo))(?=[\\s=]|$))-{1,2}[A-Za-z][\\w-]*(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))?))*(?:\\s+[a-z][\\w-]*(?:\\s+(?:(?:-R|--(?:hostname|repo))(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+)|\\s+(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))|(?!(?:-R|--(?:hostname|repo))(?=[\\s=]|$))-{1,2}[A-Za-z][\\w-]*(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))?))*)??\\s+(?:[a-z]+-)?(?:add|approve|archive|cancel|checkout|clear-cache|clone|close|comment|copy|create|delete|develop|disable|download(?![\\w-])(?=[^;&|\\n]*\\s(?:-D|-O|--dir|--output)(?:[=\\s]|$))|edit|enable|exec|fork|import|install|link|lock|login|logout|mark-template|merge|mirror|note|pin|ready|rebase|refresh|remove|rename|reopen|rerun|retry|review|revoke|rotate|run|set|setup-git|subscribe|switch|sync|todo|transfer|trigger|unarchive|unlink|unlock|unpin|unsubscribe|update|upgrade|upload)(?![\\w-])"
+    executables: *gh
     severity: high
     description: Mutating gh subcommand
 
   # gh api call with a mutating HTTP method, a request body without an explicit GET, or a GraphQL mutation
   - name: gh-api-write
     pattern: "(?<![\\w-])gh(?:\\s+(?:(?:-R|--(?:hostname|repo))(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+)|\\s+(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))|(?!(?:-R|--(?:hostname|repo))(?=[\\s=]|$))-{1,2}[A-Za-z][\\w-]*(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))?))*\\s+api\\b(?:[^;&|\\n]*?(?:\\s(?:-X|--method)(?:=|\\s*)(?i:post|put|patch|delete)\\b|\\bmutation\\b)|(?![^;&|\\n]*\\s(?:-X|--method)(?:=|\\s*)(?i:get)\\b)[^;&|\\n]*?\\s(?:-[fF](?:\\S|\\s)|--(?:field|raw-field|input)(?:=|\\s)))"
+    executables: *gh
     severity: high
     description: gh api call with a mutating HTTP method, a request body or a GraphQL mutation
 
   # printing the gh token
   - name: gh-token
     pattern: "(?<![\\w-])gh(?:\\s+(?:(?:-R|--(?:hostname|repo))(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+)|\\s+(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))|(?!(?:-R|--(?:hostname|repo))(?=[\\s=]|$))-{1,2}[A-Za-z][\\w-]*(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))?))*\\s+auth(?:\\s+(?:(?:-R|--(?:hostname|repo))(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+)|\\s+(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))|(?!(?:-R|--(?:hostname|repo))(?=[\\s=]|$))-{1,2}[A-Za-z][\\w-]*(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))?))*\\s+(?:token(?![\\w-])|status\\b[^;&|\\n]*\\s(?:-t|--show-token)(?![\\w-]))"
+    executables: *gh
     severity: high
     description: Printing the gh token
 
   # gh api call defaulting to or explicitly using GET
   - name: gh-api-read
     pattern: "(?<![\\w-])gh(?:\\s+(?:(?:-R|--(?:hostname|repo))(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+)|\\s+(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))|(?!(?:-R|--(?:hostname|repo))(?=[\\s=]|$))-{1,2}[A-Za-z][\\w-]*(?:=(?:(?:[^\\s\"'\\\\]|\\\\.|\"[^\"]*\"|'[^']*')+))?))*\\s+api\\s"
+    executables: *gh
     severity: low
     description: gh api call defaulting to or explicitly using GET

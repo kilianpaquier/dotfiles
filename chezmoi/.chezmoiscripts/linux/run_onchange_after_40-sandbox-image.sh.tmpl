@@ -40,10 +40,6 @@ if [ "$engine" != docker ]; then
   "$engine" save localhost/dotfiles-sandbox:local | docker load
 fi
 
-# save the docker image in sbx local store
-debug "loading the sandbox image in sbx"
-"$engine" save localhost/dotfiles-sandbox:local | sbx template load /dev/stdin
-
 # each kit's cache key covers its directory, so the image ID makes sbx rebuild the kits on the new image
 id=$(docker image inspect --format '{{ "{{.Id}}" }}' localhost/dotfiles-sandbox:local)
 for kit in "$HOME"/.sbx/kits/*/; do printf '%s\n' "$id" > "${kit}image-id"; done

@@ -487,11 +487,12 @@ sandbox:
       - releases.hashicorp.com
       - services.google.com
 
-      # Package registries (JSR, npm, OpenTofu, PyPI)
+      # Package registries (Go, JSR, npm, OpenTofu, PyPI)
       - files.pythonhosted.org
       - npm.jsr.io
       - registry.npmjs.org
       - registry.opentofu.org
+      - storage.googleapis.com
 
       # Supply chain checks (aube's npm advisories, cosign's signatures)
       - api.npmjs.org

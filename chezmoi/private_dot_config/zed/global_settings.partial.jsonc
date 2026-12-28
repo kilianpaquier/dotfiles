@@ -164,20 +164,13 @@
 
     // Languages specifics
     "file_types": {
-        "Shell Script": ["*.*sh", "*.sh.tmpl", "*.zsh.tmpl"],
         "JSONC": [
             "**/renovate/*.json*",
             "renovate.json*",
             "**/{zed,Zed}/global_settings.json",
-            "*.json.tmpl",
         ],
-        "Dockerfile": ["Dockerfile*.tmpl"],
-        "Git Ignore": ["*ignore", "*ignore.tmpl"],
-        "Helm": ["**/chart/templates/*.yaml"],
-        "Markdown": ["*.mdc", "*.md.tmpl"],
-        "TOML": ["*.toml.tmpl"],
-        "Terraform": ["*.hcl", "*.tf"],
-        "YAML": ["*.yaml.tmpl", "*.yml.tmpl", "*.yml.part.tmpl"],
+        "Git Ignore": ["*ignore"],
+        "Plain Text": ["*.tmpl"],
     },
     "languages": {
         "Git Commit": { "show_edit_predictions": false, "soft_wrap": "none" },

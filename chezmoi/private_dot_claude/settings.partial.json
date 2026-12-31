@@ -185,6 +185,9 @@
     "showClearContextOnPlanAccept": true,
     "showMessageTimestamps": true,
     "showTurnDuration": true,
+    "skillOverrides": {
+        "auto-mode-setup": "off"
+    },
     "syntaxHighlightingDisabled": false,
     "theme": "dark-ansi",
     "todoFeatureEnabled": true,

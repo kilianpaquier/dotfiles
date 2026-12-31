@@ -186,6 +186,7 @@ sandbox:
         - opencode.ai
         - pi.dev
         - www.agentsview.io
+        - www.anthropic.com
         - www.rtk-ai.app
     anthropic-api-key:
       credentials:
@@ -552,6 +553,7 @@ sandbox:
 
       # Development tools
       - developer.mozilla.org
+      - docs.jsonata.org
       - docs.renovatebot.com
       - docs.sigstore.dev
       - git-scm.com

@@ -5,6 +5,8 @@ defaultContentLanguage: en
 
 theme: github.com/imfing/hextra
 
+enableGitInfo: true
+
 languages:
   en:
     label: English
@@ -57,6 +59,7 @@ params:
   footer:
     displayCopyright: true
     displayPoweredBy: true
+    width: wide
   imageZoom:
     enable: true
   navbar:
@@ -67,12 +70,16 @@ params:
       height: 30
       path: logo/10-rounded.webp
       width: 30
+    width: wide
   page:
     contextMenu:
       enable: true
     displayPagination: false
+    width: wide
   search:
     enable: true
+    flexsearch:
+      tokenize: full
     type: flexsearch
   theme:
     default: system

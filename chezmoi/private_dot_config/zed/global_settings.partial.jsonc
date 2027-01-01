@@ -182,6 +182,7 @@
             "formatter": "language_server",
             "preferred_line_length": 150,
         },
+        "JavaScript": { "tab_size": 4 },
         "JSON": { "tab_size": 4 },
         "JSONC": { "tab_size": 4 },
         "Markdown": { "tab_size": 2, "soft_wrap": "none" },
@@ -200,6 +201,8 @@
             },
             "tab_size": 2,
         },
+        "TSX": { "tab_size": 4 },
+        "TypeScript": { "tab_size": 4 },
         "YAML": { "tab_size": 2 },
     },
     "global_lsp_settings": {

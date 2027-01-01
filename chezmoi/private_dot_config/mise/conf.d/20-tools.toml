@@ -63,13 +63,3 @@ uv = { version = "latest", lazy = true }
     version_list_url = "https://mise-versions.jdx.dev/api/github/repos/eclipse-jdtls/eclipse.jdt.ls/tags",
     version_order = "semver"
 }
-"http:kotlin-lsp" = {
-    lazy = true,
-    lazy_bins = ["kotlin-lsp"],
-    rename_exe = { intellij-server = "kotlin-lsp" },
-    url = 'https://download.jetbrains.com/language-server/kotlin-server/{{ version }}/kotlin-server-{{ version }}{{ arch(x64="", arm64="-aarch64") }}.tar.gz',
-    version = "latest",
-    version_expr = 'map(fromJSON(body).releases, { trimPrefix(#.tag_name, "kotlin-lsp/v") })',
-    version_list_url = "https://mise-versions.jdx.dev/api/github/repos/Kotlin/kotlin-lsp/releases",
-    version_order = "semver"
-}

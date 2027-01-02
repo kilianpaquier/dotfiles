@@ -119,7 +119,7 @@ The command runs in a [microVM](/deep-dive/agents#kernel-isolated-level) with it
 
 ### Docker Sandboxes
 
-The first apply stores your [tokens](#secure-accesses) in **sbx**, and later applies only replace the ones you changed.
+The first apply stores your [tokens](#secure-accesses) in **sbx**, and later applies only store the ones that are missing or changed.
 Start your agent from a project, or `shell` for any other command:
 
 ```sh

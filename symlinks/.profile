@@ -78,6 +78,7 @@ if command -v go >/dev/null 2>&1; then
   export GOBIN="$GOPATH/bin"
   export GOCACHE="$HOME/.cache/go-build"
   export GOLANGCI_LINT_CACHE="$HOME/.cache/golangci-lint"
+  export CGO_ENABLED=0 # prefer statically built binaries
 fi
 
 # set convenient variable ssh keys lifetime within ssh-agent (e.g. ssh-add -t "$SSH_AGENT_TIMEOUT")
